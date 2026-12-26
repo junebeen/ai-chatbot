@@ -1,8 +1,13 @@
 import json  # ★ 뽑은 공지를 JSON 파일로 저장하는 도구 (파이썬 기본)
 from bs4 import BeautifulSoup
+import glob # 파일 이름 찾기
+# 맨 위 import 줄들 아래에 추가
+from urllib.parse import urljoin #온전한 url로 만들기
 
-files = ["notice.html", "acdnoti.html"]  # crawl에서 긁어온 html 목록
-trimnotices = []  # 뽑은 공지를 모을 빈 바구니(리스트)
+files = glob.glob("list_*/*.html")# crawl에서 긁어온 html 목록
+print(files) #확인용
+trimnotices = []# 뽑은 공지를 모을 빈 바구니(리스트)
+seen = set()  #이미 모은 공지 패스용도 중복 허용안함
 
 # 파일마다 반복
 for file in files:
@@ -16,10 +21,14 @@ for file in files:
     print("====", file, len(links), "개 ====")  # 디버깅용: 파일별로 몇 개 찾았는지
 
     for a in links: # 공지 링크마다 반복
-        notice = # 공지 하나를 딕셔너리로 묶기
-        {  
-            "title": a.get_text(strip=True),  # 제목. strip=True는 앞뒤 공백·줄바꿈 제거
-            "url": a["href"],  # 링크의 숨은 주소(href 속성) 꺼내기
+        # 이미 읽은건 넘어가기
+        if a["href"] in seen:
+            continue
+        seen.add(a["href"])
+        # 공지 하나를 딕셔너리로 묶기
+        notice = {
+            "title": a.get_text(strip=True),
+            "url": urljoin("https://kau.ac.kr/kaulife/", a["href"]),   # 여기만 변경
         }
         trimnotices.append(notice)  #  바구니에 공지 하나 추가
 
