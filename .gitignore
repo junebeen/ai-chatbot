@@ -1,3 +1,6 @@
 .env
 pages/
 test.png
+.streamlit/secrets.toml
+__pycache__/
+old_2026-12-28/

@@ -1,6 +1,6 @@
 import json
-from bs4 import BeautifulSoup
-from urllib.parse import urljoin, urlparse, parse_qs
+from bs4 import BeautifulSoup #html에서 골라내는 도구
+from urllib.parse import urljoin, urlparse, parse_qs 
 
 # 1. 공지 목록 불러오기
 with open("notices.json", encoding="utf-8") as f:

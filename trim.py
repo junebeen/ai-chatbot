@@ -1,5 +1,5 @@
 import json  # ★ 뽑은 공지를 JSON 파일로 저장하는 도구 (파이썬 기본)
-from bs4 import BeautifulSoup
+from bs4 import BeautifulSoup #html에서 골라내는 도구
 import glob # 파일 이름 찾기
 # 맨 위 import 줄들 아래에 추가
 from urllib.parse import urljoin #온전한 url로 만들기

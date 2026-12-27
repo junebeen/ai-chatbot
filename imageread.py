@@ -45,8 +45,9 @@ for n in targets:
             raw = base64.b64decode(src.split(",")[1])
         else:
             raw = requests.get(urljoin(n["url"], src)).content
-        picture = Image.open(io.BytesIO(raw)).convert("RGB")
-        picture.info.clear()
+        picture = Image.open(io.BytesIO(raw)).convert("RGBA")
+        white = Image.new("RGBA", picture.size, "white")
+        picture = Image.alpha_composite(white, picture).convert("RGB")
         picture.save("test.png")
 
         # 6. AI에게 읽어 달라고 하기
