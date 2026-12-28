@@ -5,19 +5,19 @@ import requests
 from urllib.parse import urlparse, parse_qs
 
 # 1. 공지 목록 불러오기
-with open("notices.json", encoding="utf-8") as f: #책펴기
+with open("data/notices.json", encoding="utf-8") as f: #책펴기
     notices = json.load(f) #보기 공지 제목 url
 
-os.makedirs("pages", exist_ok=True) #폴더만들기
+os.makedirs("data/pages", exist_ok=True) #폴더만들기
 
 for n in notices: 
     url = n["url"]#url 가져오기
 
-    # 2. 파일 이름 만들기 (예: pages/notice_11634.html)
+    # 2. 파일 이름 만들기 (예: data/pages/notice_11634.html)
     parsed = urlparse(url)
     board = parsed.path.split("/")[-1].replace(".php", "")
     seq = parse_qs(parsed.query)["seq"][0] #왼쪽에서 오른쪽으로 한 단계씩 글자를 깎기
-    filename = "pages/" + board + "_" + seq + ".html"
+    filename = "data/pages/" + board + "_" + seq + ".html"
 
     # 3. 이미 받은 건 건너뛰기
     if os.path.exists(filename):

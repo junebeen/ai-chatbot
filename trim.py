@@ -4,7 +4,7 @@ import glob # 파일 이름 찾기
 # 맨 위 import 줄들 아래에 추가
 from urllib.parse import urljoin #온전한 url로 만들기
 
-files = glob.glob("list_*/*.html")# crawl에서 긁어온 html 목록
+files = glob.glob("data/list_*/*.html")# crawl에서 긁어온 html 목록
 print(files) #확인용
 trimnotices = []# 뽑은 공지를 모을 빈 바구니(리스트)
 seen = set()  #이미 모은 공지 패스용도 중복 허용안함
@@ -33,7 +33,7 @@ for file in files:
         trimnotices.append(notice)  #  바구니에 공지 하나 추가
 
 # 반복이 다 끝난 뒤 한 번만 저장 (그래서 들여쓰기 0칸) 저장하기 전에도 모아지긴함
-with open("notices.json", "w", encoding="utf-8") as f:  # notices.json을 쓰기 모드로 열기
+with open("data/notices.json", "w", encoding="utf-8") as f:  # notices.json을 쓰기 모드로 열기
     json.dump(trimnotices, f, ensure_ascii=False, indent=2)  # 한글 그대로, 보기 좋게 저장 ensure_ascii=False 사람이 알아볼 수 있게, indent들여쓰기
 
 print("총", len(trimnotices), "개 저장 완료")

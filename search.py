@@ -10,10 +10,12 @@ from google import genai
 load_dotenv()
 client = genai.Client(api_key=os.getenv("GEMINI_API_KEY"))
 
-with open("data.json", encoding="utf-8") as f:
+with open("data/data.json", encoding="utf-8") as f:
     data = json.load(f)
-with open("vectors.json", encoding="utf-8") as f:
+with open("data/vectors.json", encoding="utf-8") as f:
     vectors = json.load(f)
+with open("data/pieces.json", encoding="utf-8") as f:
+    pieces = json.load(f)  # 첨부파일을 1500글자씩 자른 조각들
 
 # 가장 새 공지에서 90일 안에 올라온 공지를 "최근 공지"로 정하기
 newest = date.fromisoformat(max(n["date"] for n in data))
@@ -37,48 +39,62 @@ for n in data:
     for p in n["title_cut"] | n["body_cut"]:
         count[p] = count.get(p, 0) + 1
 
+# 첨부 조각도 두 글자씩 자르고, 어느 공지 것인지 묶어 두기
+files = {}
+for piece in pieces:
+    piece["cut"] = cut(piece["text"])
+    files.setdefault(piece["id"], []).append(piece)
+
 # 4. 키워드로 찾기: 겹치는 글자가 많은 순서
+def weight(p):
+    return math.log(len(data) / count.get(p, 1)) + 0.1
+
 def keyword_search(question):
+    words = cut(question)
     results = []
     for n in data:
-        score = 0
-        for p in cut(question):
-            if p not in count:
-                continue
-            weight = math.log(len(data) / count[p]) + 0.1
-            if p in n["title_cut"]:
-                score += weight * 3
-            if p in n["body_cut"]:
-                score += weight
+        title = sum(weight(p) for p in words & n["title_cut"]) * 3
+        body = sum(weight(p) for p in words & n["body_cut"])
+        # 첨부는 제일 많이 겹치는 조각 하나만, 본문보다 조금 약하게 보기
+        file = max((sum(weight(p) for p in words & piece["cut"]) for piece in files.get(n["id"], [])), default=0)
+        score = title + max(body, file * 0.7)
         if score > 0:
             results.append((score, n["date"], n))
     results.sort(key=lambda r: (r[0], r[1]), reverse=True)
     return [r[2] for r in results]
 
 # 5. 벡터로 찾기: 뜻이 가까운 순서
-def vector_search(question):
+def question_vector(question):
     try:
         answer = client.models.embed_content(
             model="gemini-embedding-2",
             contents="task: search result | query: " + question,
             config={"output_dimensionality": 768},
         )
+        return answer.embeddings[0].values
     except Exception as e:
         print("벡터 검색 실패, 키워드로만 찾기:", type(e).__name__)
-        return []
-    q = answer.embeddings[0].values
+        return None
+
+def close(a, b):
+    return sum(x * y for x, y in zip(a, b))
+
+def vector_search(q):
     results = []
     for n in data:
+        scores = [close(q, piece["vector"]) for piece in files.get(n["id"], [])]
         if n["id"] in vectors:
-            score = sum(a * b for a, b in zip(q, vectors[n["id"]]))
-            results.append((score, n["date"], n))
+            scores.append(close(q, vectors[n["id"]]))
+        if scores:
+            results.append((max(scores), n["date"], n))
     results.sort(key=lambda r: (r[0], r[1]), reverse=True)
     return [r[2] for r in results]
 
 # 6. 두 등수를 점수로 바꿔서 합치기 (벡터는 2배, 최근 공지는 1.1배)
 def search(question, k=5):
+    q = question_vector(question)
     points = {}
-    rankings = [(1, keyword_search(question)), (2, vector_search(question))]
+    rankings = [(1, keyword_search(question)), (2, vector_search(q) if q else [])]
     for power, ranking in rankings:
         for rank, n in enumerate(ranking[:30], start=1):
             points[n["id"]] = points.get(n["id"], 0) + power / (rank + 10)
@@ -86,7 +102,19 @@ def search(question, k=5):
         if n["id"] in points and n["date"] >= recent:
             points[n["id"]] *= 1.1
     best = sorted(data, key=lambda n: points.get(n["id"], 0), reverse=True)
-    return [n for n in best[:k] if n["id"] in points]
+    best = [n for n in best[:k] if n["id"] in points]
+
+    # 뽑힌 공지들의 첨부 조각 중에서 질문과 가까운 6개만 붙여 주기 (뜻이 가깝고, 같은 단어도 많으면 더 위로)
+    words = cut(question)
+    total = sum(weight(p) for p in words) or 1
+    parts = []
+    for n in best:
+        for piece in files.get(n["id"], []):
+            same = sum(weight(p) for p in words & piece["cut"]) / total
+            score = (close(q, piece["vector"]) if q else 0) + 0.02 * same
+            parts.append((score, piece["id"], piece["text"]))
+    parts = sorted(parts, reverse=True)[:6]
+    return [{**n, "file_part": "\n".join(text for score, id, text in parts if id == n["id"])} for n in best]
 
 # 7. 직접 질문해 보기
 if __name__ == "__main__":

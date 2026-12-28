@@ -14,7 +14,7 @@ from urllib.parse import urljoin
 load_dotenv()
 client = genai.Client(api_key=os.getenv("GEMINI_API_KEY"))
 
-with open("data.json", encoding="utf-8") as f:
+with open("data/data.json", encoding="utf-8") as f:
     data = json.load(f)
 
 # 2. 본문이 빈 공지만 고르기
@@ -24,17 +24,17 @@ for n in data:
         targets.append(n)
 print("읽을 공지:", len(targets), "개")
 
-os.makedirs("image_text", exist_ok=True)
+os.makedirs("data/image_text", exist_ok=True)
 
 for n in targets:
     # 3. 이미 읽은 건 건너뛰기
-    filename = "image_text/" + n["id"] + ".txt"
+    filename = "data/image_text/" + n["id"] + ".txt"
     if os.path.exists(filename):
         print("이미 있음, 건너뜀:", filename)
         continue
 
     # 4. 공지에 있는 그림 전부 찾기
-    with open("pages/" + n["id"] + ".html", encoding="utf-8") as f:
+    with open("data/pages/" + n["id"] + ".html", encoding="utf-8") as f:
         soup = BeautifulSoup(f.read(), "html.parser")
 
     texts = []
@@ -48,10 +48,10 @@ for n in targets:
         picture = Image.open(io.BytesIO(raw)).convert("RGBA")
         white = Image.new("RGBA", picture.size, "white")
         picture = Image.alpha_composite(white, picture).convert("RGB")
-        picture.save("test.png")
+        picture.save("data/test.png")
 
         # 6. AI에게 읽어 달라고 하기
-        with open("test.png", "rb") as f:
+        with open("data/test.png", "rb") as f:
             png = base64.b64encode(f.read()).decode()
         answer = client.interactions.create(
             model="gemini-3.5-flash-lite",
@@ -70,11 +70,11 @@ for n in targets:
 
 # 8. 읽은 글자를 data.json에 합치기
 for n in data:
-    filename = "image_text/" + n["id"] + ".txt"
+    filename = "data/image_text/" + n["id"] + ".txt"
     if os.path.exists(filename):
         with open(filename, encoding="utf-8") as f:
             n["image_text"] = f.read()
 
-with open("data.json", "w", encoding="utf-8") as f:
+with open("data/data.json", "w", encoding="utf-8") as f:
     json.dump(data, f, ensure_ascii=False, indent=2)
 print("data.json에 합치기 완료")

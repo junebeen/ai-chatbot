@@ -1,6 +1,10 @@
 .env
-pages/
-test.png
+data/pages/
+data/test.png
 .streamlit/secrets.toml
 __pycache__/
-old_2026-12-28/
+data/old_*/
+data/compare_*
+data/file_check.txt
+data/file_text/
+data/attach_questions.json

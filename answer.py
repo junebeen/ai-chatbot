@@ -1,9 +1,17 @@
+import os
 import re
 import time
 from datetime import datetime, timedelta, timezone
-from search import client, search
+from google import genai
+from search import search
 
-MODEL = "gemini-3.5-flash-lite"
+# 0. 물어볼 순서: (모델, 생각하는 정도, 최대 몇 초 기다릴지). 앞에서 실패하면 다음 줄로 넘어가기
+TRIES = [
+    ("gemini-3.5-flash-lite", "medium", 15),
+    ("gemini-3.5-flash-lite", "medium", 15),
+    ("gemini-3.1-flash-lite", "medium", 15),
+]
+client = genai.Client(api_key=os.getenv("GEMINI_API_KEY"), http_options={"retry_options": {"attempts": 1}})
 
 # 1. 제미나이가 지켜야 할 규칙
 RULES = """너는 한국항공대학교 공지를 찾아 주는 도우미야.
@@ -31,25 +39,35 @@ def make_text(notices):
         files = ", ".join(f["name"] for f in n["files"])
         texts.append(
             f"[공지 {i}] {n['title']}\n작성일: {n['date']} / 부서: {n['dept']}\n"
-            f"{n['body']}\n{n.get('image_text', '')}\n첨부파일: {files or '없음'}"
+            f"{n['body']}\n{n.get('image_text', '')}\n첨부파일: {files or '없음'}\n{n.get('file_part', '')}"
         )
     return "\n\n".join(texts)
 
-# 4. 질문하면 답, 출처, 걸린 시간을 돌려주기
+# 4. AI에게 물어보기: 서버가 바쁘면 오래 기다리지 않고 바로 다시 묻기
+def ask_ai(prompt):
+    for i, (model, level, seconds) in enumerate(TRIES, start=1):
+        try:
+            return client.interactions.create(
+                model=model,
+                system_instruction=RULES,
+                input=prompt,
+                generation_config={"thinking_level": level},
+                store=False,
+                timeout=seconds,
+            ).output_text.strip()
+        except Exception as e:
+            print(i, "번째 시도 실패:", model, type(e).__name__)
+            if i == len(TRIES):
+                raise
+
+# 5. 질문하면 답, 출처, 걸린 시간을 돌려주기
 def answer(question):
     start = time.time()
     notices = search(question, k=8)
     ask = f"오늘: {today()}\n[질문]\n{question}"
-    result = client.interactions.create(
-        model=MODEL,
-        system_instruction=RULES,
-        input=f"{ask}\n\n{make_text(notices)}\n\n{ask}",
-        generation_config={"thinking_level": "medium"},
-        store=False,
-    )
-    text = result.output_text.strip()
+    text = ask_ai(f"{ask}\n\n{make_text(notices)}\n\n{ask}")
 
-    # 5. 마지막 줄의 "출처: 1, 3"을 떼서 진짜 링크로 바꾸기
+    # 6. 마지막 줄의 "출처: 1, 3"을 떼서 진짜 링크로 바꾸기
     sources = []
     found = re.search(r"\n?[*\s]*출처\s*:\s*([^\n]*)$", text)
     if found:
@@ -61,11 +79,11 @@ def answer(question):
                 if source not in sources:
                     sources.append(source)
 
-    # 6. AI가 쓴 인터넷 주소는 지우기 (링크는 우리가 가진 공지 주소만)
+    # 7. AI가 쓴 인터넷 주소는 지우기 (링크는 우리가 가진 공지 주소만)
     text = re.sub(r"https?://[^\s)\]]+", "(원문 참고)", text)
     return {"answer": text, "sources": sources, "genTime": round(time.time() - start, 2)}
 
-# 7. 직접 질문해 보기
+# 8. 직접 질문해 보기
 if __name__ == "__main__":
     while True:
         question = input("\n질문 (끝내려면 엔터): ")

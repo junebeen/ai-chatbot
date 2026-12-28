@@ -3,7 +3,7 @@ from bs4 import BeautifulSoup #html에서 골라내는 도구
 from urllib.parse import urljoin, urlparse, parse_qs 
 
 # 1. 공지 목록 불러오기
-with open("notices.json", encoding="utf-8") as f:
+with open("data/notices.json", encoding="utf-8") as f:
     notices = json.load(f)
 
 result = []
@@ -23,7 +23,7 @@ for n in notices:
     seen.add(notice_id)
 
     # 3. 저장해 둔 원본 열기
-    with open("pages/" + notice_id + ".html", encoding="utf-8") as f:
+    with open("data/pages/" + notice_id + ".html", encoding="utf-8") as f:
         soup = BeautifulSoup(f.read(), "html.parser")
 
     # 4. 제목, 날짜, 부서 뽑기
@@ -59,7 +59,7 @@ for n in notices:
     })
 
 # 8. 파일로 저장하기
-with open("data.json", "w", encoding="utf-8") as f:
+with open("data/data.json", "w", encoding="utf-8") as f:
     json.dump(result, f, ensure_ascii=False, indent=2)
 print("총", len(result), "개 저장 완료")
 
