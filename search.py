@@ -104,11 +104,11 @@ def search(question, k=5):
     best = sorted(data, key=lambda n: points.get(n["id"], 0), reverse=True)
     best = [n for n in best[:k] if n["id"] in points]
 
-    # 뽑힌 공지들의 첨부 조각 중에서 질문과 가까운 6개만 붙여 주기 (뜻이 가깝고, 같은 단어도 많으면 더 위로)
+    # 1~8등 공지들의 첨부 조각 중에서 질문과 가까운 6개만 붙여 주기 (뜻이 가깝고, 같은 단어도 많으면 더 위로)
     words = cut(question)
     total = sum(weight(p) for p in words) or 1
     parts = []
-    for n in best:
+    for n in best[:8]:
         for piece in files.get(n["id"], []):
             same = sum(weight(p) for p in words & piece["cut"]) / total
             score = (close(q, piece["vector"]) if q else 0) + 0.02 * same
