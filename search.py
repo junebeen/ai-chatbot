@@ -49,8 +49,19 @@ for piece in pieces:
 def weight(p):
     return math.log(len(data) / count.get(p, 1)) + 0.1
 
+# 공지에는 다른 말로 적혀 있는 것들. 왼쪽 말이 질문에 있으면 오른쪽 말로도 찾기
+SAME = {
+    "해외|외국|유학": "해외 어학연수 교환학생 글로벌 캠프 국제교류",
+    "돈|알바": "근로 장학 지원금 멘토",
+    "다른 ?학교|타대": "학점교류",
+    "기숙사": "생활관",
+}
+
 def keyword_search(question):
     words = cut(question)
+    for word, others in SAME.items():
+        if re.search(word, question):
+            words |= cut(others)
     results = []
     for n in data:
         title = sum(weight(p) for p in words & n["title_cut"]) * 3
@@ -91,7 +102,7 @@ def vector_search(q):
     return [r[2] for r in results]
 
 # 6. 두 등수를 점수로 바꿔서 합치기 (벡터는 2배, 최근 공지는 1.1배)
-def search(question, k=5):
+def search(question, k=5, before=()):
     q = question_vector(question)
     points = {}
     rankings = [(1, keyword_search(question)), (2, vector_search(q) if q else [])]
@@ -103,17 +114,24 @@ def search(question, k=5):
             points[n["id"]] *= 1.1
     best = sorted(data, key=lambda n: points.get(n["id"], 0), reverse=True)
     best = [n for n in best[:k] if n["id"] in points]
+    # 앞 답에 쓴 공지(before: 주소들)가 있으면 8등 다음에 끼워 넣기
+    old = [n for n in data if n["url"] in before and n not in best[:8]]
+    best = best[:8] + old + [n for n in best[8:] if n not in old]
 
-    # 1~8등 공지들의 첨부 조각 중에서 질문과 가까운 6개만 붙여 주기 (뜻이 가깝고, 같은 단어도 많으면 더 위로)
+    # 첨부 조각 붙여 주기: 1등 공지는 8개까지, 2~8등 공지는 합쳐서 4개 (뜻이 가깝고, 같은 단어도 많으면 더 위로)
     words = cut(question)
     total = sum(weight(p) for p in words) or 1
     parts = []
-    for n in best[:8]:
+    for n in best[:8 + len(old)]:
         for piece in files.get(n["id"], []):
             same = sum(weight(p) for p in words & piece["cut"]) / total
             score = (close(q, piece["vector"]) if q else 0) + 0.02 * same
             parts.append((score, piece["id"], piece["text"]))
-    parts = sorted(parts, reverse=True)[:6]
+    parts.sort(reverse=True)
+    first = [p for p in parts if p[1] == best[0]["id"]][:8]
+    ids = [n["id"] for n in old]  # 앞 답에 쓴 공지들은 따로 4개
+    others = [p for p in parts if p[1] != best[0]["id"] and p[1] not in ids][:4]
+    parts = first + others + [p for p in parts if p[1] in ids][:4]
     return [{**n, "file_part": "\n".join(text for score, id, text in parts if id == n["id"])} for n in best]
 
 # 7. 직접 질문해 보기

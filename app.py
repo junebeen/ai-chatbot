@@ -39,6 +39,11 @@ if not st.session_state.chat:
 # 4. 답하기
 if question:
     asked = sum(m["role"] == "user" for m in st.session_state.chat)
+    # 바로 앞 질문과 답 (이어지는 질문을 알아듣게 하려고. 답을 못 한 때는 빼기)
+    before = None
+    if len(st.session_state.chat) >= 2 and "sources" in st.session_state.chat[-1]:
+        q, a = st.session_state.chat[-2:]
+        before = {"question": q["text"], "answer": a["text"], "sources": a["sources"]}
     user = {"role": "user", "text": question}
     st.session_state.chat.append(user)
     show(user)
@@ -48,7 +53,7 @@ if question:
     else:
         with st.spinner("공지를 찾고 있어요..."):
             try:
-                result = answer(question)
+                result = answer(question, before)
                 reply = {"role": "assistant", "text": result["answer"], "sources": result["sources"]}
             except Exception as e:
                 print("답변 실패:", type(e).__name__)
