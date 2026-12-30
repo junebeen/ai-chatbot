@@ -87,14 +87,15 @@ def row_text(row, now):
 def asked_days(question, now):
     today = now.date()
     monday = today - timedelta(days=today.weekday())
-    for word, first, last in (("오늘", today, today), ("내일", today + timedelta(days=1), today + timedelta(days=1)),
+    for word, first, last in (("오늘", today, today), ("내일(?! ?배움)", today + timedelta(days=1), today + timedelta(days=1)),
                               ("모레", today + timedelta(days=2), today + timedelta(days=2)),
                               ("이번 ?주", monday, monday + timedelta(days=6)),
                               ("다음 ?주", monday + timedelta(days=7), monday + timedelta(days=13))):
         if re.search(word, question):
             return str(first), str(last)
     found = re.search(r"(?:(20\d\d)\s*[년.]\s*)?(\d{1,2})\s*[월/.]\s*(\d{1,2})\s*일?\s*(?:부터|에서|[~-])\s*(?:(\d{1,2})\s*[월/.]\s*)?(\d{1,2})\s*일?", question)
-    if not found:
+    # "학점 3.5~4.5"는 날짜가 아니야
+    if not found or (re.search("학점|평점", question) and not re.search("[월일/]", found.group())):
         return None
     year, m1, d1, m2, d2 = (int(x) if x else 0 for x in found.groups())
     ranges = []
