@@ -94,8 +94,11 @@ def asked_days(question, now):
         if re.search(word, question):
             return str(first), str(last)
     found = re.search(r"(?:(20\d\d)\s*[년.]\s*)?(\d{1,2})\s*[월/.]\s*(\d{1,2})\s*일?\s*(?:부터|에서|[~-])\s*(?:(\d{1,2})\s*[월/.]\s*)?(\d{1,2})\s*일?", question)
+    if not found:  # "1월 10일에 마감되는 거"처럼 하루만 물은 것
+        one = re.search(r"(?:20\d\d\s*[년.]\s*)?\d{1,2}\s*월\s*(\d{1,2})\s*일", question)
+        return asked_days(one.group() + "부터 " + one.group(1) + "일", now) if one else None
     # "학점 3.5~4.5"는 날짜가 아니야
-    if not found or (re.search("학점|평점", question) and not re.search("[월일/]", found.group())):
+    if (re.search("학점|평점", question) and not re.search("[월일/]", found.group())):
         return None
     year, m1, d1, m2, d2 = (int(x) if x else 0 for x in found.groups())
     ranges = []
