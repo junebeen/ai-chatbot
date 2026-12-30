@@ -16,3 +16,13 @@ def hide_people(text):
         return text
     print("학생 명단 같아서 안 넣음")
     return ""
+
+# 3. 공지 본문은 통째로 빼면 안내까지 사라지니까, 학번이나 가린 이름(홍*동)이 든 줄만 지우기
+MASKED_NAME = re.compile(r"(?<![가-힣])[가-힣][*○]{1,2}[가-힣]?(?![가-힣*○])")
+
+def hide_people_lines(text):
+    lines = text.split("\n")
+    bad = [line for line in lines if STUDENT_ID.search(line) or MASKED_NAME.search(line)]
+    if sum(len(STUDENT_ID.findall(line)) + len(MASKED_NAME.findall(line)) for line in bad) < 3:
+        return text
+    return "\n".join(line for line in lines if line not in bad)
