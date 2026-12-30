@@ -15,6 +15,7 @@ from dotenv import load_dotenv
 from google import genai
 from pypdf import PdfReader, PdfWriter
 from privacy import hide_people, people_file
+from models import MAIN
 
 # 1. 키와 공지 불러오기
 load_dotenv()
@@ -32,7 +33,7 @@ def read_ai(raw, kind, mime):
     texts = []
     for i in range(2):
         answer = client.interactions.create(
-            model="gemini-3.5-flash-lite",
+            model=MAIN,
             input=[
                 {"type": "text", "text": "여기 있는 글자를 제목부터 빠짐없이 그대로 적어 줘. 날짜와 요일은 특히 정확하게 적어. 없는 내용은 지어내지 마. 글자가 하나도 없으면 '없음'이라고만 적어."},
                 {"type": kind, "data": base64.b64encode(raw).decode(), "mime_type": mime},

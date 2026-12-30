@@ -5,6 +5,7 @@ import re
 from datetime import date, timedelta
 from dotenv import load_dotenv
 from google import genai
+from models import EMBED, EMBED_SIZE
 
 # 1. 키, 공지, 벡터 불러오기
 load_dotenv()
@@ -78,9 +79,9 @@ def keyword_search(question):
 def question_vector(question):
     try:
         answer = client.models.embed_content(
-            model="gemini-embedding-2",
+            model=EMBED,
             contents="task: search result | query: " + question,
-            config={"output_dimensionality": 768},
+            config={"output_dimensionality": EMBED_SIZE},
         )
         return answer.embeddings[0].values
     except Exception as e:

@@ -4,6 +4,7 @@ import os
 import time
 from dotenv import load_dotenv
 from google import genai
+from models import EMBED, EMBED_SIZE
 
 # 1. 키와 공지 불러오기
 load_dotenv()
@@ -17,9 +18,9 @@ def embed(title, text):
     for again in range(10):
         try:
             answer = client.models.embed_content(
-                model="gemini-embedding-2",
+                model=EMBED,
                 contents="title: " + title + " | text: " + text,
-                config={"output_dimensionality": 768},
+                config={"output_dimensionality": EMBED_SIZE},
             )
             time.sleep(2)
             return [round(x, 5) for x in answer.embeddings[0].values]

@@ -7,13 +7,14 @@ import time
 from google import genai
 from facts import day_text, group, now_kst, problems, row_text, status
 from search import data, search
+from models import MAIN, BACKUP
 
 # 0. 물어볼 순서: (모델, 생각하는 정도, 최대 몇 초 기다릴지). 앞에서 실패하면 1초 쉬고 다음 줄로 넘어가기
 TRIES = [
-    ("gemini-3.5-flash-lite", "medium", 20),
-    ("gemini-3.5-flash-lite", "medium", 20),
-    ("gemini-3.1-flash-lite", "medium", 20),
-    ("gemini-3.1-flash-lite", "low", 20),
+    (MAIN, "medium", 20),
+    (MAIN, "medium", 20),
+    (BACKUP, "medium", 20),
+    (BACKUP, "low", 20),
 ]
 client = genai.Client(api_key=os.getenv("GEMINI_API_KEY"), http_options={"retry_options": {"attempts": 1}})
 

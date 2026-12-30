@@ -14,6 +14,7 @@ from dotenv import load_dotenv
 from google import genai
 from PIL import Image
 from privacy import hide_people
+from models import MAIN
 
 PROMPT = """이 그림에 있는 글자를 제목부터 빠짐없이 그대로 적어 줘. 날짜와 요일은 특히 정확하게 적어. 표는 줄마다 칸을 | 로 나눠 적어. 없는 내용은 지어내지 말고, 설명도 붙이지 마. 글자가 없으면 '없음'이라고만 적어."""
 
@@ -50,7 +51,7 @@ def read(client, picture):
     for again in range(4):
         try:
             text = client.interactions.create(
-                model="gemini-3.5-flash-lite", store=False, timeout=90,
+                model=MAIN, store=False, timeout=90,
                 input=[
                     {"type": "text", "text": PROMPT},
                     {"type": "image", "data": base64.b64encode(png.getvalue()).decode(), "mime_type": "image/png"},
