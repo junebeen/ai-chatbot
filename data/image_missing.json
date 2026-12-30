@@ -14,5 +14,31 @@
  ],
  "notice_11242": [
   "1번째 그림: HTTPError 404"
+ ],
+ "notice_11231": [
+  "1번째 그림: HTTPError 404"
+ ],
+ "notice_11213": [
+  "2번째 그림: HTTPError 404",
+  "3번째 그림: HTTPError 404"
+ ],
+ "notice_11186": [
+  "1번째 그림: UnidentifiedImageError"
+ ],
+ "notice_11024": [
+  "1번째 그림: HTTPError 404"
+ ],
+ "notice_10886": [
+  "1번째 그림: HTTPError 404"
+ ],
+ "notice_10797": [
+  "1번째 그림: UnidentifiedImageError"
+ ],
+ "notice_10736": [
+  "1번째 그림: UnidentifiedImageError",
+  "3번째 그림: UnidentifiedImageError"
+ ],
+ "notice_10530": [
+  "1번째 그림: HTTPError 404"
  ]
 }
