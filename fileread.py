@@ -19,7 +19,7 @@ from models import MAIN
 
 # 1. 키와 공지 불러오기
 load_dotenv()
-client = genai.Client(api_key=os.getenv("GEMINI_API_KEY"))
+client = genai.Client(api_key=os.getenv("GEMINI_API_KEY"), http_options={"retry_options": {"attempts": 1}})
 
 with open("data/data.json", encoding="utf-8") as f:
     data = json.load(f)
@@ -39,6 +39,7 @@ def read_ai(raw, kind, mime):
                 {"type": kind, "data": base64.b64encode(raw).decode(), "mime_type": mime},
             ],
             store=False,
+            timeout=90,  # 답이 안 오면 끊기 (안 정하면 끝없이 기다릴 수 있어)
         )
         texts.append(answer.output_text.strip())
         time.sleep(5)
