@@ -7,12 +7,12 @@ PEOPLE = ["명단", "대상자", "합격자", "미통과자", "미복학자"]
 def people_file(name):
     return any(word in name for word in PEOPLE)
 
-# 2. 학번(20으로 시작하는 숫자 10개)이 든 줄이 3줄 이상이면 명단으로 보고 그 줄들을 지우기
-STUDENT_ID = re.compile(r"(?<!\d)20[0-3]\d{7}(?!\d)")
+# 2. 서로 다른 학번(20으로 시작하는 10자리, *로 가린 것도)이 3개 이상이면 명단으로 보고 글을 통째로 빼기
+# (PDF는 학번과 이름이 다른 줄에 있을 때가 많아서, 학번 줄만 지우면 이름이 남아)
+STUDENT_ID = re.compile(r"(?<!\d)20[0-3]\d[\d*]{6}(?![\d*])")
 
 def hide_people(text):
-    lines = text.split("\n")
-    found = [line for line in lines if STUDENT_ID.search(line)]
-    if len(found) < 3:
+    if len(set(STUDENT_ID.findall(text))) < 3:
         return text
-    return "\n".join(line for line in lines if not STUDENT_ID.search(line))
+    print("학생 명단 같아서 안 넣음")
+    return ""

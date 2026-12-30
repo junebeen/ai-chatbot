@@ -4,6 +4,7 @@ import json
 import os
 import subprocess
 import sys
+from dotenv import load_dotenv
 
 STEPS = [
     ("collect.py", "새 공지와 바뀐 공지 가져오기"),
@@ -42,6 +43,9 @@ def summary(before, after):
     return f"공지 자동 업데이트: 새 공지 {len(new)}개, 바뀐 공지 {len(changed)}개"
 
 def main():
+    load_dotenv()
+    if not os.getenv("GEMINI_API_KEY"):
+        sys.exit("GEMINI_API_KEY가 없어. GitHub에서는 Settings > Secrets and variables > Actions에 넣기")
     before = load_data()
     backup = {}
     for name in FILES:

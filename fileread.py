@@ -25,6 +25,7 @@ with open("data/data.json", encoding="utf-8") as f:
 
 os.makedirs("data/file_text", exist_ok=True)
 MAX_SIZE = 20 * 1024 * 1024  # 20MB보다 큰 파일은 안 읽기
+MAX_SCANS = 10  # AI가 읽어야 하는 쪽이 이보다 많은 PDF는 안 읽기 (하루 사용량을 다 쓰지 않게)
 
 # 2. AI에게 두 번 읽히고, 숫자가 다르면 표시하기
 def read_ai(raw, kind, mime):
@@ -56,8 +57,10 @@ def readable(text):
 
 def read_pdf(raw):
     texts, same = [], True
-    for page in PdfReader(io.BytesIO(raw)).pages:
-        text = page.extract_text().replace("\x00", " ")
+    pages = [(page, page.extract_text().replace("\x00", " ")) for page in PdfReader(io.BytesIO(raw)).pages]
+    if sum(not readable(text) for page, text in pages) > MAX_SCANS:
+        raise ValueError("AI가 읽을 쪽이 너무 많음")
+    for page, text in pages:
         if not readable(text):
             one = PdfWriter()
             one.add_page(page)
@@ -154,6 +157,12 @@ READERS = {
 def text_path(file):
     return "data/file_text/" + os.path.splitext(file["url"].split("/")[-1])[0] + ".txt"
 
+# 학교 사이트나 AI가 잠깐 안 된 것이면 True (다음에 다시 읽기). 없는 파일(404)처럼 다시 해도 안 되는 것은 False
+def try_later(e):
+    code = getattr(e, "status_code", 0) or getattr(getattr(e, "response", None), "status_code", 0)
+    server = isinstance(e, requests.RequestException) or type(e).__module__.startswith("google.genai")
+    return server and (code == 429 or not 400 <= code < 500)
+
 def main():
     # 첨부 글자가 이미 들어 있는 공지는 건너뛰기 (지난번에 인터넷이나 AI가 안 된 공지는 다시 하기)
     todo = [n for n in data if n["files"] and ("file_text" not in n or n.get("file_failed"))]
@@ -181,7 +190,7 @@ def main():
                 text, same = READERS[kind](answer.content)
             except Exception as e:
                 print("실패:", file["name"], "/", type(e).__name__, e)
-                if isinstance(e, requests.RequestException) or hasattr(e, "code"):
+                if try_later(e):
                     n["file_failed"] = True
                 continue
             with open(path, "w", encoding="utf-8") as f:
