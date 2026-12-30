@@ -123,7 +123,7 @@ def show(key, x):
     return {"dates": lambda: f"{x[0]}월 {x[1]}일", "times": lambda: f"{x[0]}:{x[1]:02d}", "money": lambda: f"{x:,}원"}.get(key, lambda: x)()
 
 # 반말로 끝난 문장이 있는지 보기
-CASUAL = re.compile(r"(?:이야|까지야|거야|돼|있어|없어|않아|몰라|하자|해 줘)[.!~]*[ \t]*(?:$|\n|(?<=[.!~ ])(?=[가-힣]))")
+CASUAL = re.compile(r"(?:이야|까지야|거야|돼|있어|없어|않아|몰라|하자|해 줘)(?:[.!~]|[ \t]*$)", re.M)
 
 def problems(answer, ground, rows, now, question=""):
     mine, base, asked = facts_of(answer), facts_of(ground), facts_of(question)
