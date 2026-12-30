@@ -1,0 +1,142 @@
+# 글에서 날짜, 시간, 금액, 전화번호, 이메일을 뽑고, 상태를 계산하고, 답을 검사하는 코드 (AI 안 부름)
+import re
+from datetime import date, datetime, timedelta, timezone
+
+KST = timezone(timedelta(hours=9))
+DAYS = "월화수목금토일"
+
+def plain(text):
+    text = re.sub(r"<[^>]{1,60}>|&nbsp;", " ", text)
+    for a, b in (("’", "'"), ("‘", "'"), ("∼", "~"), ("～", "~"), ("–", "-"), ("：", ":")):
+        text = text.replace(a, b)
+    return text
+
+# 1. 글에 나온 것 모으기. 날짜는 (월, 일), 시간은 (시, 분), 금액은 원
+def facts_of(text):
+    text = plain(text)
+    # 연도를 떼야 "2027. 02. 10."이 2월 10일로 읽혀
+    short = re.sub(r"(?<![\d.-])(?:20\d\d|'?(?:1[3-9]|[23]\d)(?=\s*[.년/]\s*(?:0?[1-9]|1[0-2])\s*[.월/]\s*\d{1,2}))\s*(?:[./-]|년)\s*", " ", text)
+    dates = set()
+    def add(m, d):
+        if 1 <= int(m) <= 12 and 1 <= int(d) <= 31:
+            dates.add((int(m), int(d)))
+    for m, d in re.findall(r"(?<![\d.:])(\d{1,2})\s*(?:[./-]|월)\s*(\d{1,2})(?![\d:])", short):
+        add(m, d)
+    # "12.8(화) ~ 14(월)"처럼 뒤쪽 달을 줄여 쓴 것
+    for m, d, e in re.findall(r"(?<![\d.:])(\d{1,2})\s*(?:[./-]|월)\s*(\d{1,2})(?![\d:])[^\d~\n]{0,12}(?:\d{1,2}\s*[:시]\s*\d{0,2}\s*분?[^\d~\n]{0,6})?[~-]\s*(\d{1,2})(?=\s*(?:일|\.?\s*\(|\.?\s*$|\s))", short, re.M):
+        if int(d) <= int(e):
+            add(m, e)
+    # "7월 1일, 2일" / "1. 20(수), 21(목)"처럼 이어 쓴 것
+    for m, rest in re.findall(r"(?<![\d.:])(\d{1,2})\s*(?:월|[./])\s*(\d{1,2}\s*일?\s*(?:\([^)]{1,3}\))?(?:\s*[,·&]\s*\d{1,2}\s*(?:일|\([월화수목금토일]\)))+)", short):
+        for d in re.findall(r"\d{1,2}", rest):
+            add(m, d)
+    times = {(int(h), int(m)) for h, m in re.findall(r"(?<!\d)(\d{1,2})\s*:\s*(\d{2})(?!\d)", text) if int(h) <= 24 and int(m) < 60}
+    for half, h, m in re.findall(r"(오전|오후)?\s*(?<!\d)(\d{1,2})\s*시(?!간)(?:\s*(\d{1,2})\s*분)?", text):
+        if int(h) <= 24:
+            times.add((int(h) + (12 if half == "오후" and int(h) < 12 else 0), int(m or 0)))
+    # "08-11시"처럼 앞 시간의 "시"를 줄여 쓴 것
+    times |= {(int(h), 0) for h in re.findall(r"(?<![\d.:/-])(\d{1,2})\s*[-~]\s*\d{1,2}\s*시(?!간)", text) if int(h) <= 24}
+    for h, m in re.findall(r"(?:오후|PM|pm)\s*(\d{1,2}):(\d{2})", text):
+        times.add((int(h) % 12 + 12, int(m)))
+    if re.search(r"자정|24:00|24시", text):
+        times |= {(24, 0), (0, 0)}
+    if "정오" in text:
+        times.add((12, 0))
+    money = set()
+    size = {"": 1, "천": 1000, "만": 10000, "십만": 100000, "백만": 1000000, "천만": 10000000, "억": 100000000}
+    for number, unit, rest, thousand in re.findall(r"(\d[\d,]*(?:\.\d+)?)\s*(십만|백만|천만|억|만|천)?\s*(?:(\d[\d,]*)\s*(천)?\s*)?원", text):
+        value = float(number.replace(",", "") or 0) * size[unit]
+        if rest and unit:
+            value += int(rest.replace(",", "") or 0) * (1000 if thousand else 1)
+        money.add(int(round(value)))
+    phones = {re.sub(r"\D", "", p) for p in re.findall(r"(?<!\d)0\d{1,2}\s*[-).]\s*\d{3,4}\s*[-.]\s*\d{4}(?!\d)", text)}
+    mails = {m.lower() for m in re.findall(r"[\w.+-]+@[\w-]+(?:\.[\w-]+)+", text, re.A)}
+    return {"dates": dates, "times": times, "money": money, "phones": phones, "mails": mails}
+
+# 2. 오늘 기준 상태 계산하기
+def now_kst():
+    return datetime.now(KST)
+
+def status(row, now):
+    today, clock = now.strftime("%Y-%m-%d"), now.strftime("%H:%M")
+    start, end = row["start"], row["end"]
+    if start and (today < start or (today == start and row["start_time"] and clock < row["start_time"].zfill(5))):
+        return "시작 전"
+    if end and (today > end or (today == end and row["end_time"] and clock > row["end_time"].zfill(5))):
+        return "마감" if row["kind"] in ("신청", "제출", "납부") else "끝남"
+    if start and end:
+        return "지금 신청 중" if row["kind"] == "신청" else "지금 기간 안"
+    if end:
+        return "마감 전 (시작일은 안 적힘)"
+    return "시작함 (마감일은 안 적힘)"
+
+def day_text(day, clock=""):
+    d = date.fromisoformat(day)
+    return f"{d.year}. {d.month}. {d.day}.({DAYS[d.weekday()]})" + (" " + clock if clock else "")
+
+def row_text(row, now):
+    start = day_text(row["start"], row["start_time"]) if row["start"] else ""
+    if row["start"] == row["end"]:
+        when = start + (" ~ " + row["end_time"] if row["end_time"] and row["end_time"] != row["start_time"] else "")
+    else:
+        when = start + " ~ " + (day_text(row["end"], row["end_time"]) if row["end"] else "")
+    who = "" if row["actor"] in ("", "학생") else f" [{row['actor']}가 하는 일]"
+    return f"{row['what']}: {when.strip()} → {status(row, now)}{who}"
+
+# 3. 답 검사하기: 답의 날짜, 시간, 금액, 전화번호, 메일이 근거 글에 있는지 + 요일과 상태가 계산과 같은지
+WORDS = [("시작 전", r"시작 ?전|시작되지 않|시작하지 않"),
+         ("마감", r"마감됨|마감되었|마감됐|마감된|이미 ?(?:마감|끝)|끝났|종료되|기간이 지[나났]"),
+         ("진행", r"신청 ?중|접수 ?중|모집 ?중|지금 신청할 수|지금 가능|마감 전")]
+NAMES = {"dates": "날짜", "times": "시간", "money": "금액", "phones": "전화번호", "mails": "메일"}
+
+def group(state):
+    return "시작 전" if state == "시작 전" else "마감" if state in ("마감", "끝남") else "진행"
+
+def month_day(day):
+    return (int(day[5:7]), int(day[8:10])) if day else None
+
+def show(key, x):
+    return {"dates": lambda: f"{x[0]}월 {x[1]}일", "times": lambda: f"{x[0]}:{x[1]:02d}", "money": lambda: f"{x:,}원"}.get(key, lambda: x)()
+
+def problems(answer, ground, rows, now, question=""):
+    mine, base, asked = facts_of(answer), facts_of(ground), facts_of(question)
+    base["dates"] |= {(now.month, now.day)} | {month_day(d) for r in rows for d in (r["start"], r["end"]) if d}
+    base["times"] |= {((h + 12) % 24, m) for h, m in base["times"] if h <= 12}  # "오후 3시"를 15:00로 쓴 것
+    base["times"] |= {(h - 12, m) for h, m in base["times"] if h > 12}
+    found = [f"{name} {show(key, x)}이(가) 출처 공지에 없음"
+             for key, name in NAMES.items() for x in sorted(mine[key] - base[key] - asked[key])]
+    # 요일: 연도가 없으면 그 날짜를 가진 일정의 연도로, 일정에도 없으면 작년~내년과 공지에 나온 연도로 보기
+    for y, m, d, w in sorted(set(re.findall(r"(?<![\d.])(?:(20\d\d)\s*[.년/-]\s*)?(\d{1,2})\s*[.월/-]\s*(\d{1,2})\s*[.일]*\s*\(([월화수목금토일])\)", plain(answer)))):
+        years = {int(y)} if y else {int(x[:4]) for r in rows for x in (r["start"], r["end"]) if month_day(x) == (int(m), int(d))}
+        sure = bool(years)
+        years = years or {now.year - 1, now.year, now.year + 1} | {int(x) for x in re.findall(r"20[12]\d", ground)}
+        right = set()
+        for year in years:
+            try:
+                right.add(DAYS[date(year, int(m), int(d)).weekday()])
+            except ValueError:
+                pass
+        if right and w not in right:
+            found.append(f"{m}월 {d}일은 {w}요일이 아님" + (f". 맞는 요일은 {', '.join(sorted(right))}요일" if sure else ""))
+    # 달력에 없는 날짜
+    for m, d in sorted(set(re.findall(r"(?<!\d)(\d{1,2})월\s*(\d{1,2})일", answer))):
+        try:
+            date(2028, int(m), int(d))
+        except ValueError:
+            found.append(f"{m}월 {d}일은 달력에 없는 날짜임")
+    # 상태: 날짜와 상태 말이 같은 줄에 있으면, 그 날짜를 가진 일정의 상태와 비교하기
+    head = ""
+    for line in answer.split("\n"):
+        said = [name for name, words in WORDS if re.search(words, line)]
+        days = facts_of(line)["dates"]
+        item = line.lstrip().startswith(("-", "*", "•")) and not line.lstrip().startswith("**")
+        if not days:
+            if line.strip() and not item:
+                head = said[0] if len(said) == 1 else ""
+            continue
+        if not said and head and item:
+            said = [head]
+        near = [r for r in rows if month_day(r["end"]) in days or month_day(r["start"]) in days]
+        if len(said) == 1 and near and said[0] not in {group(status(r, now)) for r in near}:
+            found.append(f"'{line.strip()[:60]}'의 상태가 틀림. 계산한 상태는 " + ", ".join(sorted({status(r, now) for r in near})))
+    return found

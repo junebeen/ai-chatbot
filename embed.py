@@ -1,3 +1,4 @@
+import hashlib
 import json
 import os
 import time
@@ -17,22 +18,31 @@ if os.path.exists("data/vectors.json"):
     with open("data/vectors.json", encoding="utf-8") as f:
         vectors = json.load(f)
 
-for i, n in enumerate(data):
-    if n["id"] in vectors:
-        continue
+# 어떤 글로 만든 벡터인지 표시해 두고, 글이 바뀌었으면 다시 만들기
+marks = {}
+if os.path.exists("data/vector_marks.json"):
+    with open("data/vector_marks.json", encoding="utf-8") as f:
+        marks = json.load(f)
 
+for i, n in enumerate(data):
     # 3. 공지 하나를 숫자 768개로 바꾸기
     text = (n["body"] + " " + n.get("image_text", ""))[:3000]
+    mark = hashlib.sha256((n["title"] + text).encode()).hexdigest()[:16]
+    if n["id"] in vectors and marks.get(n["id"]) == mark:
+        continue
     answer = client.models.embed_content(
         model="gemini-embedding-2",
         contents="title: " + n["title"] + " | text: " + text,
         config={"output_dimensionality": 768},
     )
     vectors[n["id"]] = [round(x, 5) for x in answer.embeddings[0].values]
+    marks[n["id"]] = mark
 
     # 4. 하나 할 때마다 저장하기
     with open("data/vectors.json", "w", encoding="utf-8") as f:
         json.dump(vectors, f)
+    with open("data/vector_marks.json", "w", encoding="utf-8") as f:
+        json.dump(marks, f)
     print(i + 1, "/", len(data), n["title"])
     time.sleep(2)
 
