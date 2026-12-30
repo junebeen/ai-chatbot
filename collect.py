@@ -11,6 +11,7 @@ from urllib.parse import urljoin
 import requests
 from bs4 import BeautifulSoup
 from bodytrim import notice_id, read_page
+from privacy import hide_people_lines
 
 # 게시판을 늘리고 싶으면 여기에 한 줄 추가하기
 BOARDS = [
@@ -114,6 +115,7 @@ def main():
         try:
             html = get(url)
             new = read_page(html, url)
+            new["body"] = hide_people_lines(new["body"])
         except Exception as e:
             print("못 연 공지:", id, type(e).__name__)
             failed += 1
