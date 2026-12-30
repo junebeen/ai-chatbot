@@ -1,4 +1,5 @@
 # 새로 올라온 공지와 내용이 바뀐 공지만 가져와서 data/data.json에 넣기
+# 예전 공지까지 한꺼번에 모으려면 날짜를 붙이기: python collect.py 2026-01-01
 # 첨부, 이미지, 카드, 검색용 숫자는 다음 단계 파일들이 채워 (순서는 update.py에 있어)
 import hashlib
 import json
@@ -17,6 +18,7 @@ BOARDS = [
     "https://kau.ac.kr/kaulife/acdnoti.php?code=s1201&page=",
 ]
 MOST_PAGES = 10  # 목록은 새 공지가 없는 쪽이 나올 때까지, 많아도 10쪽까지
+MOST_OLD_PAGES = 60  # 예전 공지까지 모을 때는 60쪽까지
 RECHECK_DAYS = 14  # 최근 14일 공지는 내용이 바뀌었는지 다시 보기
 WAIT = 1  # 학교 사이트에 부담을 안 주려고 1초씩 쉬기
 
@@ -32,20 +34,24 @@ def get(url):
     return page.text
 
 # 1. 게시판 목록에서 공지 주소 모으기: {글 번호: 주소}
-def find_links(known):
+# since(예: "2026-01-01")가 있으면 그날 이후 공지를 모두, 없으면 새 공지가 없는 쪽이 나올 때까지만
+def find_links(known, since=""):
     links = {}
     for board in BOARDS:
-        for page in range(1, MOST_PAGES + 1):
+        for page in range(1, (MOST_OLD_PAGES if since else MOST_PAGES) + 1):
             soup = BeautifulSoup(get(board + str(page)), "html.parser")
-            found = {}
+            found, days = {}, []
             for a in soup.select('td.tit a[href*="mode=read"]'):
                 url = urljoin("https://kau.ac.kr/kaulife/", a["href"])
-                found[notice_id(url)] = url
-            if page == 1 and not found:
+                day = a.select_one("li.date")
+                days.append(day.get_text(strip=True) if day else "")
+                if days[-1] >= since:
+                    found[notice_id(url)] = url
+            if page == 1 and not days:
                 sys.exit("목록에서 공지를 하나도 못 찾았어. 학교 사이트 모양이 바뀐 것 같아: " + board)
             new = [id for id in found if id not in known and id not in links]
             links.update(found)
-            if not new:
+            if (not found or max(days) < since) if since else not new:
                 break
     return links
 
@@ -86,7 +92,12 @@ def merge(new, old):
         forget_image(new["id"])
     return new, "바뀐 공지" if changed else ""
 
+def save(known):
+    with open(DATA, "w", encoding="utf-8") as f:
+        json.dump(list(known.values()), f, ensure_ascii=False, indent=2)
+
 def main():
+    since = sys.argv[1] if len(sys.argv) > 1 else ""
     with open(DATA, encoding="utf-8") as f:
         known = {n["id"]: n for n in json.load(f)}
     missing = {}
@@ -97,9 +108,9 @@ def main():
 
     # 5. 하나씩 열어 보기. 하나가 안 열리면 넘어가고, 3번 이어서 안 열리면 멈추기
     failed = 0
-    chosen = choose(find_links(known), known)
+    chosen = choose(find_links(known, since), known)
     print("열어 볼 공지:", len(chosen), "개")
-    for id, url in chosen.items():
+    for i, (id, url) in enumerate(chosen.items(), start=1):
         try:
             html = get(url)
             new = read_page(html, url)
@@ -121,9 +132,10 @@ def main():
         if new["has_image"] and not os.path.exists(IMAGE_TEXT + id + ".txt"):
             with open(PAGES + id + ".html", "w", encoding="utf-8") as f:
                 f.write(html)
-
-    with open(DATA, "w", encoding="utf-8") as f:
-        json.dump(list(known.values()), f, ensure_ascii=False, indent=2)
+        if i % 50 == 0:
+            save(known)
+            print(i, "/", len(chosen), flush=True)
+    save(known)
 
 if __name__ == "__main__":
     main()

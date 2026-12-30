@@ -62,9 +62,9 @@ if question:
     if asked >= MAX_QUESTIONS:
         reply = {"role": "assistant", "text": "질문을 너무 많이 했어요. 잠시 뒤 새로고침하고 다시 물어봐 주세요."}
     else:
-        with st.spinner("공지를 찾고 있어요..."):
+        with st.status("공지를 찾고 있어요...") as box:
             try:
-                result = answer(question, before)
+                result = answer(question, before, tell=lambda text: box.update(label=text))
                 reply = {"role": "assistant", "text": result["answer"], "sources": result["sources"]}
             except Exception as e:
                 print("답변 실패:", type(e).__name__)

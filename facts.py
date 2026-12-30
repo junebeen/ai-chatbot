@@ -83,6 +83,30 @@ def row_text(row, now):
     who = "" if row["actor"] in ("", "학생") else f" [{row['actor']}가 하는 일]"
     return f"{row['what']}: {when.strip()} → {status(row, now)}{who}"
 
+# 질문에 적힌 기간 찾기: "1월 10일부터 15일", "1/10~1/15", "이번 주", "내일" → (첫날, 끝날). 없으면 None
+def asked_days(question, now):
+    today = now.date()
+    monday = today - timedelta(days=today.weekday())
+    for word, first, last in (("오늘", today, today), ("내일", today + timedelta(days=1), today + timedelta(days=1)),
+                              ("모레", today + timedelta(days=2), today + timedelta(days=2)),
+                              ("이번 ?주", monday, monday + timedelta(days=6)),
+                              ("다음 ?주", monday + timedelta(days=7), monday + timedelta(days=13))):
+        if re.search(word, question):
+            return str(first), str(last)
+    found = re.search(r"(?:(20\d\d)\s*[년.]\s*)?(\d{1,2})\s*[월/.]\s*(\d{1,2})\s*일?\s*(?:부터|에서|[~-])\s*(?:(\d{1,2})\s*[월/.]\s*)?(\d{1,2})\s*일?", question)
+    if not found:
+        return None
+    year, m1, d1, m2, d2 = (int(x) if x else 0 for x in found.groups())
+    ranges = []
+    for y in [year] if year else [now.year - 1, now.year, now.year + 1]:
+        try:
+            first = date(y, m1, d1)
+            last = date(y + (1 if (m2 or m1) < m1 else 0), m2 or m1, d2)
+            ranges.append((abs((first - today).days), str(first), str(last)))
+        except ValueError:
+            pass
+    return min(ranges)[1:] if ranges else None  # 연도가 없으면 오늘과 가장 가까운 해로 보기
+
 # 3. 답 검사하기: 답의 날짜, 시간, 금액, 전화번호, 메일이 근거 글에 있는지 + 요일과 상태가 계산과 같은지
 WORDS = [("시작 전", r"시작 ?전|시작되지 않|시작하지 않"),
          ("마감", r"마감됨|마감되었|마감됐|마감된|이미 ?(?:마감|끝)|끝났|종료되|기간이 지[나났]"),
@@ -97,6 +121,9 @@ def month_day(day):
 
 def show(key, x):
     return {"dates": lambda: f"{x[0]}월 {x[1]}일", "times": lambda: f"{x[0]}:{x[1]:02d}", "money": lambda: f"{x:,}원"}.get(key, lambda: x)()
+
+# 반말로 끝난 문장이 있는지 보기
+CASUAL = re.compile(r"(?:이야|까지야|거야|돼|있어|없어|않아|몰라|하자|해 줘)[.!~]*[ \t]*(?:$|\n|(?<=[.!~ ])(?=[가-힣]))")
 
 def problems(answer, ground, rows, now, question=""):
     mine, base, asked = facts_of(answer), facts_of(ground), facts_of(question)
@@ -118,6 +145,8 @@ def problems(answer, ground, rows, now, question=""):
                 pass
         if right and w not in right:
             found.append(f"{m}월 {d}일은 {w}요일이 아님" + (f". 맞는 요일은 {', '.join(sorted(right))}요일" if sure else ""))
+    if CASUAL.search(answer):
+        found.append("반말로 끝난 문장이 있음. 모두 존댓말로 써")
     # 달력에 없는 날짜
     for m, d in sorted(set(re.findall(r"(?<!\d)(\d{1,2})월\s*(\d{1,2})일", answer))):
         try:
