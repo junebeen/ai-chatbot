@@ -13,6 +13,7 @@ from bs4 import BeautifulSoup
 from dotenv import load_dotenv
 from google import genai
 from PIL import Image
+from privacy import hide_people
 
 PROMPT = """이 그림에 있는 글자를 제목부터 빠짐없이 그대로 적어 줘. 날짜와 요일은 특히 정확하게 적어. 표는 줄마다 칸을 | 로 나눠 적어. 없는 내용은 지어내지 말고, 설명도 붙이지 마. 글자가 없으면 '없음'이라고만 적어."""
 
@@ -79,9 +80,10 @@ def main():
     # 4. 이미지가 있는데 아직 안 읽은 공지 모두 읽기
     for n in data:
         filename = "data/image_text/" + n["id"] + ".txt"
-        if not n["has_image"] or os.path.exists(filename):
+        page = "data/pages/" + n["id"] + ".html"
+        if not n["has_image"] or os.path.exists(filename) or not os.path.exists(page):
             continue
-        with open("data/pages/" + n["id"] + ".html", encoding="utf-8") as f:
+        with open(page, encoding="utf-8") as f:
             soup = BeautifulSoup(f.read(), "html.parser")
         texts, failed = [], []
         for i, img in enumerate(soup.select(".view_conts img"), start=1):
@@ -98,7 +100,7 @@ def main():
         else:
             missing.pop(n["id"], None)
         with open(filename, "w", encoding="utf-8") as f:
-            f.write("\n\n".join(t for t in texts if t))
+            f.write(hide_people("\n\n".join(t for t in texts if t)))
         with open("data/image_missing.json", "w", encoding="utf-8") as f:
             json.dump(missing, f, ensure_ascii=False, indent=1)
         print("저장:", n["id"], "그림", len(texts), "장", "| 못 읽음: " + ", ".join(failed) if failed else "")
@@ -110,7 +112,7 @@ def main():
             with open(filename, encoding="utf-8") as f:
                 n["image_text"] = f.read()
         n.pop("image_missing", None)
-        if n["id"] in missing:
+        if n["has_image"] and n["id"] in missing:
             n["image_missing"] = True
     with open("data/data.json", "w", encoding="utf-8") as f:
         json.dump(data, f, ensure_ascii=False, indent=2)

@@ -14,6 +14,7 @@ import requests
 from dotenv import load_dotenv
 from google import genai
 from pypdf import PdfReader, PdfWriter
+from privacy import hide_people, people_file
 
 # 1. 키와 공지 불러오기
 load_dotenv()
@@ -149,20 +150,21 @@ READERS = {
 }
 
 # 8. 첨부파일을 하나씩 읽어서 저장하기
-# 이름에 이런 말이 있으면 학생 이름과 학번이 든 개인정보라서 안 읽기
-PEOPLE = ["명단", "대상자", "합격자", "미통과자", "미복학자"]
 
 def text_path(file):
     return "data/file_text/" + os.path.splitext(file["url"].split("/")[-1])[0] + ".txt"
 
 def main():
-    for n in data:
+    # 첨부 글자가 이미 들어 있는 공지는 건너뛰기 (지난번에 인터넷이나 AI가 안 된 공지는 다시 하기)
+    todo = [n for n in data if n["files"] and ("file_text" not in n or n.get("file_failed"))]
+    for n in todo:
+        n.pop("file_failed", None)
         for file in n["files"]:
             path = text_path(file)
             kind = os.path.splitext(file["name"])[1].lower()
             if os.path.exists(path):
                 continue
-            if any(word in file["name"] for word in PEOPLE):
+            if people_file(file["name"]):
                 print("개인정보라서 안 읽음:", file["name"])
                 continue
             if kind not in READERS:
@@ -179,9 +181,11 @@ def main():
                 text, same = READERS[kind](answer.content)
             except Exception as e:
                 print("실패:", file["name"], "/", type(e).__name__, e)
+                if isinstance(e, requests.RequestException) or hasattr(e, "code"):
+                    n["file_failed"] = True
                 continue
             with open(path, "w", encoding="utf-8") as f:
-                f.write(text)
+                f.write(hide_people(text))
             if same and text:
                 print("저장:", file["name"], len(text), "글자")
             else:
@@ -191,10 +195,10 @@ def main():
             time.sleep(0.5)
 
     # 9. 읽은 글자를 data.json에 합치기
-    for n in data:
+    for n in todo:
         texts = []
         for file in n["files"]:
-            if os.path.exists(text_path(file)):
+            if os.path.exists(text_path(file)) and not people_file(file["name"]):
                 with open(text_path(file), encoding="utf-8") as f:
                     texts.append("[첨부: " + file["name"] + "]\n" + f.read())
         if texts:

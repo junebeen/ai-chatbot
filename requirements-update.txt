@@ -1,0 +1,9 @@
+# update.py를 돌릴 때만 필요한 것들 (챗봇 사이트는 requirements.txt만 써)
+google-genai>=3.12
+python-dotenv
+requests
+beautifulsoup4
+pillow
+pypdf
+olefile
+openpyxl

@@ -1,9 +1,20 @@
+import importlib
+import os
+import sys
 import streamlit as st
 
 st.set_page_config(page_title="KAU 공지 챗봇", page_icon="✈️")
 
 # 1. answer.py 불러오기 (API 키는 Streamlit Secrets에서 읽어)
-from answer import answer
+# 공지 파일이 새로 바뀌면(mark가 달라지면) 다시 불러와서 새 공지로 답하기
+@st.cache_resource(max_entries=1, show_spinner=False)
+def load_answer(mark):
+    for name in ("answer", "search"):
+        sys.modules.pop(name, None)
+    return importlib.import_module("answer").answer
+
+FILES = ["data/data.json", "data/cards.json", "data/pieces.json", "data/vectors.json"]
+answer = load_answer(tuple(os.path.getmtime(name) for name in FILES))
 
 MAX_QUESTIONS = 30
 EXAMPLES = [
