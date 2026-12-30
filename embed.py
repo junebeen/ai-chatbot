@@ -8,7 +8,7 @@ from models import EMBED, EMBED_SIZE
 
 # 1. 키와 공지 불러오기
 load_dotenv()
-client = genai.Client(api_key=os.getenv("GEMINI_API_KEY"))
+client = genai.Client(api_key=os.getenv("GEMINI_API_KEY"), http_options={"timeout": 60000})  # 60초
 
 with open("data/data.json", encoding="utf-8") as f:
     data = json.load(f)
