@@ -126,6 +126,8 @@ def show(key, x):
 # 반말로 끝난 문장이 있는지 보기
 CASUAL = re.compile(r"(?:이야|까지야|거야|돼|있어|없어|않아|몰라|하자|해 줘)(?:[.!~]|[ \t]*$)", re.M)
 
+TONE = "반말로 끝난 문장이 있음. 모두 존댓말로 써"
+
 def problems(answer, ground, rows, now, question=""):
     mine, base, asked = facts_of(answer), facts_of(ground), facts_of(question)
     base["dates"] |= {(now.month, now.day)} | {month_day(d) for r in rows for d in (r["start"], r["end"]) if d}
@@ -147,7 +149,7 @@ def problems(answer, ground, rows, now, question=""):
         if right and w not in right:
             found.append(f"{m}월 {d}일은 {w}요일이 아님" + (f". 맞는 요일은 {', '.join(sorted(right))}요일" if sure else ""))
     if CASUAL.search(answer):
-        found.append("반말로 끝난 문장이 있음. 모두 존댓말로 써")
+        found.append(TONE)
     # 달력에 없는 날짜
     for m, d in sorted(set(re.findall(r"(?<!\d)(\d{1,2})월\s*(\d{1,2})일", answer))):
         try:

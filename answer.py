@@ -6,7 +6,7 @@ import re
 import time
 from concurrent.futures import FIRST_COMPLETED, ThreadPoolExecutor, wait
 from google import genai
-from facts import asked_days, day_text, group, now_kst, problems, row_text, status
+from facts import TONE, asked_days, day_text, group, now_kst, problems, row_text, status
 from search import data, search
 from models import MAIN, BACKUP
 
@@ -181,6 +181,19 @@ def split_sources(text, notices):
     # AI가 쓴 인터넷 주소는 지우기 (링크는 우리가 가진 공지 주소만)
     return re.sub(r"https?://[^\s)\]]+", "(원문 참고)", text), used
 
+# 다시 써도 공지와 안 맞는 줄은 빼고 내보내기. 첫 줄(핵심 답)이 틀렸으면 답 대신 원문을 보라고 하기
+# (말투만 걸린 것은 내용이 맞으니까 그대로 두기)
+def drop_wrong(text, used, check):
+    lines = [line for line in text.split("\n") if line.strip()]
+    bad = [line for line in lines if any(p != TONE for p in check(line))]
+    if not bad:
+        return text
+    print("뺀 줄:", " / ".join(bad))
+    if lines[0] in bad or len(bad) == len(lines) - 1:
+        return "정확한 내용을 확인하지 못했어요. 아래 원문 공지에서 확인해 주세요." if used else "공지에서 찾지 못했어요."
+    good = "\n".join(line for line in text.split("\n") if line not in bad)
+    return good + "\n\n확인되지 않은 내용은 뺐어요. 자세한 것은 원문 공지에서 확인해 주세요."
+
 # 답을 저장하고 걸린 시간을 붙여서 돌려주기
 def save(key, result, start):
     if len(SAVED) >= 500:
@@ -241,6 +254,7 @@ def answer(question, before=None, tell=lambda text: None):
                 text, used = text2, used2
         except Exception as e:
             print("다시 쓰기 실패:", type(e).__name__)
+        text = drop_wrong(text, used, lambda line: check(line, used))
 
     # 못 읽은 이미지가 있는 공지를 썼으면 알려 주기
     if any(n.get("image_missing") for n in used) and "이미지" not in text:
