@@ -96,7 +96,18 @@ def asked_days(question, now):
     found = re.search(r"(?:(20\d\d)\s*[년.]\s*)?(\d{1,2})\s*[월/.]\s*(\d{1,2})\s*일?\s*(?:부터|에서|[~-])\s*(?:(\d{1,2})\s*[월/.]\s*)?(\d{1,2})\s*일?", question)
     if not found:  # "1월 10일에 마감되는 거"처럼 하루만 물은 것
         one = re.search(r"(?:20\d\d\s*[년.]\s*)?\d{1,2}\s*월\s*(\d{1,2})\s*일", question)
-        return asked_days(one.group() + "부터 " + one.group(1) + "일", now) if one else None
+        if one:
+            days = asked_days(one.group() + "부터 " + one.group(1) + "일", now)
+            if days and re.match(r"\s*(?:쯤|경|전후|즈음)", question[one.end():]):  # "20일쯤"은 앞뒤 3일까지
+                first, last = (date.fromisoformat(d) for d in days)
+                days = str(first - timedelta(days=3)), str(last + timedelta(days=3))
+            return days
+        month = re.search(r"(?<![\d.])(1[0-2]|[1-9])\s*월(?!요일)", question)  # "1월 일정"은 그 달 전체
+        if month and re.search("일정|마감", question):
+            m = int(month.group(1))
+            y = min((now.year - 1, now.year, now.year + 1), key=lambda y: abs((date(y, m, 15) - today).days))
+            return str(date(y, m, 1)), str(date(y + m // 12, m % 12 + 1, 1) - timedelta(days=1))
+        return None
     # "학점 3.5~4.5"는 날짜가 아니야
     if (re.search("학점|평점", question) and not re.search("[월일/]", found.group())):
         return None

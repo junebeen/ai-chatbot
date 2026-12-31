@@ -1,0 +1,86 @@
+import re
+from facts import facts_of, group, month_day, row_text, status
+
+# 답에서 빠진 일정을 코드가 채우기 (AI는 목록이 길면 몇 개를 빠뜨릴 때가 있어)
+
+TODO = ("신청", "제출", "납부")  # 마감이 있는 일들
+MOST = 12  # 채워 넣는 일정은 12개까지
+
+# 특정한 주제가 아니라 일정 전체를 묻는 말들. 이것들을 빼고 남는 말이 있으면 그 주제만 묻는 질문이야
+COMMON = (r"학사|일정|\d+|월|일|쯤|경|부터|까지|사이|안에|오늘|내일|모레|이번|다음|주에?|달|학교|마감|신청|제출|되는|하는|있는|"
+          r"챙겨야|해야|할|거|것|게|뭐|뭐가|무엇|있어|있나|있을까|있지|알려|줘|주세요|요|다|전부|모두|나|이나|이랑|랑|에|은|는|이|가|을|를|[^가-힣a-zA-Z]")
+
+def broad(question):
+    return not re.sub(COMMON, "", question)
+
+# 1. 물은 기간에 시작하거나 끝나는 일정 고르기: [(공지, 일정)]
+# ("마감"이나 "까지"를 물으면 끝나는 것만. 수업 기간은 수업을 물을 때만)
+def rows_between(question, days, notices, card_of):
+    names = ("end",) if re.search("마감|까지|끝나", question) else ("start", "end")
+    found = []
+    for n in notices:
+        for r in card_of(n)["rows"]:
+            inside = any(r[name] and days[0] <= r[name] <= days[1] for name in names)
+            lesson = r["kind"] == "수업" and not re.search("수업|강의|계절", question)
+            if inside and not lesson and r["actor"] in ("", "학생"):
+                found.append((n, r))
+    return sorted(found, key=lambda x: x[1]["end"] or x[1]["start"])[:60]
+
+# 2. "지금 공모전 뭐 있어?"처럼 물으면, 제목에 그 주제가 있고 아직 할 일이 남은 공지 고르기
+def rows_open(question, notices, card_of, now):
+    if not re.search("지금|현재|요즘|아직|앞으로", question) or not re.search("뭐|있|알려|추천|목록", question):
+        return []
+    topics = [w for w in re.findall("[가-힣]{3,}", question) if w[:3] in ("공모전", "장학금", "경진대", "동아리", "봉사활", "멘토링")]
+    if "대회" in question:
+        topics.append("대회")
+    found = []
+    for n in notices:
+        if any(w[:3] in n["title"] for w in topics):
+            left = [r for r in card_of(n)["rows"] if r["kind"] in TODO and r["actor"] in ("", "학생") and group(status(r, now)) != "마감"]
+            found += [(n, r) for r in left[:1]]
+    return found
+
+def pairs(text):
+    text = re.sub(r"[^가-힣a-zA-Z0-9]", "", text)
+    return {text[i:i + 2] for i in range(len(text) - 1)}
+
+# 이름이 많이(60% 넘게) 겹치는지. "공과대학 융합전공"과 "AI융합대학 융합전공"은 다른 것으로 봐야 해서 절반보다 높게 잡았어
+def same_name(name, text):
+    name = re.sub(r"20\d\d학년도|학부생|재학생|신청|제출|접수|안내|기간", "", name) or name
+    return len(pairs(name) & pairs(text)) > len(pairs(name)) * 0.6
+
+# 3. 이 일정이 답에 이미 있는지: 같은 날짜가 있는 줄에 일정 이름이 많이 겹치면 있는 것으로 보기
+def told(text, r):
+    days = {month_day(r["end"]), month_day(r["start"])} - {None}
+    return any(days & facts_of(line)["dates"] and same_name(r["what"], line) for line in text.split("\n"))
+
+# 일정 한 줄: 이름만 봐서는 무엇인지 모르면 공지 제목도 쓰기
+def line_of(n, r, c, now):
+    name, when = row_text(r, now).split(" → ")[0].split(": ", 1)
+    if not same_name(name, n["title"]):
+        title = n["title"].strip()
+        name += f" ({title[:40] + ('...' if len(title) > 40 else '')})"
+    return f"- {name}: {when}" + (f" (외부: {c['host'] or '다른 기관'})" if c["owner"] == "외부" else "")
+
+# 4. 빠진 일정을 답 뒤에 붙이기: (답, 새로 쓴 공지들)
+def add_missing(text, picked, head, question, card_of, now):
+    missing = []
+    for n, r in picked:
+        # 마감을 물으면 신청, 제출, 납부만. 다른 학교 수업의 자잘한 일정은 그걸 물을 때만
+        if re.search("마감|신청|제출", question) and r["kind"] not in TODO:
+            continue
+        if "학점교류" in n["title"] and "학점교류" not in question:
+            continue
+        line = line_of(n, r, card_of(n), now)
+        if not told("\n".join([text] + [m[0] for m in missing]), r):
+            missing.append((line, n))
+    if not missing:
+        return text, []
+    # 너무 많으면 우리 학교 것부터 남기고, 순서는 날짜대로 그대로
+    keep = sorted(missing, key=lambda m: "(외부: " in m[0])[:MOST]
+    lines, added = [m[0] for m in missing if m in keep], [m[1] for m in missing if m in keep]
+    if len(missing) > MOST:
+        lines.append(f"\n이 밖에도 {len(missing) - MOST}개가 더 있어요. 기간을 좁혀서 물어보면 모두 보여 드릴게요.")
+    if text.startswith("공지에서 찾지 못했어요"):
+        return head + "\n" + "\n".join(lines), added
+    return text + "\n\n" + head + "\n" + "\n".join(lines), added
