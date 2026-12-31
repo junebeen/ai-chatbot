@@ -6,6 +6,7 @@ from datetime import date, timedelta
 from dotenv import load_dotenv
 from google import genai
 from models import EMBED, EMBED_SIZE
+from series import mark_series, spread, time_weight, times
 
 # 1. 키, 공지, 벡터 불러오기
 load_dotenv()
@@ -39,6 +40,8 @@ for n in data:
     n["body_cut"] = cut(n["body"] + " " + n.get("image_text", ""))
     for p in n["title_cut"] | n["body_cut"]:
         count[p] = count.get(p, 0) + 1
+
+mark_series(data)  # 학기마다 되풀이되는 공지끼리 묶어 두기
 
 # 첨부 조각도 두 글자씩 자르고, 어느 공지 것인지 묶어 두기
 files = {}
@@ -113,8 +116,13 @@ def search(question, k=5, before=()):
     for n in data:
         if n["id"] in points and n["date"] >= recent:
             points[n["id"]] *= 1.1
+    # 되풀이되는 공지는 질문의 시기와 안 맞는 것(시기가 없으면 지난 것)을 아래로
+    asked = times(question)
+    for n in data:
+        if n["id"] in points:
+            points[n["id"]] *= time_weight(n, asked)
     best = sorted(data, key=lambda n: points.get(n["id"], 0), reverse=True)
-    best = [n for n in best[:k] if n["id"] in points]
+    best = [n for n in spread(best[:k]) if n["id"] in points]
     # 앞 답에 쓴 공지(before: 주소들)가 있으면 8등 다음에 끼워 넣기
     old = [n for n in data if n["url"] in before and n not in best[:8]]
     best = best[:8] + old + [n for n in best[8:] if n not in old]
