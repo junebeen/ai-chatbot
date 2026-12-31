@@ -103,10 +103,15 @@ def asked_days(question, now):
                 days = str(first - timedelta(days=3)), str(last + timedelta(days=3))
             return days
         month = re.search(r"(?<![\d.])(1[0-2]|[1-9])\s*월(?!요일)", question)  # "1월 일정"은 그 달 전체
-        if month and re.search("일정|마감", question):
+        if month and re.search("일정|마감|시작|끝나|월 ?(?:초|중순|말(?!고))", question):
             m = int(month.group(1))
             y = min((now.year - 1, now.year, now.year + 1), key=lambda y: abs((date(y, m, 15) - today).days))
-            return str(date(y, m, 1)), str(date(y + m // 12, m % 12 + 1, 1) - timedelta(days=1))
+            first, last = date(y, m, 1), date(y + m // 12, m % 12 + 1, 1) - timedelta(days=1)
+            part = re.match(r"\s*월\s*(초|중순|말(?!고))", question[month.end(1):])  # 초는 1~10일, 중순은 11~20일, 말은 21일부터
+            if part:
+                first = {"초": first, "중순": date(y, m, 11), "말": date(y, m, 21)}[part.group(1)]
+                last = {"초": date(y, m, 10), "중순": date(y, m, 20), "말": last}[part.group(1)]
+            return str(first), str(last)
         return None
     # "학점 3.5~4.5"는 날짜가 아니야
     if (re.search("학점|평점", question) and not re.search("[월일/]", found.group())):

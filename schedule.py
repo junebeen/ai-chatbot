@@ -7,7 +7,7 @@ TODO = ("신청", "제출", "납부")  # 마감이 있는 일들
 MOST = 12  # 채워 넣는 일정은 12개까지
 
 # 특정한 주제가 아니라 일정 전체를 묻는 말들. 이것들을 빼고 남는 말이 있으면 그 주제만 묻는 질문이야
-COMMON = (r"학사|일정|\d+|월|일|쯤|경|부터|까지|사이|안에|오늘|내일|모레|이번|다음|주에?|달|학교|마감|신청|제출|되는|하는|있는|"
+COMMON = (r"끝나는|끝나|시작하는|시작되는|시작|초에?|중순|말에?|학사|일정|\d+|월|일|쯤|경|부터|까지|사이|안에|오늘|내일|모레|이번|다음|주에?|달|학교|마감|신청|제출|되는|하는|있는|"
           r"챙겨야|해야|할|거|것|게|뭐|뭐가|무엇|있어|있나|있을까|있지|알려|줘|주세요|요|다|전부|모두|나|이나|이랑|랑|에|은|는|이|가|을|를|[^가-힣a-zA-Z]")
 
 def broad(question):
@@ -66,6 +66,9 @@ def line_of(n, r, c, now):
 def add_missing(text, picked, head, question, card_of, now):
     missing = []
     for n, r in picked:
+        # 끝나는 것을 물으면 이미 끝난 것은 빼기
+        if re.search("마감|끝나", question) and status(r, now) in ("마감", "끝남"):
+            continue
         # 마감을 물으면 신청, 제출, 납부만. 다른 학교 수업의 자잘한 일정은 그걸 물을 때만
         if re.search("마감|신청|제출", question) and r["kind"] not in TODO:
             continue
@@ -83,4 +86,8 @@ def add_missing(text, picked, head, question, card_of, now):
         lines.append(f"\n이 밖에도 {len(missing) - MOST}개가 더 있어요. 기간을 좁혀서 물어보면 모두 보여 드릴게요.")
     if text.startswith("공지에서 찾지 못했어요"):
         return head + "\n" + "\n".join(lines), added
+    # 채운 것이 있는데 "없어요"로 시작하면 앞뒤가 안 맞으니까, 채운 것을 앞에 쓰고 그 줄은 빼기
+    first, _, rest = text.partition("\n")
+    if re.search("찾지 못했|없어요|없습니다", first) and rest.strip():
+        return head + "\n" + "\n".join(lines) + "\n\n" + rest.strip(), added
     return text + "\n\n" + head + "\n" + "\n".join(lines), added
