@@ -2,8 +2,8 @@
 # 하는 일은 파일마다 나뉘어 있고, 여기서는 순서대로 부르기만 해:
 #   crawl.py(목록 가져오기) + trim.py(목록 다듬기) → bodycrawl.py(본문 가져오기) + bodytrim.py(본문 다듬기) → merge.py(합치기)
 # 예전 공지까지 한꺼번에 모으려면 날짜를 붙이기: python collect.py 2026-01-01
-import json
-import os
+import json #공지를 JSON 파일로 저장하는 도구 (파이썬 기본)
+import os #os에서 동작
 import sys
 from bodycrawl import choose, keep_page, open_notice
 from crawl import find_links
@@ -14,11 +14,11 @@ IMAGE_MISSING = "data/image_missing.json"
 
 def load(name):
     with open(name, encoding="utf-8") as f:
-        return json.load(f)
+        return json.load(f) #책펴기
 
 def save(known):
     with open(DATA, "w", encoding="utf-8") as f:
-        json.dump(list(known.values()), f, ensure_ascii=False, indent=2)
+        json.dump(list(known.values()), f, ensure_ascii=False, indent=2)  # 한글 그대로, 보기 좋게 저장. ensure_ascii=False 사람이 알아볼 수 있게, indent 들여쓰기
 
 def main():
     since = sys.argv[1] if len(sys.argv) > 1 else ""

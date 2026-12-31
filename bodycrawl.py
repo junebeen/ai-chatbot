@@ -1,8 +1,8 @@
 # 3단계: 공지를 하나씩 열어서 본문 가져오기 (본문 다듬기는 bodytrim.py가 해)
 import hashlib
-import os
+import os #os에서 동작
 from datetime import date, timedelta
-from bs4 import BeautifulSoup
+from bs4 import BeautifulSoup #html에서 골라내는 도구
 from bodytrim import read_page
 from crawl import get
 from privacy import hide_people_lines
@@ -31,7 +31,7 @@ def image_mark(html):
 
 # 공지 하나를 열어서 다듬기: (공지, 페이지 html)
 def open_notice(url):
-    html = get(url)
+    html = get(url) # 접속해서 가져오기
     n = read_page(html, url)
     n["body"] = hide_people_lines(n["body"])
     n["image_mark"] = image_mark(html)
@@ -40,6 +40,7 @@ def open_notice(url):
 # 이미지를 읽어야 하는 공지만 페이지를 저장해 두기 (imageread.py가 여기서 이미지를 찾아)
 def keep_page(n, html):
     if n["has_image"] and not image_done(n["id"]):
-        os.makedirs(PAGES, exist_ok=True)
+        os.makedirs(PAGES, exist_ok=True) #폴더만들기
+        # 파일 이름 (예: data/pages/notice_11634.html)
         with open(PAGES + n["id"] + ".html", "w", encoding="utf-8") as f:
             f.write(html)
