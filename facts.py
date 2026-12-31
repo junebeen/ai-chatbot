@@ -96,7 +96,23 @@ def asked_days(question, now):
     found = re.search(r"(?:(20\d\d)\s*[년.]\s*)?(\d{1,2})\s*[월/.]\s*(\d{1,2})\s*일?\s*(?:부터|에서|[~-])\s*(?:(\d{1,2})\s*[월/.]\s*)?(\d{1,2})\s*일?", question)
     if not found:  # "1월 10일에 마감되는 거"처럼 하루만 물은 것
         one = re.search(r"(?:20\d\d\s*[년.]\s*)?\d{1,2}\s*월\s*(\d{1,2})\s*일", question)
-        return asked_days(one.group() + "부터 " + one.group(1) + "일", now) if one else None
+        if one:
+            days = asked_days(one.group() + "부터 " + one.group(1) + "일", now)
+            if days and re.match(r"\s*(?:쯤|경|전후|즈음)", question[one.end():]):  # "20일쯤"은 앞뒤 3일까지
+                first, last = (date.fromisoformat(d) for d in days)
+                days = str(first - timedelta(days=3)), str(last + timedelta(days=3))
+            return days
+        month = re.search(r"(?<![\d.])(1[0-2]|[1-9])\s*월(?!요일)", question)  # "1월 일정"은 그 달 전체
+        if month and re.search("일정|마감|시작|끝나|월 ?(?:초|중순|말(?!고))", question):
+            m = int(month.group(1))
+            y = min((now.year - 1, now.year, now.year + 1), key=lambda y: abs((date(y, m, 15) - today).days))
+            first, last = date(y, m, 1), date(y + m // 12, m % 12 + 1, 1) - timedelta(days=1)
+            part = re.match(r"\s*월\s*(초|중순|말(?!고))", question[month.end(1):])  # 초는 1~10일, 중순은 11~20일, 말은 21일부터
+            if part:
+                first = {"초": first, "중순": date(y, m, 11), "말": date(y, m, 21)}[part.group(1)]
+                last = {"초": date(y, m, 10), "중순": date(y, m, 20), "말": last}[part.group(1)]
+            return str(first), str(last)
+        return None
     # "학점 3.5~4.5"는 날짜가 아니야
     if (re.search("학점|평점", question) and not re.search("[월일/]", found.group())):
         return None
@@ -163,6 +179,8 @@ def problems(answer, ground, rows, now, question=""):
     head = ""
     for line in answer.split("\n"):
         said = [name for name, words in WORDS if re.search(words, line)]
+        if re.search("만 남|아직 남", line):  # "신청은 마감되었고 제출만 남음"은 아직 할 일이 있다는 말
+            said = ["진행"]
         days = facts_of(line)["dates"]
         item = line.lstrip().startswith(("-", "*", "•")) and not line.lstrip().startswith("**")
         if not days:
