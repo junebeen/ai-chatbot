@@ -6,7 +6,7 @@ from urllib.parse import urljoin, urlparse, parse_qs
 def notice_id(url):
     parsed = urlparse(url)
     board = parsed.path.split("/")[-1].replace(".php", "")
-    seq = parse_qs(parsed.query)["seq"][0]
+    seq = parse_qs(parsed.query)["seq"][0] #왼쪽에서 오른쪽으로 한 단계씩 글자를 깎기
     return board + "_" + seq
 
 # 2. 공지 페이지(html) 하나에서 필요한 것만 뽑기. 학교 사이트 모양이 바뀌면 여기만 고치면 돼
