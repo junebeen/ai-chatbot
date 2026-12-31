@@ -57,7 +57,7 @@ def told(text, r):
 # 일정 한 줄: 이름만 봐서는 무엇인지 모르면 공지 제목도 쓰기
 def line_of(n, r, c, now):
     name, when = row_text(r, now).split(" → ")[0].split(": ", 1)
-    if not same_name(name, n["title"]):
+    if len(pairs(name) & pairs(n["title"])) <= len(pairs(name)) * 0.6:
         title = n["title"].strip()
         name += f" ({title[:40] + ('...' if len(title) > 40 else '')})"
     return f"- {name}: {when}" + (f" (외부: {c['host'] or '다른 기관'})" if c["owner"] == "외부" else "")
