@@ -13,14 +13,19 @@
 | 날짜, 금액, 상태 계산하고 답 검사하기 | `facts.py` |
 | AI 모델 이름 | `models.py` |
 | 새 공지 업데이트 (아래 단계를 순서대로 실행) | `update.py` |
-| 1. 새 공지와 바뀐 공지 가져오기 | `collect.py` (페이지에서 뽑기는 `bodytrim.py`) |
+| 1. 새 공지와 바뀐 공지 가져오기 | `collect.py` (아래 다섯 파일을 순서대로 부르기만 해) |
+| 1-1. 목록 가져오기 | `crawl.py` |
+| 1-2. 목록 다듬기 | `trim.py` |
+| 1-3. 본문 가져오기 | `bodycrawl.py` |
+| 1-4. 본문 다듬기 | `bodytrim.py` |
+| 1-5. 전에 있던 공지와 합치기 | `merge.py` |
 | 2. 첨부파일 읽기 | `fileread.py` |
 | 3. 이미지 읽기 | `imageread.py` |
 | 4. 일정 카드 만들기 | `cards.py` |
 | 5. 검색용 숫자 만들기 | `embed.py` |
 | 학생 명단 빼기 | `privacy.py` |
 
-`crawl.py`, `trim.py`, `bodycrawl.py`는 처음 공지를 모을 때만 썼고, `compare.py`는 모델을 비교할 때 썼어요. 지금 챗봇과 자동 업데이트는 이 파일들을 안 써요.
+`old` 폴더의 `crawl.py`, `trim.py`, `bodycrawl.py`는 처음 공지를 모을 때 쓴 원본이고, `compare.py`는 모델을 비교할 때 썼어요. 지금 챗봇과 자동 업데이트는 이 파일들을 안 써요.
 
 ## 직접 업데이트하기
 
@@ -38,8 +43,8 @@ GitHub에서는 `.github/workflows/update.yml`이 이것을 정해진 시간에 
 | 상황 | 고칠 곳 |
 |---|---|
 | 업데이트 시간을 바꾸고 싶을 때 | `.github/workflows/update.yml`의 `cron` (한국 시간에서 9시간 빼기) |
-| 게시판을 늘리고 싶을 때 | `collect.py`의 `BOARDS` |
-| "목록에서 공지를 하나도 못 찾았어"가 나올 때 | `collect.py`의 `find_links` |
+| 게시판을 늘리고 싶을 때 | `crawl.py`의 `BOARDS` |
+| "목록에서 공지를 하나도 못 찾았어"가 나올 때 | `trim.py`의 `read_list` |
 | 공지마다 "못 연 공지"가 나올 때 | `bodytrim.py`의 `read_page` |
 | AI 모델을 바꿀 때 | `models.py` |
 | 답하는 말투나 규칙을 바꿀 때 | `answer.py`의 `RULES` |

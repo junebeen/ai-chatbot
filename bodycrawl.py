@@ -1,35 +1,45 @@
-import json
+# 3단계: 공지를 하나씩 열어서 본문 가져오기 (본문 다듬기는 bodytrim.py가 해)
+import hashlib
 import os
-import time
-import requests
-from urllib.parse import urlparse, parse_qs
+from datetime import date, timedelta
+from bs4 import BeautifulSoup
+from bodytrim import read_page
+from crawl import get
+from privacy import hide_people_lines
 
-# 1. 공지 목록 불러오기
-with open("data/notices.json", encoding="utf-8") as f: #책펴기
-    notices = json.load(f) #보기 공지 제목 url
+RECHECK_DAYS = 14  # 최근 14일 공지는 내용이 바뀌었는지 다시 보기
+PAGES = "data/pages/"
+IMAGE_TEXT = "data/image_text/"
 
-os.makedirs("data/pages", exist_ok=True) #폴더만들기
+# 이 공지의 이미지를 읽어 둔 글자가 있는지
+def image_done(id):
+    return os.path.exists(IMAGE_TEXT + id + ".txt")
 
-for n in notices: 
-    url = n["url"]#url 가져오기
+# 열어 볼 공지 고르기: 새 공지 + 목록에서 본 공지 + 최근 공지 + 이미지를 아직 못 읽은 공지
+def choose(links, known):
+    recent = str(date.today() - timedelta(days=RECHECK_DAYS))
+    chosen = dict(links)
+    for id, n in known.items():
+        if n["date"] >= recent or (n["has_image"] and not image_done(id)):
+            chosen[id] = n["url"]
+    return chosen
 
-    # 2. 파일 이름 만들기 (예: data/pages/notice_11634.html)
-    parsed = urlparse(url)
-    board = parsed.path.split("/")[-1].replace(".php", "")
-    seq = parse_qs(parsed.query)["seq"][0] #왼쪽에서 오른쪽으로 한 단계씩 글자를 깎기
-    filename = "data/pages/" + board + "_" + seq + ".html"
+# 이미지 주소들을 짧은 표시로 바꾸기 (이미지가 바뀌었는지 보려고)
+def image_mark(html):
+    images = BeautifulSoup(html, "html.parser").select(".view_conts img")
+    return hashlib.sha256("\n".join(i.get("src", "") for i in images).encode()).hexdigest()[:16] if images else ""
 
-    # 3. 이미 받은 건 건너뛰기
-    if os.path.exists(filename):
-        print("이미 있음, 건너뜀:", filename)
-        continue
+# 공지 하나를 열어서 다듬기: (공지, 페이지 html)
+def open_notice(url):
+    html = get(url)
+    n = read_page(html, url)
+    n["body"] = hide_people_lines(n["body"])
+    n["image_mark"] = image_mark(html)
+    return n, html
 
-    # 4. 접속해서 저장하기
-    response = requests.get(url)
-    if response.status_code != 200:
-        print("멈춤! 상태 코드:", response.status_code)
-        break
-    with open(filename, "w", encoding="utf-8") as f:
-        f.write(response.text)
-    print("저장:", filename)
-    time.sleep(0.5)
+# 이미지를 읽어야 하는 공지만 페이지를 저장해 두기 (imageread.py가 여기서 이미지를 찾아)
+def keep_page(n, html):
+    if n["has_image"] and not image_done(n["id"]):
+        os.makedirs(PAGES, exist_ok=True)
+        with open(PAGES + n["id"] + ".html", "w", encoding="utf-8") as f:
+            f.write(html)
