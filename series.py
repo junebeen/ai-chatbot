@@ -30,6 +30,23 @@ def times(text):
         found["term"].add("겨울")
     return found
 
+# "작년", "지난 학기", "다음 달" 같은 말을 실제 연도와 학기로 바꾸기 (3~8월은 1학기, 9~2월은 2학기)
+def asked_times(question, today):
+    found = times(question)
+    for word, move in (("작년|지난해", -1), ("올해|금년", 0), ("내년", 1)):
+        if re.search(word, question):
+            found["year"].add(str(today.year + move))
+    for word, move in (("(?:지난|저번|전) ?학기", -1), ("이번 ?학기", 0), ("다음 ?학기", 1)):
+        if re.search(word, question):
+            first = 3 <= today.month <= 8
+            count = (today.year - (today.month < 3)) * 2 + (0 if first else 1) + move  # 학기를 한 줄로 센 번호
+            found["year"].add(str(count // 2))
+            found["term"].add(str(count % 2 + 1))
+    for word, move in (("(?:지난|저번) ?달", -1), ("이번 ?달", 0), ("다음 ?달", 1)):
+        if re.search(word, question):
+            found["month"].add(str((today.month - 1 + move) % 12 + 1))
+    return found
+
 # 3. 공지마다 시리즈 이름, 적힌 시기, 시리즈 안에서 최신인지 적어 두기
 def mark_series(data):
     groups = defaultdict(list)

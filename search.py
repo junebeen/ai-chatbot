@@ -5,8 +5,9 @@ import re
 from datetime import date, timedelta
 from dotenv import load_dotenv
 from google import genai
+from facts import now_kst
 from models import EMBED, EMBED_SIZE
-from series import mark_series, spread, time_weight, times
+from series import asked_times, mark_series, spread, time_weight
 
 # 1. 키, 공지, 벡터 불러오기
 load_dotenv()
@@ -117,7 +118,7 @@ def search(question, k=5, before=()):
         if n["id"] in points and n["date"] >= recent:
             points[n["id"]] *= 1.1
     # 되풀이되는 공지는 질문의 시기와 안 맞는 것(시기가 없으면 지난 것)을 아래로
-    asked = times(question)
+    asked = asked_times(question, now_kst().date())
     for n in data:
         if n["id"] in points:
             points[n["id"]] *= time_weight(n, asked)
