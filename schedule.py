@@ -14,9 +14,10 @@ def broad(question):
     return not re.sub(COMMON, "", question)
 
 # 1. 물은 기간에 시작하거나 끝나는 일정 고르기: [(공지, 일정)]
-# ("마감"이나 "까지"를 물으면 끝나는 것만. 수업 기간은 수업을 물을 때만)
+# ("마감"이나 "까지"를 물으면 끝나는 것만, "시작"을 물으면 시작하는 것만. 수업 기간은 수업을 물을 때만)
 def rows_between(question, days, notices, card_of):
-    names = ("end",) if re.search("마감|까지|끝나", question) else ("start", "end")
+    ends, starts = re.search("마감|까지|끝나", question), re.search("시작", question)
+    names = ("end",) if ends and not starts else ("start",) if starts and not ends else ("start", "end")
     found = []
     for n in notices:
         for r in card_of(n)["rows"]:
@@ -31,8 +32,8 @@ def rows_open(question, notices, card_of, now):
     if not re.search("지금|현재|요즘|아직|앞으로", question) or not re.search("뭐|있|알려|추천|목록", question):
         return []
     topics = [w for w in re.findall("[가-힣]{3,}", question) if w[:3] in ("공모전", "장학금", "경진대", "동아리", "봉사활", "멘토링")]
-    if "대회" in question:
-        topics.append("대회")
+    if re.search("대회|공모전", question):  # 둘은 같은 뜻으로 쓰는 말
+        topics += ["대회", "공모전"]
     found = []
     for n in notices:
         if any(w[:3] in n["title"] for w in topics):

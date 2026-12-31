@@ -179,6 +179,8 @@ def problems(answer, ground, rows, now, question=""):
     head = ""
     for line in answer.split("\n"):
         said = [name for name, words in WORDS if re.search(words, line)]
+        if re.search("만 남|아직 남", line):  # "신청은 마감되었고 제출만 남음"은 아직 할 일이 있다는 말
+            said = ["진행"]
         days = facts_of(line)["dates"]
         item = line.lstrip().startswith(("-", "*", "•")) and not line.lstrip().startswith("**")
         if not days:
