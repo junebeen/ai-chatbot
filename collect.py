@@ -13,8 +13,6 @@ DATA = "data/data.json"
 IMAGE_MISSING = "data/image_missing.json"
 
 def load(name):
-    if not os.path.exists(name):
-        return {}
     with open(name, encoding="utf-8") as f:
         return json.load(f)
 
@@ -25,7 +23,7 @@ def save(known):
 def main():
     since = sys.argv[1] if len(sys.argv) > 1 else ""
     known = {n["id"]: n for n in load(DATA)}
-    missing = load(IMAGE_MISSING)  # 전에 못 읽은 이미지가 있는 공지
+    missing = load(IMAGE_MISSING) if os.path.exists(IMAGE_MISSING) else {}  # 전에 못 읽은 이미지가 있는 공지
 
     # 1. 목록에서 공지 주소를 모으고, 열어 볼 공지 고르기
     chosen = choose(find_links(known, since), known)
