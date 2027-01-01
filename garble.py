@@ -60,7 +60,7 @@ def strange(text, near, known, question):
     found = [w for w in FOREIGN.findall(text) + LOOSE.findall(text) if w not in near and w not in question]
     found += [w for w in re.findall(r"[A-Za-z]{3,}", text) if w.lower() not in known and w.lower() not in asked]
     found += [w for w in re.findall(r"(?<![\d가-힣])[가-힣]{2,}", text) if not any(x in known or x in asked for x in (w[:2], root(w), w[1:3] if w[0] == "총" else w[:2])) and not same_start(w, asked) and not VERB.search(w)
-              and not (len(w) == 2 and w[1] in "야은는이가을를도만실신")]  # "따야", "날은", "쓰실"
+              and not (len(w) == 2 and w[1] in "야은는이가을를도만실신힌")]  # "따야", "날은", "쓰실", "적힌"
     return [f"엉뚱한 말 '{w}'이(가) 섞임. 빼거나 바르게 써" for w in dict.fromkeys(found)]
 
 # 3. 메모에는 날짜 뒤에 시간이 있는데 답에는 날짜만 있는 것 찾기
