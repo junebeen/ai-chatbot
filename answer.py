@@ -168,6 +168,7 @@ def split_sources(text, notices):
         i = int(m.group(1)) - 1
         return notices[i]["title"].strip() if 0 <= i < len(notices) else m.group(0)
     text = re.sub(r"\[?공지 (\d+)(?!\d)\]?", name, text)
+    text = re.sub(r" ?\(\s*\)", "", text)  # 번호를 떼고 남은 빈 괄호 지우기
     # AI가 쓴 인터넷 주소는 지우기 (링크는 우리가 가진 공지 주소만)
     return re.sub(r"https?://[^\s)\]]+", "(원문 참고)", text), used
 

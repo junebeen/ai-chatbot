@@ -189,6 +189,9 @@ def problems(answer, ground, rows, now, question=""):
             if line.strip() and not item:
                 head = said[0] if len(said) == 1 else ""
             continue
+        # "주의사항: 신청 종료 후 7/2까지 취소만 가능" 같은 줄은 규칙을 적은 것이라서 상태를 보지 않기
+        if re.match(r"[\s*•-]*(?:주의|유의|불이익|방법|문의)", line):
+            continue
         if not said and head and item:
             said = [head]
         near = [r for r in rows if month_day(r["end"]) in days or month_day(r["start"]) in days]
