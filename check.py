@@ -12,10 +12,10 @@ NAMES = {"dates": "날짜", "times": "시간", "money": "금액", "phones": "전
 def show(key, x):
     return {"dates": lambda: f"{x[0]}월 {x[1]}일", "times": lambda: f"{x[0]}:{x[1]:02d}", "money": lambda: f"{x:,}원"}.get(key, lambda: x)()
 
-# 표에 "(단위: 원)"이라고만 쓰고 칸에는 숫자만 적은 금액 모으기
+# 표에 "(단위: 원)"이나 "장학금 (원)"이라고만 쓰고 칸에는 숫자만 적은 금액 모으기
 def table_money(text):
     found = set()
-    for m in re.finditer(r"단위\s*[:：]?\s*(천|만|백만)?\s*원", text):
+    for m in re.finditer(r"(?:단위\s*[:：]?|[가-힣]\s*\((?=\s*(?:천|만|백만)?\s*원\s*\)))\s*(천|만|백만)?\s*원", text):
         size = {"천": 1000, "만": 10000, "백만": 1000000}.get(m[1], 1)
         found |= {int(x.replace(",", "")) * size for x in re.findall(r"(?<![\d,])\d{1,3}(?:,\d{3})+(?![\d,])", text[m.end():m.end() + 800])}
     return found
@@ -32,7 +32,7 @@ def computed_money(text, known):
     known = known | {round(k * int(p) / 100) for k in known for p in re.findall(r"(?<![\d.])(\d{1,2})\s*%", text)}  # "10% 추가 지원 10,000원"처럼 식 없이 쓴 비율
     text = re.sub(r"(?<=[-+(])\s*\d{1,2}\s*%\s*[가-힣][가-힣 ]*(?=\d)", " ", text)
     text = re.sub(r"(\d+(?:\.\d+)?)\s*%", lambda m: f"{float(m[1]) / 100:g}", re.sub(r"(?<=\d),(?=\d{3})|[*]{2}", "", text))
-    text = re.sub(rf"({TIMES}) / (\d)", r"\1/\2", text).replace(" / ", " ; ")  # "x 2 / 3"은 나누기, 그 밖의 " / "는 메모의 구분선
+    text = re.sub(rf"({TIMES}) / (\d)", r"\1/\2", re.sub(r"(?<=[\d원]) / (?=\d{1,3}\s*(?:명|팀)?\s*=)", "/", text)).replace(" / ", " ; ")  # "x 2 / 3"과 "500,000원 / 5 ="은 나누기, 그 밖의 " / "는 메모의 구분선
     text = re.sub(r"\s*[x×X]\s*(?=[\d(])", " * ", re.sub(UNIT, "", text)).replace("÷", "/").replace("−", "-")
     text = re.sub(r"(?<=\d)[ ]*\([가-힣 ]+\)|(?<=[-+*(])[ ]*[가-힣][가-힣 ]{0,14}(?=\d)", " ", text)  # "+ 입사비 60,000원"처럼 식에 낀 이름 빼기
     found = set()
@@ -63,6 +63,19 @@ def computed_dates(asked, ground, now):
                     pass
     return found
 
+# 공지의 일정에서 계산한 날짜 모으기: "시작 1일 전까지", 며칠짜리 교육의 "3일차"
+def row_dates(rows, ground):
+    before = {int(n) for n in re.findall(r"(?<!\d)(\d{1,2})\s*일\s*(?:이)?전", ground)}
+    found = set()
+    for r in rows:
+        first = date.fromisoformat(r["start"] or r["end"])
+        last = date.fromisoformat(r["end"] or r["start"])
+        days = [first - timedelta(n) for n in before]
+        if re.search(r"\d\s*일차", ground) and (last - first).days <= 7:
+            days += [first + timedelta(n) for n in range((last - first).days + 1)]
+        found |= {(d.month, d.day) for d in days}
+    return found
+
 # 반말로 끝난 문장이 있는지 보기
 CASUAL = re.compile(r"(?:이야|까지야|거야|돼|있어|없어|않아|몰라|하자|해 줘)(?:[.!~]|[ \t]*$)", re.M)
 
@@ -73,7 +86,7 @@ def problems(answer, ground, rows, now, question="", whole=""):
     mine, base, asked = facts_of(answer), facts_of(ground), facts_of(question)
     mine["dates"] = facts_of(re.sub(rf"({TIMES})\s*/\s*\d{{1,2}}", r"\1", answer))["dates"]  # "x 2/3"은 2월 3일이 아님
     asked["times"] |= {(h + 12, m) for h, m in asked["times"] if h < 12}  # "오후 1시랑 3시"의 3시는 15:00
-    base["dates"] |= computed_dates(asked["dates"], ground + question, now)
+    base["dates"] |= computed_dates(asked["dates"], ground + question, now) | row_dates(rows, ground)
     base["dates"] |= {(now.month, now.day)} | {month_day(d) for r in rows for d in (r["start"], r["end"]) if d}
     base["times"] |= {((h + 12) % 24, m) for h, m in base["times"] if h <= 12}  # "오후 3시"를 15:00로 쓴 것
     base["times"] |= {(h - 12, m) for h, m in base["times"] if h > 12}
