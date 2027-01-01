@@ -6,14 +6,16 @@ import streamlit as st
 st.set_page_config(page_title="KAU 공지 챗봇", page_icon="✈️")
 
 # 1. answer.py 불러오기 (API 키는 Streamlit Secrets에서 읽어)
-# 공지 파일이 새로 바뀌면(mark가 달라지면) 다시 불러와서 새 공지로 답하기
+# 공지 파일이나 코드가 새로 바뀌면(mark가 달라지면) 우리 코드를 모두 다시 불러와서 새것으로 답하기
 @st.cache_resource(max_entries=1, show_spinner=False)
 def load_answer(mark):
-    for name in ("answer", "search"):
-        sys.modules.pop(name, None)
+    for name in CODE:
+        sys.modules.pop(name[:-3], None)
+    importlib.invalidate_caches()
     return importlib.import_module("answer").answer
 
-FILES = ["data/data.json", "data/cards.json", "data/pieces.json", "data/vectors.json"]
+CODE = sorted(name for name in os.listdir() if name.endswith(".py") and name != "app.py")
+FILES = ["data/data.json", "data/cards.json", "data/pieces.json", "data/vectors.json"] + CODE
 answer = load_answer(tuple(os.path.getmtime(name) for name in FILES))
 
 MAX_QUESTIONS = 30
