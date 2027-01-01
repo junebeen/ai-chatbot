@@ -53,10 +53,10 @@ def show(message):
         if more:
             with st.expander("⚠️ 주의사항 보기"):
                 st.markdown(more)
-        # 출처는 눈에 덜 띄게 작은 링크로 (제목의 [ ]가 링크 모양과 섞이지 않게 막기)
+        # 출처는 답 아래에 링크로 (제목의 [ ]가 링크 모양과 섞이지 않게 막기)
         links = ["[" + re.sub(r"([\[\]*_~])", r"\\\1", s["title"].strip()) + "](" + s["url"] + ")" for s in message.get("sources", [])]
         if links:
-            st.caption("📄 원문 공지  \n" + "  \n".join(links))
+            st.markdown("**📄 원문 공지**  \n" + "  \n".join(links))
 
 for message in st.session_state.chat:
     show(message)
