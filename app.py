@@ -19,12 +19,6 @@ FILES = ["data/data.json", "data/cards.json", "data/pieces.json", "data/vectors.
 answer = load_answer(tuple(os.path.getmtime(name) for name in FILES))
 
 MAX_QUESTIONS = 30
-EXAMPLES = [
-    "현재 신청 가능한 교내 공모전 알려줘",
-    "휴학 신청 언제까지야?",
-    "겨울방학 생활관 신청 방법",
-    "졸업인증제 제출 마감일",
-]
 
 # 휴대폰에서는 제목을 작게 하고, 낱말 가운데서 줄이 바뀌지 않게 하기
 st.markdown("<style>h1 {font-size: clamp(1.6rem, 7vw, 2.75rem) !important; word-break: keep-all;}</style>", unsafe_allow_html=True)
@@ -44,12 +38,8 @@ def show(message):
 for message in st.session_state.chat:
     show(message)
 
-# 3. 질문 받기 (직접 쓰거나 예시 버튼 누르기)
+# 3. 질문 받기
 question = st.chat_input("궁금한 걸 물어보세요", max_chars=300)
-if not st.session_state.chat:
-    for example in EXAMPLES:
-        if st.button(example):
-            question = example
 
 # 4. 답하기
 if question:
