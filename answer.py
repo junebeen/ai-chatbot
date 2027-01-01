@@ -37,6 +37,9 @@ with open("data/cards.json", encoding="utf-8") as f:
 def card_of(n):
     return CARDS.get(n["id"], {"owner": "", "host": "", "who": "", "rows": []})
 
+# 모든 공지의 글 (답에 엉뚱한 낱말이 섞였는지 볼 때 써)
+ALL_TEXT = "\n".join(" ".join([n["title"], n["dept"], n["body"], n.get("image_text", ""), n.get("file_text", "")] + [f["name"] for f in n["files"]]) for n in data).lower()
+
 # 한 번 만든 답은 저장해 두고, 같은 날 똑같은 질문이 오면 다시 쓰기 (최대 500개)
 SAVED = {}
 DATA_MARK = hashlib.sha256()
@@ -65,7 +68,7 @@ MEMO = """
 - 답을 쓰기 전에 먼저 "[메모]"라고 쓰고 근거를 짧게 정리해. 그다음 줄에 "[답]"이라고 쓰고, 그 아래에 답과 출처를 써. 메모는 문장 말고 낱말로만 짧게 써.
   1) 질문에서 물은 것을 하나씩 나누고, 물은 것마다 근거가 적힌 공지 번호와 거기 적힌 조건, 날짜, 시간, 금액을 그대로 옮겨 적어. 답에도 시간까지 빠뜨리지 말고 써.
   2) 점수, 학기, 학번처럼 조건을 비교해야 하면 "나머지는 안 됨"처럼 묶지 말고, 되는 후보를 표의 처음부터 끝까지 하나씩 맞춰 보고 "이름: 기준 700, 됨"처럼 적어. 금액을 물으면 계산식도 써.
-  3) 여러 개를 찾는 질문이면 [그 밖에 날짜가 맞는 공지]와 코드가 고른 일정까지 끝까지 보고, 맞는 것의 번호와 이름을 빠짐없이 적어. "내야 하는 것"에는 돈뿐 아니라 서류 제출과 신청도 들어가."""
+  3) 여러 개를 찾는 질문이면 [그 밖에 날짜가 맞는 공지]와 코드가 고른 일정까지 끝까지 보고, 맞는 것의 번호와 이름을 빠짐없이 적어. 지금이라고 묻지 않았으면 마감된 것도 "마감"이라고 표시해서 넣어. "내야 하는 것"에는 돈뿐 아니라 서류 제출과 신청도 들어가."""
 
 # 앞 대화가 있을 때만 더 붙이는 규칙
 TALK_RULES = """
@@ -290,9 +293,11 @@ def answer(question, before=None, tell=lambda text: None):
     # 7. 내보내기 전에 검사하기: 틀린 곳이 있으면 한 번만 다시 쓰게 하기
     def check(text, used):
         ground = source_text(used)
-        return problems(text, ground, [r for n in used or notices[:FULL] for r in card_of(n)["rows"]], now, ask) + strange(text, ground + ask)
-    # 메모에는 있는데 답에서 빠진 시간은 내용이 틀린 것은 아니라서, 다시 쓰게만 하고 줄을 빼지는 않기
-    wrong = check(text, used) + lost_times(memo, text)
+        return problems(text, ground, [r for n in used or notices[:FULL] for r in card_of(n)["rows"]], now, ask)
+    # 엉뚱한 말이 섞이거나 메모에 있는 시간이 빠진 것은 다시 쓰게만 하고, 줄을 빼지는 않기
+    def slips(text, used):
+        return strange(text, source_text(used), ALL_TEXT, question) + lost_times(memo, text)
+    wrong = check(text, used) + slips(text, used)
     if wrong:
         tell("날짜와 내용을 다시 확인하고 있어요...")
         print("검사에 걸림:", " / ".join(wrong))
@@ -304,7 +309,7 @@ def answer(question, before=None, tell=lambda text: None):
                + "\n\n공지를 다시 보고 걸린 곳을 고쳐서 답 전체를 새로 써. 답에 쓴 공지가 출처에서 빠졌으면 출처에 넣어. 검사 이야기는 하지 마.")
         try:
             memo2, text2, used2 = ask_and_split(fix, FIX_TRIES)
-            left = check(text2, used2) + lost_times(memo, text2)
+            left = check(text2, used2) + slips(text2, used2)
             print("다시 쓴 뒤:", " / ".join(left) or "문제 없음")
             if len(left) < len(wrong):
                 text, used = text2, used2

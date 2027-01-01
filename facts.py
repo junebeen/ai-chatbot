@@ -103,7 +103,7 @@ def asked_days(question, now):
                 days = str(first - timedelta(days=3)), str(last + timedelta(days=3))
             return days
         month = re.search(r"(?<![\d.])(1[0-2]|[1-9])\s*월(?!요일)", question)  # "1월 일정"은 그 달 전체
-        if month and re.search("일정|마감|시작|끝나|월 ?(?:초|중순|말(?!고))", question):
+        if month and re.search("일정|마감|시작|끝나|내야|제출할|월 ?(?:초|중순|말(?!고))", question):
             m = int(month.group(1))
             y = min((now.year - 1, now.year, now.year + 1), key=lambda y: abs((date(y, m, 15) - today).days))
             first, last = date(y, m, 1), date(y + m // 12, m % 12 + 1, 1) - timedelta(days=1)

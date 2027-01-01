@@ -19,10 +19,20 @@ def mend(text, ground):
     # "오후 3까지": 빠진 "시" 넣기
     return re.sub(r"((?:오전|오후) ?(?:1[0-2]|[1-9]))(?= ?(?:까지|부터))", r"\1시", text)
 
-# 2. 공지에도 질문에도 없는 다른 나라 글자(아랍 글자, 러시아 글자 등)가 섞였는지 보기. 한글, 영어, 한자는 안 봐
-def strange(text, ground):
-    found = set(re.findall(r"[\u0370-\u1cff\ua800-\uabff]", re.sub(r"[\u1100-\u11ff]", "", text))) - set(ground)
-    return [f"엉뚱한 글자 '{''.join(sorted(found))}'이(가) 섞임"] if found else []
+# 2. 엉뚱한 글자나 낱말이 섞였는지 보기. near: 출처 공지의 글, known: 모든 공지의 글 (영어는 소문자로)
+FOREIGN = re.compile(r"[\u0370-\u10ff\u1200-\u1cff\u3040-\u312f\u3400-\u9fff\uf900-\ufaff\ufffd]+")  # 한글, 영어가 아닌 글자
+LOOSE = re.compile(r"(?<![ㄱ-ㅎㅏ-ㅣ])[ㄱ-ㅎㅏ-ㅣ](?![ㄱ-ㅎㅏ-ㅣ])")  # "ㅏ"처럼 혼자 떨어진 글자
+# 답을 쓸 때 늘 나오는 풀이말은 공지에 없어도 괜찮아
+VERB = re.compile(r"(?:니다|니까|세요|어요|아요|에요|예요|해요|돼요|지만|므로|으며|이며|었고|였고|았고|는데|다면|으면|거나|도록|면서|지|고|서|면)$")
+
+def strange(text, near, known, question):
+    if not re.search("[가-힣]", question):  # 영어나 중국어로 물으면 답도 그 말로 쓰니까 안 보기
+        return []
+    text, asked = re.sub(r"https?://\S+|[\w.+-]+@[\w.-]+", " ", text), question.lower()
+    found = [w for w in FOREIGN.findall(text) + LOOSE.findall(text) if w not in near and w not in question]
+    found += [w for w in re.findall(r"[A-Za-z]{3,}", text) if w.lower() not in known and w.lower() not in asked]
+    found += [w for w in re.findall(r"(?<![\d가-힣])[가-힣]{2,}", text) if w[:2] not in known and w[:2] not in asked and not VERB.search(w)]
+    return [f"엉뚱한 말 '{w}'이(가) 섞임. 빼거나 바르게 써" for w in dict.fromkeys(found)]
 
 # 3. 메모에는 날짜 뒤에 시간이 있는데 답에는 날짜만 있는 것 찾기
 DAY = re.compile(rf"(?<![\d.])(?:20\d\d\s*[.년/-]\s*)?(\d{{1,2}})\s*[.월/]\s*(\d{{1,2}})(?![\d:])\s*[.일]*\s*{WEEK}?")
