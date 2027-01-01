@@ -18,7 +18,7 @@ def hide_people(text):
     return ""
 
 # 3. 공지 본문은 통째로 빼면 안내까지 사라지니까, 학번이나 가린 이름(홍*동)이 든 줄만 지우기
-MASKED_NAME = re.compile(r"(?<![가-힣\d*])[가-힣][*○]{1,2}[가-힣](?![가-힣*○])")
+MASKED_NAME = re.compile(r"(?<![가-힣\d*])[가-힣][*○◯〇]{1,2}[가-힣](?![가-힣*○◯〇])")
 
 def hide_people_lines(text):
     lines = text.split("\n")
