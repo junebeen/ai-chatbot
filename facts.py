@@ -142,6 +142,32 @@ def month_day(day):
 def show(key, x):
     return {"dates": lambda: f"{x[0]}월 {x[1]}일", "times": lambda: f"{x[0]}:{x[1]:02d}", "money": lambda: f"{x:,}원"}.get(key, lambda: x)()
 
+# 표에 "(단위: 원)"이라고만 쓰고 칸에는 숫자만 적은 금액 모으기
+def table_money(text):
+    found = set()
+    for m in re.finditer(r"단위\s*[:：]?\s*(천|만|백만)?\s*원", text):
+        size = {"천": 1000, "만": 10000, "백만": 1000000}.get(m[1], 1)
+        found |= {int(x.replace(",", "")) * size for x in re.findall(r"(?<![\d,])\d{1,3}(?:,\d{3})+(?![\d,])", text[m.end():m.end() + 800])}
+    return found
+
+# 답에 계산식("90,000원 x 7 = 630,000원")이 있으면 맞는지 계산해 보고, 맞는 결과 금액만 모으기
+def computed_money(answer, known):
+    text = re.sub(r"(\d[\d,]*)\s*만\s*원", lambda m: str(int(m[1].replace(",", "")) * 10000), plain(answer))
+    text = re.sub(r"(?<=\d),(?=\d{3})|(?<=\d)\s*(?:원|학점|과목|개월|회|명|번|일)|[*]{2}", "", text)
+    text = re.sub(r"\s*[x×X]\s*(?=\d)", " * ", text).replace("÷", "/").replace("−", "-")
+    found = set()
+    for left, right in re.findall(r"(\d+(?:\s*[-+*/]\s*\d+)+)\s*=\s*(\d+)", text):
+        numbers, signs = [int(x) for x in re.findall(r"\d+", left)], re.findall(r"[-+*/]", left)
+        # 큰 수는 공지에 있거나 앞에서 계산한 금액이어야 하고, 곱셈과 덧셈이 섞인 식은 안 보기
+        if any(x >= 1000 and x not in known | found for x in numbers) or (set(signs) & set("*/") and set(signs) & set("+-")):
+            continue
+        value = numbers[0]
+        for sign, x in zip(signs, numbers[1:]):
+            value = value + x if sign == "+" else value - x if sign == "-" else value * x if sign == "*" else value / (x or 1)
+        if abs(value - int(right)) < 1:
+            found.add(int(right))
+    return found
+
 # 반말로 끝난 문장이 있는지 보기
 CASUAL = re.compile(r"(?:이야|까지야|거야|돼|있어|없어|않아|몰라|하자|해 줘)(?:[.!~]|[ \t]*$)", re.M)
 
@@ -152,6 +178,8 @@ def problems(answer, ground, rows, now, question=""):
     base["dates"] |= {(now.month, now.day)} | {month_day(d) for r in rows for d in (r["start"], r["end"]) if d}
     base["times"] |= {((h + 12) % 24, m) for h, m in base["times"] if h <= 12}  # "오후 3시"를 15:00로 쓴 것
     base["times"] |= {(h - 12, m) for h, m in base["times"] if h > 12}
+    base["money"] |= table_money(plain(ground))
+    base["money"] |= computed_money(answer, base["money"] | asked["money"])
     found = [f"{name} {show(key, x)}이(가) 출처 공지에 없음"
              for key, name in NAMES.items() for x in sorted(mine[key] - base[key] - asked[key])]
     # 요일: 연도가 없으면 그 날짜를 가진 일정의 연도로, 일정에도 없으면 작년~내년과 공지에 나온 연도로 보기
