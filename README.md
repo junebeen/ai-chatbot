@@ -32,7 +32,7 @@
 
 ## 채점용 API
 
-`POST /ask`에 `{"question": "휴학 신청 언제까지야?"}`를 보내면 `answer`(답), `sources`(출처 공지의 제목과 주소), `genTime`(걸린 초)을 돌려줘요. 답을 못 만들면 503 오류를 돌려줘요.
+`POST /api/chat`에 `{"question": "휴학 신청 언제까지야?"}`를 보내면 `answer`(답), `sources`(출처 공지의 주소 목록), `gen_time`(걸린 시간, 1000분의 1초)을 돌려줘요. 답을 못 만들면 503 오류를 돌려줘요.
 
 `main`이 바뀌면 Vercel이 알아서 새로 올려요. 키는 Vercel의 Settings > Environment Variables에 `GEMINI_API_KEY`로 넣어요.
 
