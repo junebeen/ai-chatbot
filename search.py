@@ -92,7 +92,10 @@ def question_vector(question):
         print("벡터 검색 실패, 키워드로만 찾기:", type(e).__name__)
         return None
 
+# 두 숫자 목록을 짝지어 곱하고 모두 더하기 (sumprod는 파이썬 3.12부터 있고 네 배쯤 빨라. 없으면 천천히 계산)
 def close(a, b):
+    if hasattr(math, "sumprod"):
+        return math.sumprod(a, b)
     return sum(x * y for x, y in zip(a, b))
 
 def vector_search(q):
