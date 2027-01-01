@@ -6,4 +6,4 @@ keys = [l.split("=", 1)[1].strip().strip("\"'") for l in open(sys.argv[1], encod
 which = int(os.environ.get("KEY_LINE", "1"))  # 몇 번째 키 줄을 쓸지 (1 = 사이트 주인, 2 = 팀원)
 print("키 줄 수:", len(keys), "-", which, "번째 것을 써요")
 env = {**os.environ, "GEMINI_API_KEY": keys[which - 1], "PYTHONUTF8": "1", "PYTHONIOENCODING": "utf-8"}
-sys.exit(subprocess.run([sys.executable, os.path.join(here, "speedtest.py"), *sys.argv[2:]], env=env).returncode)
+sys.exit(subprocess.run([sys.executable, os.path.join(here, os.environ.get("SCRIPT", "speedtest.py")), *sys.argv[2:]], env=env).returncode)
