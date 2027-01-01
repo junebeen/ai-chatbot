@@ -1,0 +1,2962 @@
+[
+ {
+  "no": 1,
+  "question": "2026-2학기 수강지도상담을 못 하고 개강했어. 개강한 뒤에도 상담 신청할 수 있어? 언제까지야?",
+  "answer": "네, 개강 후에도 상담 신청을 할 수 있었습니다.\n\n- 대상: 2026학년도 2학기 수강 예정 학부생(휴학생 포함) 전체 (신·편입생 제외)\n- 기간: 2026. 8. 15.(토) 00:00 ~ 2026. 9. 7.(월) 17:00 (마감됨)\n- 방법: 학생역량관리시스템(scm.kau.ac.kr) 내 수강지도상담 메뉴 이용\n- 문의처: 교무팀 (02-300-0364)\n- 주의사항: 수강지도상담을 완료하지 못하면 수강신청을 할 수 없습니다.\n\n자세한 내용은 원문 공지의 이미지에 있어요. 아래 링크에서 확인해 주세요.",
+  "sources": [
+   {
+    "title": "[2026학년도 2학기] 수강지도상담 안내",
+    "url": "https://kau.ac.kr/kaulife/acdnoti.php?code=s1201&page=3&mode=read&seq=10928"
+   }
+  ],
+  "error": "",
+  "seconds": 7.69,
+  "search_seconds": 0.68,
+  "embed_seconds": 0.58,
+  "calls": [
+   {
+    "model": "gemini-3.5-flash-lite",
+    "level": "medium",
+    "chars": 56370,
+    "ok": true,
+    "seconds": 7.0
+   }
+  ],
+  "rewrite": false,
+  "log": [],
+  "asked_at": "15:26:54"
+ },
+ {
+  "no": 2,
+  "question": "2026학년도 2학기에 새로 편입하면 수강지도상담 안 받고 수강신청해도 돼? 그다음 학기에는?",
+  "answer": "네, 2026학년도 2학기에 새로 편입하는 경우 수강지도상담을 받지 않고 수강신청을 하실 수 있습니다. \n\n다만, 그다음 학기부터는 수강지도상담을 완료하셔야 수강신청이 가능합니다.\n\n자세한 내용은 원문 공지의 이미지에 있어요. 아래 링크에서 확인해 주세요.",
+  "sources": [
+   {
+    "title": "[2026학년도 2학기] 수강지도상담 안내",
+    "url": "https://kau.ac.kr/kaulife/acdnoti.php?code=s1201&page=3&mode=read&seq=10928"
+   },
+   {
+    "title": "[2026학년도 2학기] 수강신청 안내 (신입생 및 편입생)",
+    "url": "https://kau.ac.kr/kaulife/acdnoti.php?code=s1201&page=4&mode=read&seq=11053"
+   },
+   {
+    "title": "[2026학년도 2학기] 수강신청 안내 (재학생)_항경대 일괄수강신청내역 수정",
+    "url": "https://kau.ac.kr/kaulife/acdnoti.php?code=s1201&page=5&mode=read&seq=10959"
+   }
+  ],
+  "error": "",
+  "seconds": 3.82,
+  "search_seconds": 0.62,
+  "embed_seconds": 0.51,
+  "calls": [
+   {
+    "model": "gemini-3.5-flash-lite",
+    "level": "medium",
+    "chars": 54797,
+    "ok": true,
+    "seconds": 3.18
+   }
+  ],
+  "rewrite": false,
+  "log": [],
+  "asked_at": "15:27:00"
+ },
+ {
+  "no": 3,
+  "question": "2학기 장바구니 수강신청 기간인 8월 6일에 교수님이 수강지도상담을 반려했는데, 그날 바로 다시 신청할 수 있어?",
+  "answer": "네, 반려된 경우에는 기간과 관계없이 재신청이 가능하므로 8월 6일 당일에도 바로 다시 신청할 수 있습니다.\n\n자세한 내용은 원문 공지의 이미지에 있어요. 아래 링크에서 확인해 주세요.",
+  "sources": [
+   {
+    "title": "[2026학년도 2학기] 수강지도상담 안내",
+    "url": "https://kau.ac.kr/kaulife/acdnoti.php?code=s1201&page=3&mode=read&seq=10928"
+   }
+  ],
+  "error": "",
+  "seconds": 4.75,
+  "search_seconds": 0.57,
+  "embed_seconds": 0.47,
+  "calls": [
+   {
+    "model": "gemini-3.5-flash-lite",
+    "level": "medium",
+    "chars": 80614,
+    "ok": true,
+    "seconds": 4.17
+   }
+  ],
+  "rewrite": false,
+  "log": [],
+  "asked_at": "15:27:06"
+ },
+ {
+  "no": 4,
+  "question": "2026학년도 신편입생 수강신청 기간을 1학기랑 2학기 둘 다 알려줘",
+  "answer": "2026학년도 신·편입생 수강신청 기간은 다음과 같습니다.\n\n- **1학기 수강신청 기간**: 2026. 2. 24.(화) 14:00 ~ 2026. 2. 25.(수) 16:00 (변경기간: 3. 3.(화) 10:00 ~ 3. 6.(금) 17:00)\n- **2학기 수강신청 기간**: 2026. 8. 26.(수) 14:00 ~ 8. 27.(목) 16:00 (변경기간: 9. 1.(화) 10:00 ~ 9. 4.(금) 17:00, 9. 7.(월) 10:00 ~ 17:00)\n\n**[공통 안내]**\n- **대상**: 해당 학기 신입생 및 편입생\n- **방법**: 대학 홈페이지 하단 관련 사이트(또는 수강신청 메뉴) 클릭 → 수강신청 홈페이지 접속 → 학번/비밀번호 입력하여 로그인 → 수강신청 진행\n- **문의처**: 교무팀 (02-300-0364)\n- **손해 및 불이익 조건**: 수강신청 취소는 지정된 취소가능기간(수업개시부터 4주 이내)까지만 가능하며, 기간 이후에는 절대 수강 취소를 할 수 없습니다. 중복 로그인은 불가하며, 같은 강좌를 하루에 20번 이상 클릭(신청)한 경우 당일 해당 과목 수강신청이 불가합니다. 비정상적인 수강신청 행위를 하는 학생은 수강신청 불가 또는 취소 등의 불이익을 받을 수 있고 학칙에 따라 처벌될 수 있습니다.",
+  "sources": [
+   {
+    "title": "[2026학년도 1학기] 수강신청 안내 (신입생 및 편입생)",
+    "url": "https://kau.ac.kr/kaulife/acdnoti.php?code=s1201&page=9&mode=read&seq=10207"
+   },
+   {
+    "title": "[2026학년도 2학기] 수강신청 안내 (신입생 및 편입생)",
+    "url": "https://kau.ac.kr/kaulife/acdnoti.php?code=s1201&page=4&mode=read&seq=11053"
+   }
+  ],
+  "error": "",
+  "seconds": 5.58,
+  "search_seconds": 0.58,
+  "embed_seconds": 0.48,
+  "calls": [
+   {
+    "model": "gemini-3.5-flash-lite",
+    "level": "medium",
+    "chars": 57658,
+    "ok": true,
+    "seconds": 4.99
+   }
+  ],
+  "rewrite": false,
+  "log": [],
+  "asked_at": "15:27:14"
+ },
+ {
+  "no": 5,
+  "question": "2026-2학기 수강변경 때 9월 5일 토요일에 과목을 추가할 수 있었어? 안 되면 언제 다시 됐어?",
+  "answer": "2026-2학기 수강변경 때 9월 5일 토요일에는 과목을 추가할 수 없었습니다. 9월 4일(금) 17:00부터 9월 7일(월) 10:00까지는 수강신청 변경을 할 수 없었기 때문입니다. 과목 추가는 9월 7일(월) 10:00부터 다시 가능해졌습니다.\n\n자세한 내용은 원문 공지의 이미지에 있어요. 아래 링크에서 확인해 주세요.",
+  "sources": [
+   {
+    "title": "[2026학년도 2학기] 수강신청 안내 (재학생)_항경대 일괄수강신청내역 수정",
+    "url": "https://kau.ac.kr/kaulife/acdnoti.php?code=s1201&page=5&mode=read&seq=10959"
+   },
+   {
+    "title": "[2026학년도 2학기] 수강신청 안내 (신입생 및 편입생)",
+    "url": "https://kau.ac.kr/kaulife/acdnoti.php?code=s1201&page=4&mode=read&seq=11053"
+   },
+   {
+    "title": "[2026학년도 2학기] 폐강 예상 교과목 안내",
+    "url": "https://kau.ac.kr/kaulife/acdnoti.php?code=s1201&page=3&mode=read&seq=11145"
+   }
+  ],
+  "error": "",
+  "seconds": 4.89,
+  "search_seconds": 0.58,
+  "embed_seconds": 0.48,
+  "calls": [
+   {
+    "model": "gemini-3.5-flash-lite",
+    "level": "medium",
+    "chars": 79256,
+    "ok": true,
+    "seconds": 4.29
+   }
+  ],
+  "rewrite": false,
+  "log": [],
+  "asked_at": "15:27:21"
+ },
+ {
+  "no": 6,
+  "question": "2026-2학기 ICU 사이버강좌 들으려면 학번이 2026123456일 때 아이디랑 비밀번호가 뭐야?",
+  "answer": "2026-2학기 ICU 사이버강좌의 아이디는 kh2026123456이고, 비밀번호는 학번 뒤 7자인 6123456입니다.",
+  "sources": [
+   {
+    "title": "2026학년도 2학기 사이버강좌 수강안내 (ICU, SDU, HYU, HYUE, SJCU, 사이버토익)",
+    "url": "https://kau.ac.kr/kaulife/acdnoti.php?code=s1201&page=4&mode=read&seq=10989"
+   }
+  ],
+  "error": "",
+  "seconds": 2.58,
+  "search_seconds": 0.63,
+  "embed_seconds": 0.52,
+  "calls": [
+   {
+    "model": "gemini-3.5-flash-lite",
+    "level": "medium",
+    "chars": 36331,
+    "ok": true,
+    "seconds": 1.95
+   }
+  ],
+  "rewrite": false,
+  "log": [],
+  "asked_at": "15:27:25"
+ },
+ {
+  "no": 7,
+  "question": "2학기에 사이버토익 들으면 교외 사이버강좌 학점 제한에 걸려?",
+  "answer": "사이버토익은 교내 사이버 강좌여서 교외 사이버강좌 학점 제한에 걸리지 않습니다.",
+  "sources": [
+   {
+    "title": "2026학년도 2학기 사이버강좌 수강안내 (ICU, SDU, HYU, HYUE, SJCU, 사이버토익)",
+    "url": "https://kau.ac.kr/kaulife/acdnoti.php?code=s1201&page=4&mode=read&seq=10989"
+   }
+  ],
+  "error": "",
+  "seconds": 5.01,
+  "search_seconds": 0.68,
+  "embed_seconds": 0.59,
+  "calls": [
+   {
+    "model": "gemini-3.5-flash-lite",
+    "level": "medium",
+    "chars": 40502,
+    "ok": true,
+    "seconds": 4.32
+   }
+  ],
+  "rewrite": false,
+  "log": [],
+  "asked_at": "15:28:23"
+ },
+ {
+  "no": 8,
+  "question": "26-1학기 항공드론 마이크로디그리 장학금 50만원 준다는데 통장에는 얼마 들어와? 왜?",
+  "answer": "통장에는 39만 원이 들어옵니다. 26년도부터 앵커 체제로 변경되면서 비목이 장학금에서 상금으로 바뀌어 22%를 공제하고 지급하기 때문입니다.",
+  "sources": [
+   {
+    "title": "[항공드론 혁신융합대학] 26-1학기 항공드론 마이크로디그리 이수 신청 및 장학금 신청 안내(기간연장)",
+    "url": "https://kau.ac.kr/kaulife/acdnoti.php?code=s1201&page=4&mode=read&seq=10965"
+   }
+  ],
+  "error": "",
+  "seconds": 4.18,
+  "search_seconds": 0.6,
+  "embed_seconds": 0.49,
+  "calls": [
+   {
+    "model": "gemini-3.5-flash-lite",
+    "level": "medium",
+    "chars": 47992,
+    "ok": true,
+    "seconds": 3.57
+   }
+  ],
+  "rewrite": false,
+  "log": [],
+  "asked_at": "15:28:29"
+ },
+ {
+  "no": 9,
+  "question": "26-1학기 항공드론 마이크로디그리 장학금 신청할 때 신분증 사본으로 학생증 내도 돼? 제출은 어디로 해?",
+  "answer": "학생증은 신분증 사본으로 내실 수 없습니다. 여권과 학생증은 인정되지 않으며, 주민등록증 또는 운전면허증만 인정됩니다. \n\n제출은 담당자 이메일(kau.hanaj@gmail.com)로 하시면 됩니다.",
+  "sources": [
+   {
+    "title": "[항공드론 혁신융합대학] 26-1학기 항공드론 마이크로디그리 이수 신청 및 장학금 신청 안내(기간연장)",
+    "url": "https://kau.ac.kr/kaulife/acdnoti.php?code=s1201&page=4&mode=read&seq=10965"
+   }
+  ],
+  "error": "",
+  "seconds": 4.75,
+  "search_seconds": 0.6,
+  "embed_seconds": 0.51,
+  "calls": [
+   {
+    "model": "gemini-3.5-flash-lite",
+    "level": "medium",
+    "chars": 45615,
+    "ok": true,
+    "seconds": 4.14
+   }
+  ],
+  "rewrite": false,
+  "log": [],
+  "asked_at": "15:28:36"
+ },
+ {
+  "no": 10,
+  "question": "26-1학기 항공드론 마이크로디그리 이수 신청, 기간 연장된 최종 마감이 언제야?",
+  "answer": "26-1학기 항공드론 마이크로디그리 이수 신청의 기간 연장된 최종 마감은 2026년 8월 11일(화) 17:00까지입니다.\n\n- 대상: 지급 받는 시점의 학적이 재학 상태인 학생\n- 기간: 2026년 7월 30일(목) ~ 2026년 8월 11일(화) 17:00\n- 방법: 담당자 이메일(kau.hanaj@gmail.com) 제출\n- 문의처: 첨단분야 항공·드론 혁신융합대학사업단 (kau.hanaj@gmail.com)\n- 주의사항: 2025학년도 이전 이수 과목은 신청이 불가하며, 마이크로디그리 간 교과목 중복 인정은 허용되지 않습니다. 모든 양식의 서명은 타이핑이 아닌 자필 서명 필수이며, 서류는 종류별 PDF 파일로 만들어 제출해야 합니다.",
+  "sources": [
+   {
+    "title": "[항공드론 혁신융합대학] 26-1학기 항공드론 마이크로디그리 이수 신청 및 장학금 신청 안내(기간연장)",
+    "url": "https://kau.ac.kr/kaulife/acdnoti.php?code=s1201&page=4&mode=read&seq=10965"
+   }
+  ],
+  "error": "",
+  "seconds": 5.24,
+  "search_seconds": 0.6,
+  "embed_seconds": 0.5,
+  "calls": [
+   {
+    "model": "gemini-3.5-flash-lite",
+    "level": "medium",
+    "chars": 45094,
+    "ok": true,
+    "seconds": 4.63
+   }
+  ],
+  "rewrite": false,
+  "log": [],
+  "asked_at": "15:28:43"
+ },
+ {
+  "no": 11,
+  "question": "항공서비스융합전공은 몇 학점 들어야 하고 주전공이랑 겹치는 과목은 최대 몇 학점까지 인정돼?",
+  "answer": "항공서비스융합전공은 36학점 이상 이수해야 하고, 주전공과 겹치는 과목은 최대 15학점까지 인정됩니다.",
+  "sources": [
+   {
+    "title": "[항공서비스융합전공]2025학년도 후기(2026년 8월) 졸업대상자 항공서비스융합전공 이수확인서(또는 포기원) 제출 안내",
+    "url": "https://kau.ac.kr/kaulife/acdnoti.php?code=s1201&page=5&mode=read&seq=10934"
+   },
+   {
+    "title": "2026 편입생 오리엔테이션 실시 안내",
+    "url": "https://kau.ac.kr/kaulife/acdnoti.php?code=s1201&page=9&mode=read&seq=10198"
+   }
+  ],
+  "error": "",
+  "seconds": 4.25,
+  "search_seconds": 0.6,
+  "embed_seconds": 0.5,
+  "calls": [
+   {
+    "model": "gemini-3.5-flash-lite",
+    "level": "medium",
+    "chars": 28580,
+    "ok": true,
+    "seconds": 3.63
+   }
+  ],
+  "rewrite": false,
+  "log": [],
+  "asked_at": "15:28:49"
+ },
+ {
+  "no": 12,
+  "question": "2026학년도 2학기 융합전공 신청 기간을 공과대학, AI융합대학, 항공경영대학 각각 알려줘",
+  "answer": "2026학년도 2학기 융합전공 신청 기간은 다음과 같습니다.\n\n- 공과대학: 2026. 6. 30.(화) ~ 2026. 7. 6.(월)\n- AI융합대학: 2026. 6. 30.(화) ~ 2026. 7. 6.(월)\n- 항공경영대학: 2026. 7. 22.(수) ~ 2026. 7. 24.(금)",
+  "sources": [
+   {
+    "title": "2026학년도 2학기 「공과대학」융합전공 신청 안내",
+    "url": "https://kau.ac.kr/kaulife/acdnoti.php?code=s1201&page=6&mode=read&seq=10703"
+   },
+   {
+    "title": "2026학년도 2학기 「AI융합대학」 AI융합전공 신청 안내",
+    "url": "https://kau.ac.kr/kaulife/acdnoti.php?code=s1201&page=6&mode=read&seq=10704"
+   },
+   {
+    "title": "[항경대학/융합전공] 2026학년도 2학기 항공서비스융합전공 신청 안내",
+    "url": "https://kau.ac.kr/kaulife/acdnoti.php?code=s1201&page=5&mode=read&seq=10918"
+   }
+  ],
+  "error": "",
+  "seconds": 4.66,
+  "search_seconds": 0.61,
+  "embed_seconds": 0.52,
+  "calls": [
+   {
+    "model": "gemini-3.5-flash-lite",
+    "level": "medium",
+    "chars": 26019,
+    "ok": true,
+    "seconds": 4.04
+   }
+  ],
+  "rewrite": false,
+  "log": [],
+  "asked_at": "15:28:56"
+ },
+ {
+  "no": 13,
+  "question": "1학년 1학기만 마치고 2026-2학기에 자율주행융합전공 신청할 수 있어? 항공서비스융합전공은?",
+  "answer": "자율주행융합전공은 2026학년도 2학기 기준 2개 학기 이상 수료한 학생만 신청할 수 있어서, 1학년 1학기만 마친 사람은 신청할 수 없습니다. \n\n항공서비스융합전공은 2026학년도 2학기 기준 1학년 이상 재학생이면 신청할 수 있었지만, 해당 신청 기간(2026. 7. 22. ~ 7. 24.)은 이미 마감되었습니다.",
+  "sources": [
+   {
+    "title": "[항경대학/융합전공] 2026학년도 2학기 항공서비스융합전공 신청 안내",
+    "url": "https://kau.ac.kr/kaulife/acdnoti.php?code=s1201&page=5&mode=read&seq=10918"
+   },
+   {
+    "title": "2026학년도 2학기 「AI융합대학」 AI융합전공 신청 안내",
+    "url": "https://kau.ac.kr/kaulife/acdnoti.php?code=s1201&page=6&mode=read&seq=10704"
+   }
+  ],
+  "error": "",
+  "seconds": 5.22,
+  "search_seconds": 0.56,
+  "embed_seconds": 0.47,
+  "calls": [
+   {
+    "model": "gemini-3.5-flash-lite",
+    "level": "medium",
+    "chars": 27538,
+    "ok": true,
+    "seconds": 4.65
+   }
+  ],
+  "rewrite": false,
+  "log": [],
+  "asked_at": "15:29:03"
+ },
+ {
+  "no": 14,
+  "question": "2026-2학기 반도체융합전공 주임교수님 이메일이랑 신청서 직접 내러 가는 곳 알려줘",
+  "answer": "2026-2학기 반도체융합전공 주임교수님(전재홍 교수)의 이메일은 jjh123@kau.ac.kr이고, 신청서를 직접 내러 가는 곳은 AI융합대학 행정실(기계관 428호)입니다.",
+  "sources": [
+   {
+    "title": "2026학년도 2학기 「공과대학」융합전공 신청 안내",
+    "url": "https://kau.ac.kr/kaulife/acdnoti.php?code=s1201&page=6&mode=read&seq=10703"
+   }
+  ],
+  "error": "",
+  "seconds": 4.73,
+  "search_seconds": 0.59,
+  "embed_seconds": 0.5,
+  "calls": [
+   {
+    "model": "gemini-3.5-flash-lite",
+    "level": "medium",
+    "chars": 26365,
+    "ok": true,
+    "seconds": 4.13
+   }
+  ],
+  "rewrite": false,
+  "log": [],
+  "asked_at": "15:29:33"
+ },
+ {
+  "no": 15,
+  "question": "2026년 8월 졸업 학위복을 오후에 빌리면 몇 시까지 반납해야 해? 친구가 대신 빌려줘도 돼?",
+  "answer": "오후에 빌린 학위복은 17:00(오후 5시)까지 반납해야 합니다. 친구가 대신 빌려주는(대리 대여) 것은 불가능합니다.",
+  "sources": [
+   {
+    "title": "2025학년도 (후기) 졸업 학위복 대여 및 학위증 수령 안내",
+    "url": "https://kau.ac.kr/kaulife/notice.php?code=s1101&page=11&mode=read&seq=11000"
+   },
+   {
+    "title": "(제69회) 2025학년도 후기 학위수여식 실시 안내",
+    "url": "https://kau.ac.kr/kaulife/acdnoti.php?code=s1201&page=4&mode=read&seq=10987"
+   }
+  ],
+  "error": "",
+  "seconds": 4.86,
+  "search_seconds": 0.62,
+  "embed_seconds": 0.52,
+  "calls": [
+   {
+    "model": "gemini-3.5-flash-lite",
+    "level": "medium",
+    "chars": 59534,
+    "ok": true,
+    "seconds": 4.23
+   }
+  ],
+  "rewrite": false,
+  "log": [],
+  "asked_at": "15:29:40"
+ },
+ {
+  "no": 16,
+  "question": "2026년 2월 졸업이랑 8월 졸업은 학위복 빌리는 장소가 각각 어디였어?",
+  "answer": "2026년 2월 졸업은 과학관 102호, 105호, 106호였고, 8월 졸업은 항공우주센터 2층 비전홀이었어요.",
+  "sources": [
+   {
+    "title": "2025학년도 (후기) 졸업 학위복 대여 및 학위증 수령 안내",
+    "url": "https://kau.ac.kr/kaulife/notice.php?code=s1101&page=11&mode=read&seq=11000"
+   },
+   {
+    "title": "2025학년도 전기(제69회) 학위수여식 실시 안내",
+    "url": "https://kau.ac.kr/kaulife/acdnoti.php?code=s1201&page=10&mode=read&seq=10099"
+   }
+  ],
+  "error": "",
+  "seconds": 4.21,
+  "search_seconds": 0.66,
+  "embed_seconds": 0.5,
+  "calls": [
+   {
+    "model": "gemini-3.5-flash-lite",
+    "level": "medium",
+    "chars": 66347,
+    "ok": true,
+    "seconds": 3.54
+   }
+  ],
+  "rewrite": false,
+  "log": [],
+  "asked_at": "15:29:46"
+ },
+ {
+  "no": 17,
+  "question": "토익 720점이면 2027-1학기 교환·방문학생으로 지원할 수 있는 학교가 어디야?",
+  "answer": "토익 720점으로 2027-1학기 교환·방문학생으로 지원할 수 있는 학교는 다음과 같습니다.\n\n- 프랑스 IPSA (Institut Polytechnique des Sciences Avancées)\n- 대만 Shih Chien University (SCU)\n- 영국 University of Wolverhampton",
+  "sources": [
+   {
+    "title": "2027-1학기 해외 교환/방문 파견학생 선발 안내(수정)",
+    "url": "https://kau.ac.kr/kaulife/notice.php?code=s1101&page=11&mode=read&seq=10991"
+   }
+  ],
+  "error": "",
+  "seconds": 6.29,
+  "search_seconds": 0.57,
+  "embed_seconds": 0.47,
+  "calls": [
+   {
+    "model": "gemini-3.5-flash-lite",
+    "level": "medium",
+    "chars": 72866,
+    "ok": true,
+    "seconds": 5.72
+   }
+  ],
+  "rewrite": false,
+  "log": [],
+  "asked_at": "15:29:54"
+ },
+ {
+  "no": 18,
+  "question": "캐나다 센테니얼 교환학생 듀오링고 기준이 2026-2학기랑 2027-1학기가 달라?",
+  "answer": "네, 다릅니다. 2026-2학기는 105점이고, 2027-1학기는 125점입니다.",
+  "sources": [
+   {
+    "title": "2027-1학기 해외 교환/방문 파견학생 선발 안내(수정)",
+    "url": "https://kau.ac.kr/kaulife/notice.php?code=s1101&page=11&mode=read&seq=10991"
+   },
+   {
+    "title": "2026-2학기 해외 교환/방문 파견학생 선발 안내",
+    "url": "https://kau.ac.kr/kaulife/notice.php?code=s1101&page=28&mode=read&seq=10117"
+   }
+  ],
+  "error": "",
+  "seconds": 4.55,
+  "search_seconds": 0.66,
+  "embed_seconds": 0.5,
+  "calls": [
+   {
+    "model": "gemini-3.5-flash-lite",
+    "level": "medium",
+    "chars": 72096,
+    "ok": true,
+    "seconds": 3.88
+   }
+  ],
+  "rewrite": false,
+  "log": [],
+  "asked_at": "15:30:13"
+ },
+ {
+  "no": 19,
+  "question": "2027-1학기에 ERAU로 파견 가면 한 학기만 다녀올 수 있어? 몇 명 뽑아?",
+  "answer": "ERAU는 2개 학기(1년) 파견으로 진행되므로 한 학기만 다녀올 수 없습니다. \n\n선발 인원은 애리조나 캠퍼스 2명, 플로리다 캠퍼스 2명으로 총 4명을 뽑습니다.",
+  "sources": [
+   {
+    "title": "2027-1학기 해외 교환/방문 파견학생 선발 안내(수정)",
+    "url": "https://kau.ac.kr/kaulife/notice.php?code=s1101&page=11&mode=read&seq=10991"
+   },
+   {
+    "title": "2026-2학기 해외 교환/방문 파견학생 선발 안내",
+    "url": "https://kau.ac.kr/kaulife/notice.php?code=s1101&page=28&mode=read&seq=10117"
+   },
+   {
+    "title": "2026년도 한미 첨단분야 청년교류 지원사업 예비장학생 선발 안내",
+    "url": "https://kau.ac.kr/kaulife/notice.php?code=s1101&page=21&mode=read&seq=10435"
+   }
+  ],
+  "error": "",
+  "seconds": 5.34,
+  "search_seconds": 0.59,
+  "embed_seconds": 0.49,
+  "calls": [
+   {
+    "model": "gemini-3.5-flash-lite",
+    "level": "medium",
+    "chars": 55263,
+    "ok": true,
+    "seconds": 4.73
+   }
+  ],
+  "rewrite": false,
+  "log": [],
+  "asked_at": "15:30:50"
+ },
+ {
+  "no": 20,
+  "question": "2026-2학기 기숙사비 2인실이 4인실보다 얼마나 더 비싸? 총액 기준으로",
+  "answer": "2026-2학기 기숙사비 총액은 2인실이 1,958,450원, 4인실이 1,208,400원입니다.",
+  "sources": [
+   {
+    "title": "2026학년도 2학기 생활관생 모집(재학생)",
+    "url": "https://kau.ac.kr/kaulife/notice.php?code=s1101&page=12&mode=read&seq=10912"
+   }
+  ],
+  "error": "",
+  "seconds": 7.89,
+  "search_seconds": 0.58,
+  "embed_seconds": 0.49,
+  "calls": [
+   {
+    "model": "gemini-3.5-flash-lite",
+    "level": "medium",
+    "chars": 47258,
+    "ok": true,
+    "seconds": 3.83
+   },
+   {
+    "model": "gemini-3.5-flash-lite",
+    "level": "medium",
+    "chars": 47461,
+    "ok": true,
+    "seconds": 3.46
+   }
+  ],
+  "rewrite": true,
+  "log": [
+   "검사에 걸림: 금액 750,050원이(가) 출처 공지에 없음",
+   "다시 쓴 뒤: 문제 없음"
+  ],
+  "asked_at": "15:31:00"
+ },
+ {
+  "no": 21,
+  "question": "2026-2학기 재학생 기숙사 합격하고 등록금 언제까지 내야 했고, 빈자리 추가 발표는 언제였어?",
+  "answer": "2026학년도 2학기 재학생 생활관 등록 기간은 2026. 8. 12.(수) 13:00 ~ 2026. 8. 17.(월) 23:59까지였고, 빈자리(결원) 추가 발표 일정은 2026. 8. 20.(목) 13:00이었습니다.",
+  "sources": [
+   {
+    "title": "2026학년도 2학기 생활관생 모집(재학생)",
+    "url": "https://kau.ac.kr/kaulife/notice.php?code=s1101&page=12&mode=read&seq=10912"
+   }
+  ],
+  "error": "",
+  "seconds": 2.93,
+  "search_seconds": 0.65,
+  "embed_seconds": 0.48,
+  "calls": [
+   {
+    "model": "gemini-3.5-flash-lite",
+    "level": "medium",
+    "chars": 50239,
+    "ok": true,
+    "seconds": 2.28
+   }
+  ],
+  "rewrite": false,
+  "log": [],
+  "asked_at": "15:31:05"
+ },
+ {
+  "no": 22,
+  "question": "직전 학기 평점이 2.6인데 2026-2학기 기숙사 신청할 수 있어? 대학원생 기준은 몇 점이야?",
+  "answer": "직전 학기 평점이 2.6이면 2026학년도 2학기 기숙사 신청을 할 수 없습니다. 직전 학기 평점 2.75 미만(대학원생은 3.0 미만)인 자는 선발 제외 대상이기 때문입니다. \n\n대학원생의 기숙사 신청 성적 기준은 평점 3.0 이상이어야 합니다.",
+  "sources": [
+   {
+    "title": "2026학년도 2학기 생활관생 모집(재학생)",
+    "url": "https://kau.ac.kr/kaulife/notice.php?code=s1101&page=12&mode=read&seq=10912"
+   }
+  ],
+  "error": "",
+  "seconds": 3.23,
+  "search_seconds": 0.61,
+  "embed_seconds": 0.51,
+  "calls": [
+   {
+    "model": "gemini-3.5-flash-lite",
+    "level": "medium",
+    "chars": 53293,
+    "ok": true,
+    "seconds": 2.62
+   }
+  ],
+  "rewrite": false,
+  "log": [],
+  "asked_at": "15:31:21"
+ },
+ {
+  "no": 23,
+  "question": "2026년 여름방학에 남학생이 제1생활관에 들어갈 수 있었어? 이유도 알려줘",
+  "answer": "아니요, 들어갈 수 없었습니다. 2026학년도 하계 방학 중 제1생활관 2층 공사로 인해 남학생의 경우 제2생활관만 입사할 수 있었고, 제1생활관의 남학생 모집 인원도 2인실과 4인실 모두 0명이었기 때문입니다.",
+  "sources": [
+   {
+    "title": "2026학년도 하계방학 입사생 1차 추가 모집 안내",
+    "url": "https://kau.ac.kr/kaulife/notice.php?code=s1101&page=14&mode=read&seq=10800"
+   },
+   {
+    "title": "2026학년도 하계방학 생활관생 모집 안내",
+    "url": "https://kau.ac.kr/kaulife/notice.php?code=s1101&page=16&mode=read&seq=10690"
+   }
+  ],
+  "error": "",
+  "seconds": 3.85,
+  "search_seconds": 0.63,
+  "embed_seconds": 0.53,
+  "calls": [
+   {
+    "model": "gemini-3.5-flash-lite",
+    "level": "medium",
+    "chars": 43074,
+    "ok": true,
+    "seconds": 3.21
+   }
+  ],
+  "rewrite": false,
+  "log": [],
+  "asked_at": "15:31:59"
+ },
+ {
+  "no": 24,
+  "question": "2026 여름방학 기숙사 처음 모집이랑 1차 추가모집 신청 기간 각각 언제였어?",
+  "answer": "2026년 여름방학 기숙사 처음 모집 신청 기간은 2026. 5. 28.(목) 13:00 ~ 2026. 6. 7.(일) 23:59였고, 1차 추가모집 신청 기간은 2026. 6. 17.(수) 13:00 ~ 2026. 6. 18.(목) 23:59까지였습니다.",
+  "sources": [
+   {
+    "title": "2026학년도 하계방학 생활관생 모집 안내",
+    "url": "https://kau.ac.kr/kaulife/notice.php?code=s1101&page=16&mode=read&seq=10690"
+   },
+   {
+    "title": "2026학년도 하계방학 입사생 1차 추가 모집 안내",
+    "url": "https://kau.ac.kr/kaulife/notice.php?code=s1101&page=14&mode=read&seq=10800"
+   }
+  ],
+  "error": "",
+  "seconds": 4.68,
+  "search_seconds": 0.81,
+  "embed_seconds": 0.65,
+  "calls": [
+   {
+    "model": "gemini-3.5-flash-lite",
+    "level": "medium",
+    "chars": 50085,
+    "ok": true,
+    "seconds": 3.86
+   }
+  ],
+  "rewrite": false,
+  "log": [],
+  "asked_at": "15:32:10"
+ },
+ {
+  "no": 25,
+  "question": "장학금을 60% 받는 학생이 2026-2학기 등록금 분할납부하면 몇 번에 나눠 얼마씩 내?",
+  "answer": "장학금을 50% 이상 받는 학생은 등록금의 50%씩 2번에 걸쳐 납부합니다.",
+  "sources": [
+   {
+    "title": "2026학년도 제2학기 등록금 분할납부 2차 안내",
+    "url": "https://kau.ac.kr/kaulife/notice.php?code=s1101&page=7&mode=read&seq=11185"
+   },
+   {
+    "title": "2026학년도 제2학기 등록금 분할징수 신청 및 납부 안내",
+    "url": "https://kau.ac.kr/kaulife/notice.php?code=s1101&page=12&mode=read&seq=10889"
+   },
+   {
+    "title": "2026학년도 제2학기 등록금 분할징수 4차 납부 안내",
+    "url": "https://kau.ac.kr/kaulife/notice.php?code=s1101&page=3&mode=read&seq=11467"
+   },
+   {
+    "title": "2026학년도 제2학기 등록금 분할징수 3차 납부 안내",
+    "url": "https://kau.ac.kr/kaulife/notice.php?code=s1101&page=4&mode=read&seq=11334"
+   }
+  ],
+  "error": "",
+  "seconds": 2.56,
+  "search_seconds": 0.73,
+  "embed_seconds": 0.58,
+  "calls": [
+   {
+    "model": "gemini-3.5-flash-lite",
+    "level": "medium",
+    "chars": 32784,
+    "ok": true,
+    "seconds": 1.82
+   }
+  ],
+  "rewrite": false,
+  "log": [],
+  "asked_at": "15:32:14"
+ },
+ {
+  "no": 26,
+  "question": "등록금 분할납부 신청하고 1회차를 못 냈어. 그러면 어떻게 돼?",
+  "answer": "분할납부 자격이 취소되며, 학교에서 정하는 추가 등록기간 내에 등록금 전액을 내셔야 합니다.",
+  "sources": [
+   {
+    "title": "2026학년도 1학기 등록금 분할납부 3차 안내",
+    "url": "https://kau.ac.kr/kaulife/notice.php?code=s1101&page=20&mode=read&seq=10501"
+   },
+   {
+    "title": "2026학년도 1학기 등록금 분할징수 신청 및 납부 안내",
+    "url": "https://kau.ac.kr/kaulife/notice.php?code=s1101&page=28&mode=read&seq=10033"
+   },
+   {
+    "title": "2026학년도 1학기 등록금 분할납부 4차 안내",
+    "url": "https://kau.ac.kr/kaulife/notice.php?code=s1101&page=17&mode=read&seq=10631"
+   },
+   {
+    "title": "2026학년도 제2학기 등록금 분할징수 신청 및 납부 안내",
+    "url": "https://kau.ac.kr/kaulife/notice.php?code=s1101&page=12&mode=read&seq=10889"
+   },
+   {
+    "title": "2026학년도 제2학기 등록금 분할납부 2차 안내",
+    "url": "https://kau.ac.kr/kaulife/notice.php?code=s1101&page=7&mode=read&seq=11185"
+   },
+   {
+    "title": "2026학년도 제2학기 등록금 분할징수 3차 납부 안내",
+    "url": "https://kau.ac.kr/kaulife/notice.php?code=s1101&page=4&mode=read&seq=11334"
+   },
+   {
+    "title": "2026학년도 제2학기 등록금 분할징수 4차 납부 안내",
+    "url": "https://kau.ac.kr/kaulife/notice.php?code=s1101&page=3&mode=read&seq=11467"
+   }
+  ],
+  "error": "",
+  "seconds": 4.02,
+  "search_seconds": 0.58,
+  "embed_seconds": 0.42,
+  "calls": [
+   {
+    "model": "gemini-3.5-flash-lite",
+    "level": "medium",
+    "chars": 32932,
+    "ok": true,
+    "seconds": 3.43
+   }
+  ],
+  "rewrite": false,
+  "log": [],
+  "asked_at": "15:32:20"
+ },
+ {
+  "no": 27,
+  "question": "2026-2학기에 등록금 분할납부하면 학자금 대출이랑 국가장학금 받을 수 있어?",
+  "answer": "국가장학금은 등록금을 최종 완납하여야 받을 수 있습니다. 학자금 대출 희망자는 학생지원팀에 사전 문의해야 합니다.",
+  "sources": [
+   {
+    "title": "2026학년도 제2학기 등록금 분할징수 4차 납부 안내",
+    "url": "https://kau.ac.kr/kaulife/notice.php?code=s1101&page=3&mode=read&seq=11467"
+   }
+  ],
+  "error": "",
+  "seconds": 5.09,
+  "search_seconds": 0.79,
+  "embed_seconds": 0.63,
+  "calls": [
+   {
+    "model": "gemini-3.5-flash-lite",
+    "level": "medium",
+    "chars": 33452,
+    "ok": true,
+    "seconds": 4.29
+   }
+  ],
+  "rewrite": false,
+  "log": [],
+  "asked_at": "15:32:27"
+ },
+ {
+  "no": 28,
+  "question": "2026년 등록금 분할납부 3회차 기간을 1학기랑 2학기 각각 알려줘",
+  "answer": "2026년 등록금 분할납부 3회차 납부 기간은 다음과 같습니다.\n\n- 1학기: 2026. 4. 22.(수) ~ 2026. 4. 24.(금)\n- 2학기: 2026. 10. 21.(수) ~ 2026. 10. 23.(금)",
+  "sources": [
+   {
+    "title": "2026학년도 1학기 등록금 분할납부 4차 안내",
+    "url": "https://kau.ac.kr/kaulife/notice.php?code=s1101&page=17&mode=read&seq=10631"
+   },
+   {
+    "title": "2026학년도 제2학기 등록금 분할징수 4차 납부 안내",
+    "url": "https://kau.ac.kr/kaulife/notice.php?code=s1101&page=3&mode=read&seq=11467"
+   }
+  ],
+  "error": "",
+  "seconds": 6.05,
+  "search_seconds": 0.57,
+  "embed_seconds": 0.48,
+  "calls": [
+   {
+    "model": "gemini-3.5-flash-lite",
+    "level": "medium",
+    "chars": 33421,
+    "ok": true,
+    "seconds": 5.47
+   }
+  ],
+  "rewrite": false,
+  "log": [],
+  "asked_at": "15:32:36"
+ },
+ {
+  "no": 29,
+  "question": "2026-2학기에 9학기째인데 8학점만 신청하면 등록금은 얼마나 내?",
+  "answer": "2026학년도 2학기 기준, 9학기째에 8학점을 신청하면 당해 학기 등록금의 2분의 1을 냅니다.",
+  "sources": [
+   {
+    "title": "2026학년도 제2학기 학기초과자 학점등록생 등록기간 및 방법 안내",
+    "url": "https://kau.ac.kr/kaulife/notice.php?code=s1101&page=12&mode=read&seq=10888"
+   }
+  ],
+  "error": "",
+  "seconds": 4.84,
+  "search_seconds": 0.67,
+  "embed_seconds": 0.58,
+  "calls": [
+   {
+    "model": "gemini-3.5-flash-lite",
+    "level": "medium",
+    "chars": 32980,
+    "ok": true,
+    "seconds": 4.16
+   }
+  ],
+  "rewrite": false,
+  "log": [],
+  "asked_at": "15:32:42"
+ },
+ {
+  "no": 30,
+  "question": "초과학기에 10학점 듣는 거랑 12학점 듣는 거 등록금 비율이 어떻게 달라?",
+  "answer": "초과학기에 10학점을 들으면 당해 학기 등록금의 3분의 2 해당액을 내고, 12학점을 들으면 당해 학기 등록금 전액을 냅니다.",
+  "sources": [
+   {
+    "title": "2026학년도 제2학기 학기초과자 학점등록생 등록기간 및 방법 안내",
+    "url": "https://kau.ac.kr/kaulife/notice.php?code=s1101&page=12&mode=read&seq=10888"
+   }
+  ],
+  "error": "",
+  "seconds": 4.73,
+  "search_seconds": 0.62,
+  "embed_seconds": 0.53,
+  "calls": [
+   {
+    "model": "gemini-3.5-flash-lite",
+    "level": "medium",
+    "chars": 33165,
+    "ok": true,
+    "seconds": 4.1
+   }
+  ],
+  "rewrite": false,
+  "log": [],
+  "asked_at": "15:33:09"
+ },
+ {
+  "no": 31,
+  "question": "졸업요건을 못 채워서 수업 없이 초과학기만 등록하면 등록금 얼마야?",
+  "answer": "졸업요건 미비자의 등록금은 당해 학기 등록금의 12분의 1 해당액입니다 (단, 수강신청 시 해당 학점에 해당하는 등록금 납부). 3학점까지 수강하는 경우는 당해 학기 등록금의 6분의 1 해당액입니다. \n\n참고로 학점등록자는 반드시 1과목 이상 수강신청을 해야 합니다.",
+  "sources": [
+   {
+    "title": "2027학년도 1학기 초과학기 신청 안내",
+    "url": "https://kau.ac.kr/kaulife/acdnoti.php?code=s1201&page=1&mode=read&seq=11657"
+   },
+   {
+    "title": "2026학년도 1학기 학기초과자 학점등록생 등록기간 및 방법 안내",
+    "url": "https://kau.ac.kr/kaulife/notice.php?code=s1101&page=28&mode=read&seq=10034"
+   },
+   {
+    "title": "2026학년도 제2학기 학기초과자 학점등록생 등록기간 및 방법 안내",
+    "url": "https://kau.ac.kr/kaulife/notice.php?code=s1101&page=12&mode=read&seq=10888"
+   }
+  ],
+  "error": "",
+  "seconds": 4.99,
+  "search_seconds": 0.65,
+  "embed_seconds": 0.56,
+  "calls": [
+   {
+    "model": "gemini-3.5-flash-lite",
+    "level": "medium",
+    "chars": 32553,
+    "ok": true,
+    "seconds": 4.34
+   }
+  ],
+  "rewrite": false,
+  "log": [],
+  "asked_at": "15:33:20"
+ },
+ {
+  "no": 32,
+  "question": "일반대학원 수료하고 5학기째인데 2026-2학기 연구등록비가 등록금의 몇 분의 몇이야?",
+  "answer": "당해 학기 등록금의 20분의 1입니다.",
+  "sources": [
+   {
+    "title": "2026학년도 제2학기 재학생 및 대학원 연구등록생 등록기간 및 방법 안내",
+    "url": "https://kau.ac.kr/kaulife/notice.php?code=s1101&page=12&mode=read&seq=10887"
+   }
+  ],
+  "error": "",
+  "seconds": 2.49,
+  "search_seconds": 0.68,
+  "embed_seconds": 0.52,
+  "calls": [
+   {
+    "model": "gemini-3.5-flash-lite",
+    "level": "medium",
+    "chars": 37443,
+    "ok": true,
+    "seconds": 1.8
+   }
+  ],
+  "rewrite": false,
+  "log": [],
+  "asked_at": "15:33:25"
+ },
+ {
+  "no": 33,
+  "question": "2026-2학기 등록금 본등록이랑 최종등록은 기간하고 낼 수 있는 은행이 어떻게 달라?",
+  "answer": "2026-2학기 본등록과 최종등록의 기간과 은행은 다음과 같습니다.\n\n- 본등록 기간: 2026. 8. 24.(월) 09:00 ~ 2026. 8. 28.(금) 17:00 / 낼 수 있는 은행: 우리은행, 국민은행 전국 지점\n- 최종등록 기간: 2026. 9. 22.(화) 09:00 ~ 2026. 9. 28.(월) 17:00 / 낼 수 있는 은행: 우리은행 전국 지점\n\n(단, 두 기간 모두 등록기간 중 복학한 경우 교내 우리은행에서 등록할 수 있습니다.)",
+  "sources": [
+   {
+    "title": "2026학년도 제2학기 재학생 및 대학원 연구등록생 최종 등록기간 및 방법 안내",
+    "url": "https://kau.ac.kr/kaulife/notice.php?code=s1101&page=7&mode=read&seq=11183"
+   },
+   {
+    "title": "2026학년도 제2학기 재학생 및 대학원 연구등록생 등록기간 및 방법 안내",
+    "url": "https://kau.ac.kr/kaulife/notice.php?code=s1101&page=12&mode=read&seq=10887"
+   }
+  ],
+  "error": "",
+  "seconds": 2.9,
+  "search_seconds": 0.58,
+  "embed_seconds": 0.42,
+  "calls": [
+   {
+    "model": "gemini-3.5-flash-lite",
+    "level": "medium",
+    "chars": 38576,
+    "ok": true,
+    "seconds": 2.31
+   }
+  ],
+  "rewrite": false,
+  "log": [],
+  "asked_at": "15:33:30"
+ },
+ {
+  "no": 34,
+  "question": "전액 장학생인데 등록금 낼 게 없으면 아무것도 안 해도 돼?",
+  "answer": "아니요, 미처리 시 미등록 처리되므로 아무것도 하지 않으면 안 됩니다. 전액 장학생도 아래의 방법 중 하나를 선택하여 반드시 등록 처리를 해야 합니다.\n\n- 대상: 전액 장학생\n- 방법:\n  1. 기타납입금을 납부하지 않을 경우: 종합정보시스템 > 로그인 > 학사정보 > 전액 장학생 등록신청\n  2. 기타납입금을 납부하는 경우: 등록금 고지서의 납부계좌번호로 등록\n- 유의사항 및 불이익: 기간 내 미처리 시 미등록 처리됩니다. 전액 장학생 등록신청 후에는 취소가 불가능하며, 신청 후에는 기타납입금 납부가 불가능합니다.\n- 문의사항: 재무팀(02-300-0214 또는 0032), 학생지원팀(장학금 관련: 02-300-0022~3)",
+  "sources": [
+   {
+    "title": "2026학년도 1학기 재학생 및 연구등록  등록기간 및 방법 안내",
+    "url": "https://kau.ac.kr/kaulife/notice.php?code=s1101&page=28&mode=read&seq=10031"
+   },
+   {
+    "title": "2026학년도 1학기 재학생 및 연구등록 최종 등록기간 및 방법 안내",
+    "url": "https://kau.ac.kr/kaulife/notice.php?code=s1101&page=23&mode=read&seq=10362"
+   },
+   {
+    "title": "2026.1학기 재학생 및 연구등록 (1차 추가) 등록기간 및 방법 안내",
+    "url": "https://kau.ac.kr/kaulife/notice.php?code=s1101&page=25&mode=read&seq=10286"
+   },
+   {
+    "title": "2026학년도 제2학기 재학생 및 대학원 연구등록생 등록기간 및 방법 안내",
+    "url": "https://kau.ac.kr/kaulife/notice.php?code=s1101&page=12&mode=read&seq=10887"
+   }
+  ],
+  "error": "",
+  "seconds": 3.89,
+  "search_seconds": 0.58,
+  "embed_seconds": 0.49,
+  "calls": [
+   {
+    "model": "gemini-3.5-flash-lite",
+    "level": "medium",
+    "chars": 36245,
+    "ok": true,
+    "seconds": 3.29
+   }
+  ],
+  "rewrite": false,
+  "log": [],
+  "asked_at": "15:33:36"
+ },
+ {
+  "no": 35,
+  "question": "2026 여름 우즈베키스탄 해외봉사단, 1학년도 지원돼? 내 돈은 얼마 들어?",
+  "answer": "1학년은 지원할 수 없어요. 2학년부터 4학년 1학기까지만 지원할 수 있습니다. \n\n개인 부담금은 300,000원이 듭니다.",
+  "sources": [
+   {
+    "title": "2026학년도 하계 KAU 해외봉사단 모집",
+    "url": "https://kau.ac.kr/kaulife/notice.php?code=s1101&page=15&mode=read&seq=10759"
+   }
+  ],
+  "error": "",
+  "seconds": 3.09,
+  "search_seconds": 0.63,
+  "embed_seconds": 0.47,
+  "calls": [
+   {
+    "model": "gemini-3.5-flash-lite",
+    "level": "medium",
+    "chars": 50258,
+    "ok": true,
+    "seconds": 2.45
+   }
+  ],
+  "rewrite": false,
+  "log": [],
+  "asked_at": "15:33:45"
+ },
+ {
+  "no": 36,
+  "question": "2026 하계 Global Honors에 토익 점수로 지원할 수 있어? JLPT면 최대 얼마 받아?",
+  "answer": "토익 점수로는 지원할 수 없습니다. (토익, 텝스, 오픽 등은 지원 요건에 해당하지 않습니다.) JLPT의 경우 6만 원을 지원받을 수 있습니다.",
+  "sources": [
+   {
+    "title": "2026년도 하계 공인어학능력시험 응시료 지원 프로그램 Global Honors 안내",
+    "url": "https://kau.ac.kr/kaulife/notice.php?code=s1101&page=15&mode=read&seq=10755"
+   }
+  ],
+  "error": "",
+  "seconds": 3.17,
+  "search_seconds": 0.68,
+  "embed_seconds": 0.52,
+  "calls": [
+   {
+    "model": "gemini-3.5-flash-lite",
+    "level": "medium",
+    "chars": 68848,
+    "ok": true,
+    "seconds": 2.49
+   }
+  ],
+  "rewrite": false,
+  "log": [],
+  "asked_at": "15:33:51"
+ },
+ {
+  "no": 37,
+  "question": "2026 하계 Global Honors, 휴학생도 지원돼? 토플 MyBest 점수도 인정해줘?",
+  "answer": "휴학생도 지원할 수 있습니다. 다만, 토플 MyBest 점수는 인정되지 않습니다.",
+  "sources": [
+   {
+    "title": "2026년도 하계 공인어학능력시험 응시료 지원 프로그램 Global Honors 안내",
+    "url": "https://kau.ac.kr/kaulife/notice.php?code=s1101&page=15&mode=read&seq=10755"
+   }
+  ],
+  "error": "",
+  "seconds": 3.35,
+  "search_seconds": 0.6,
+  "embed_seconds": 0.49,
+  "calls": [
+   {
+    "model": "gemini-3.5-flash-lite",
+    "level": "medium",
+    "chars": 68570,
+    "ok": true,
+    "seconds": 2.75
+   }
+  ],
+  "rewrite": false,
+  "log": [],
+  "asked_at": "15:34:29"
+ },
+ {
+  "no": 38,
+  "question": "2026 하계 디지털 역량 강화 캠프 참가비는 얼마고 어떻게 해야 돌려받아?",
+  "answer": "2026 하계 디지털 역량 강화 캠프 참가비는 과정당 50,000원입니다. \n\n참가비를 돌려받으려면 과정별로 3일 이상 출석하고 사전·사후 테스트에 모두 참여하여 이수 조건을 채워야 합니다.",
+  "sources": [
+   {
+    "title": "[미래교육혁신원 교수학습센터] 2026학년도 하계 디지털 역량 강화 캠프 참여자 모집(~6/21, 선착순)",
+    "url": "https://kau.ac.kr/kaulife/notice.php?code=s1101&page=15&mode=read&seq=10754"
+   }
+  ],
+  "error": "",
+  "seconds": 3.97,
+  "search_seconds": 1.6,
+  "embed_seconds": 1.5,
+  "calls": [
+   {
+    "model": "gemini-3.5-flash-lite",
+    "level": "medium",
+    "chars": 44459,
+    "ok": true,
+    "seconds": 2.36
+   }
+  ],
+  "rewrite": false,
+  "log": [],
+  "asked_at": "15:34:39"
+ },
+ {
+  "no": 39,
+  "question": "2026년 여름에 도서관 공사할 때 6월 25일에 책 반납하려면 어디로 가야 했어?",
+  "answer": "2026년 6월 25일에는 전자관 1층 106호로 가야 했습니다.",
+  "sources": [
+   {
+    "title": "학술정보관 임시 폐쇄 안내 (2026.06.22 ~ 08.31)",
+    "url": "https://kau.ac.kr/kaulife/notice.php?code=s1101&page=15&mode=read&seq=10751"
+   }
+  ],
+  "error": "",
+  "seconds": 2.44,
+  "search_seconds": 0.6,
+  "embed_seconds": 0.5,
+  "calls": [
+   {
+    "model": "gemini-3.5-flash-lite",
+    "level": "medium",
+    "chars": 54425,
+    "ok": true,
+    "seconds": 1.83
+   }
+  ],
+  "rewrite": false,
+  "log": [],
+  "asked_at": "15:34:45"
+ },
+ {
+  "no": 40,
+  "question": "2026년 여름 학술정보관 폐쇄 전에 자료실하고 열람실은 각각 언제까지 쓸 수 있었어?",
+  "answer": "자료실은 2026년 6월 19일(금)까지, 열람실은 2026년 6월 21일(일)까지 이용할 수 있었어요.",
+  "sources": [
+   {
+    "title": "학술정보관 임시 폐쇄 안내 (2026.06.22 ~ 08.31)",
+    "url": "https://kau.ac.kr/kaulife/notice.php?code=s1101&page=15&mode=read&seq=10751"
+   }
+  ],
+  "error": "",
+  "seconds": 2.3,
+  "search_seconds": 0.58,
+  "embed_seconds": 0.48,
+  "calls": [
+   {
+    "model": "gemini-3.5-flash-lite",
+    "level": "medium",
+    "chars": 34886,
+    "ok": true,
+    "seconds": 1.72
+   }
+  ],
+  "rewrite": false,
+  "log": [],
+  "asked_at": "15:34:59"
+ },
+ {
+  "no": 41,
+  "question": "2026년 5월 축제 때 정문으로 차 타고 들어오면 어디에 주차할 수 있었어? 본관 주차장 가려면?",
+  "answer": "2026년 5월 축제 때 정문으로 차 타고 들어오면 과학관 옆 주차장에 주차할 수 있었습니다. \n\n본관 주차장에 가려면 대학 외부 도로를 이용하여 강의동 쪽 출입구를 이용해야 했습니다.",
+  "sources": [
+   {
+    "title": "활공제 축제 기간 중 교통 통제 안내",
+    "url": "https://kau.ac.kr/kaulife/notice.php?code=s1101&page=17&mode=read&seq=10629"
+   }
+  ],
+  "error": "",
+  "seconds": 2.58,
+  "search_seconds": 0.49,
+  "embed_seconds": 0.4,
+  "calls": [
+   {
+    "model": "gemini-3.5-flash-lite",
+    "level": "medium",
+    "chars": 49128,
+    "ok": true,
+    "seconds": 2.09
+   }
+  ],
+  "rewrite": false,
+  "log": [],
+  "asked_at": "15:35:03"
+ },
+ {
+  "no": 42,
+  "question": "2026년 5월 축제 때 학생회관 뒤편 주차장은 언제부터 언제까지 막았어?",
+  "answer": "학생회관 뒤편 주차장은 2026. 5. 17.(일) 18:00부터 2026. 5. 18.(월) 23:00까지 막았습니다.",
+  "sources": [
+   {
+    "title": "활공제 축제 기간 중 교통 통제 안내",
+    "url": "https://kau.ac.kr/kaulife/notice.php?code=s1101&page=17&mode=read&seq=10629"
+   }
+  ],
+  "error": "",
+  "seconds": 3.22,
+  "search_seconds": 0.8,
+  "embed_seconds": 0.7,
+  "calls": [
+   {
+    "model": "gemini-3.5-flash-lite",
+    "level": "medium",
+    "chars": 44059,
+    "ok": true,
+    "seconds": 2.41
+   }
+  ],
+  "rewrite": false,
+  "log": [],
+  "asked_at": "15:35:38"
+ },
+ {
+  "no": 43,
+  "question": "2026년 3월에 자퇴했으면 2026-2학기 재입학 신청할 수 있어?",
+  "answer": "2026년 3월에 자퇴하셨다면 제적일자 기준 1년 이상이 경과해야 재입학 신청을 할 수 있으므로, 2026-2학기 재입학 신청을 하실 수 없습니다.",
+  "sources": [
+   {
+    "title": "2026학년도 2학기 재입학 신청 안내",
+    "url": "https://kau.ac.kr/kaulife/acdnoti.php?code=s1201&page=6&mode=read&seq=10731"
+   }
+  ],
+  "error": "",
+  "seconds": 3.14,
+  "search_seconds": 0.63,
+  "embed_seconds": 0.53,
+  "calls": [
+   {
+    "model": "gemini-3.5-flash-lite",
+    "level": "medium",
+    "chars": 61589,
+    "ok": true,
+    "seconds": 2.51
+   }
+  ],
+  "rewrite": false,
+  "log": [],
+  "asked_at": "15:35:43"
+ },
+ {
+  "no": 44,
+  "question": "2026-2학기 재입학 신청은 이메일로도 돼? 마감이 언제였어?",
+  "answer": "네, 이메일(kyomu@kau.ac.kr)로도 신청할 수 있습니다. 마감일은 2026. 6. 24.(수) 16:00였습니다.\n\n- 대상: 퇴학 또는 제적된 자 중 타교에 적을 두지 않고 제적일자 기준 1년 이상 경과한 자 (정원 여석 필요, 2012학년도 이후 신입·편입생은 1회 한정)\n- 기간: 2026. 6. 22.(월) ~ 2026. 6. 24.(수) 16:00\n- 방법: 방문 접수(교무팀/본관 108호) 또는 메일 접수(kyomu@kau.ac.kr)\n- 문의처: 교무팀 02-300-0457\n- 유의사항: 2012학년도 이후 입학한 신입·편입생은 재입학이 1회만 가능하며, 연속 3회 성적경고로 제적된 자가 재입학 후 첫 학기에 성적경고를 받으면 제적 처리됩니다.",
+  "sources": [
+   {
+    "title": "2026학년도 2학기 재입학 신청 안내",
+    "url": "https://kau.ac.kr/kaulife/acdnoti.php?code=s1201&page=6&mode=read&seq=10731"
+   }
+  ],
+  "error": "",
+  "seconds": 4.64,
+  "search_seconds": 0.59,
+  "embed_seconds": 0.49,
+  "calls": [
+   {
+    "model": "gemini-3.5-flash-lite",
+    "level": "medium",
+    "chars": 38658,
+    "ok": true,
+    "seconds": 4.05
+   }
+  ],
+  "rewrite": false,
+  "log": [],
+  "asked_at": "15:35:55"
+ },
+ {
+  "no": 45,
+  "question": "재입학하면 휴학 기간이 새로 4년 생겨?",
+  "answer": "아니요, 새로 4년이 생기는 것은 아니고 재입학 전 휴학 기간을 합산하여 산정됩니다. 휴학은 재학 기간 중 총 4년까지 사용 가능하며, 휴학 4년을 모두 사용한 후 미복학으로 제적된 자는 재입학 후 일반휴학을 신청할 수 없습니다.",
+  "sources": [
+   {
+    "title": "2027학년도 1학기 재입학 일정 및 절차 안내문",
+    "url": "https://kau.ac.kr/kaulife/acdnoti.php?code=s1201&page=3&mode=read&seq=11493"
+   },
+   {
+    "title": "2026학년도 2학기 재입학 신청 안내",
+    "url": "https://kau.ac.kr/kaulife/acdnoti.php?code=s1201&page=6&mode=read&seq=10731"
+   }
+  ],
+  "error": "",
+  "seconds": 2.58,
+  "search_seconds": 0.64,
+  "embed_seconds": 0.55,
+  "calls": [
+   {
+    "model": "gemini-3.5-flash-lite",
+    "level": "medium",
+    "chars": 42453,
+    "ok": true,
+    "seconds": 1.93
+   }
+  ],
+  "rewrite": false,
+  "log": [],
+  "asked_at": "15:35:59"
+ },
+ {
+  "no": 46,
+  "question": "2026-1학기 사회봉사 과목 학점 인정 받을 때 총학생회 활동도 증빙서류 내야 해? 헌혈증은 사본도 돼?",
+  "answer": "총학생회 주관 활동은 증빙서류를 제출하지 않는다고 적혀 있으나, 주의사항에는 본교 총학생회 주관 활동 시에도 제출해야 한다고 적혀 있습니다. 헌혈증은 원본을 내야 하므로 사본은 안 됩니다.",
+  "sources": [
+   {
+    "title": "2026학년도 1학기 사회봉사 과목 학점인정 서류 제출 안내",
+    "url": "https://kau.ac.kr/kaulife/acdnoti.php?code=s1201&page=6&mode=read&seq=10733"
+   }
+  ],
+  "error": "",
+  "seconds": 4.1,
+  "search_seconds": 0.61,
+  "embed_seconds": 0.51,
+  "calls": [
+   {
+    "model": "gemini-3.5-flash-lite",
+    "level": "medium",
+    "chars": 25565,
+    "ok": true,
+    "seconds": 3.49
+   }
+  ],
+  "rewrite": false,
+  "log": [],
+  "asked_at": "15:36:13"
+ },
+ {
+  "no": 47,
+  "question": "2026년 1학기 기말 강의평가랑 2학기 중간 강의평가 기간 각각 언제야?",
+  "answer": "2026학년도 1학기 기말 강의평가 기간은 2026. 6. 9.(화) ~ 2026. 7. 6.(월)이고, 2026학년도 2학기 중간 강의평가 기간은 2026. 10. 27.(화) ~ 2026. 11. 2.(월)입니다.",
+  "sources": [
+   {
+    "title": "[2026학년도 2학기] 중간 강의평가 실시 안내",
+    "url": "https://kau.ac.kr/kaulife/acdnoti.php?code=s1201&page=2&mode=read&seq=11348"
+   },
+   {
+    "title": "[2026학년도 1학기] 기말 강의평가 실시 안내 (26.06.30. Updated)",
+    "url": "https://kau.ac.kr/kaulife/acdnoti.php?code=s1201&page=6&mode=read&seq=10729"
+   }
+  ],
+  "error": "",
+  "seconds": 2.99,
+  "search_seconds": 0.75,
+  "embed_seconds": 0.65,
+  "calls": [
+   {
+    "model": "gemini-3.5-flash-lite",
+    "level": "medium",
+    "chars": 31148,
+    "ok": true,
+    "seconds": 2.24
+   }
+  ],
+  "rewrite": false,
+  "log": [],
+  "asked_at": "15:36:18"
+ },
+ {
+  "no": 48,
+  "question": "2026-1학기 기말 강의평가 안 하면 불이익 있어? 냈다가 고칠 수도 있어?",
+  "answer": "2026-1학기 기말 강의평가를 하지 않으면 이번 학기 성적 열람이 제한되는 불이익이 있습니다. 그리고 평가 결과는 익명으로 집계되므로 한 번 낸 내용은 고칠 수 없습니다.",
+  "sources": [
+   {
+    "title": "[2026학년도 1학기] 기말 강의평가 실시 안내 (26.06.30. Updated)",
+    "url": "https://kau.ac.kr/kaulife/acdnoti.php?code=s1201&page=6&mode=read&seq=10729"
+   }
+  ],
+  "error": "",
+  "seconds": 2.77,
+  "search_seconds": 0.61,
+  "embed_seconds": 0.52,
+  "calls": [
+   {
+    "model": "gemini-3.5-flash-lite",
+    "level": "medium",
+    "chars": 33408,
+    "ok": true,
+    "seconds": 2.15
+   }
+  ],
+  "rewrite": false,
+  "log": [],
+  "asked_at": "15:36:46"
+ },
+ {
+  "no": 49,
+  "question": "부전공을 복수전공으로 바꾸려면 서류 뭐 내야 해? 2026-1학기 공지 기준으로",
+  "answer": "부전공을 복수전공으로 바꾸려면 다음 서류를 내야 해요.\n\n- 전공 변경 신청서\n- 복수전공 선수과목 지정서\n- 복수전공 인정과목 지정서\n- 복수전공 과목신청서\n- 성적증명서(열람용)\n\n제출 방법은 ① 신청서 작성, ② 소속전공 학부(과)장 날인, ③ 복수/부전공 학부(과)장 날인 후 ④ 교무팀(본관 108호)에 방문해서 제출하면 돼요.",
+  "sources": [
+   {
+    "title": "2026학년도 1학기 복수전공·부전공 신청 변경 및 취소 안내",
+    "url": "https://kau.ac.kr/kaulife/acdnoti.php?code=s1201&page=7&mode=read&seq=10680"
+   }
+  ],
+  "error": "",
+  "seconds": 2.51,
+  "search_seconds": 0.52,
+  "embed_seconds": 0.43,
+  "calls": [
+   {
+    "model": "gemini-3.5-flash-lite",
+    "level": "medium",
+    "chars": 35014,
+    "ok": true,
+    "seconds": 1.98
+   }
+  ],
+  "rewrite": false,
+  "log": [],
+  "asked_at": "15:36:51"
+ },
+ {
+  "no": 50,
+  "question": "2023학번인데 복수전공 취소하면 대신 꼭 해야 하는 게 있어?",
+  "answer": "2023학번이 복수전공을 취소하면 심화전공 또는 융합전공을 필수적으로 이수해야 합니다. 복수전공 취소 시 심화전공 이수 여부를 반드시 소속 학부(과)에 확인하시기 바랍니다.",
+  "sources": [
+   {
+    "title": "2026학년도 2학기 복수전공·부전공 신청 변경 및 취소 안내",
+    "url": "https://kau.ac.kr/kaulife/acdnoti.php?code=s1201&page=3&mode=read&seq=11485"
+   },
+   {
+    "title": "2026학년도 1학기 복수전공·부전공 신청 변경 및 취소 안내",
+    "url": "https://kau.ac.kr/kaulife/acdnoti.php?code=s1201&page=7&mode=read&seq=10680"
+   }
+  ],
+  "error": "",
+  "seconds": 2.69,
+  "search_seconds": 0.53,
+  "embed_seconds": 0.43,
+  "calls": [
+   {
+    "model": "gemini-3.5-flash-lite",
+    "level": "medium",
+    "chars": 39109,
+    "ok": true,
+    "seconds": 2.16
+   }
+  ],
+  "rewrite": false,
+  "log": [],
+  "asked_at": "15:36:55"
+ },
+ {
+  "no": 51,
+  "question": "2024학번이랑 2026학번은 복수전공 학점을 각각 몇 학점 들어야 해?",
+  "answer": "2024학번은 42학점 이상(단, 동일학부 내 36학점 이상), 2026학번은 36학점 이상 들어야 해요.",
+  "sources": [
+   {
+    "title": "2026학년도 2학기 복수전공·부전공 신청 변경 및 취소 안내",
+    "url": "https://kau.ac.kr/kaulife/acdnoti.php?code=s1201&page=3&mode=read&seq=11485"
+   },
+   {
+    "title": "2027학년도 1학기 복수전공 및 부전공 신청 안내",
+    "url": "https://kau.ac.kr/kaulife/acdnoti.php?code=s1201&page=1&mode=read&seq=11587"
+   },
+   {
+    "title": "2026학년도 2학기 복수전공 및 부전공 신청 안내",
+    "url": "https://kau.ac.kr/kaulife/acdnoti.php?code=s1201&page=6&mode=read&seq=10828"
+   }
+  ],
+  "error": "",
+  "seconds": 3.35,
+  "search_seconds": 0.57,
+  "embed_seconds": 0.47,
+  "calls": [
+   {
+    "model": "gemini-3.5-flash-lite",
+    "level": "medium",
+    "chars": 32038,
+    "ok": true,
+    "seconds": 2.78
+   }
+  ],
+  "rewrite": false,
+  "log": [],
+  "asked_at": "15:37:04"
+ },
+ {
+  "no": 52,
+  "question": "2026 여름 계절학기에서 3학점 과목을 개강하고 7월 1일에 취소하면 얼마 돌려받아?",
+  "answer": "2026 여름 계절학기에서 개강 후 7월 1일에 수강을 취소하면 수강료의 5/6를 돌려받습니다.",
+  "sources": [
+   {
+    "title": "[2026학년도 하계] 여름 계절학기 실시 안내",
+    "url": "https://kau.ac.kr/kaulife/acdnoti.php?code=s1201&page=8&mode=read&seq=10565"
+   }
+  ],
+  "error": "",
+  "seconds": 6.09,
+  "search_seconds": 0.49,
+  "embed_seconds": 0.39,
+  "calls": [
+   {
+    "model": "gemini-3.5-flash-lite",
+    "level": "medium",
+    "chars": 72590,
+    "ok": true,
+    "seconds": 2.61
+   },
+   {
+    "model": "gemini-3.5-flash-lite",
+    "level": "medium",
+    "chars": 72826,
+    "ok": true,
+    "seconds": 2.97
+   }
+  ],
+  "rewrite": true,
+  "log": [
+   "검사에 걸림: 금액 225,000원이(가) 출처 공지에 없음",
+   "다시 쓴 뒤: 문제 없음"
+  ],
+  "asked_at": "15:37:12"
+ },
+ {
+  "no": 53,
+  "question": "2026 여름 계절학기 최대로 들으면 몇 학점이고 수강료는 얼마야?",
+  "answer": "2026년 여름 계절학기에 최대로 들을 수 있는 학점은 최대 7학점이고, 수강료는 학점당 9만 원입니다.",
+  "sources": [
+   {
+    "title": "[2026학년도 하계] 여름 계절학기 실시 안내",
+    "url": "https://kau.ac.kr/kaulife/acdnoti.php?code=s1201&page=8&mode=read&seq=10565"
+   }
+  ],
+  "error": "",
+  "seconds": 2.65,
+  "search_seconds": 0.59,
+  "embed_seconds": 0.49,
+  "calls": [
+   {
+    "model": "gemini-3.5-flash-lite",
+    "level": "medium",
+    "chars": 43599,
+    "ok": true,
+    "seconds": 2.05
+   }
+  ],
+  "rewrite": false,
+  "log": [],
+  "asked_at": "15:37:58"
+ },
+ {
+  "no": 54,
+  "question": "2026 여름 계절학기 교양 과목 신청자가 24명이면 폐강이야? 전공 20명은?",
+  "answer": "교양 과목 신청자가 24명이면 25명 미만이기 때문에 폐강됩니다. 전공 과목은 20명 미만일 때 폐강됩니다.",
+  "sources": [
+   {
+    "title": "[2026학년도 하계] 여름 계절학기 1차 폐강 교과목 공고",
+    "url": "https://kau.ac.kr/kaulife/acdnoti.php?code=s1201&page=7&mode=read&seq=10637"
+   },
+   {
+    "title": "[2026학년도 하계] 여름 계절학기 실시 안내",
+    "url": "https://kau.ac.kr/kaulife/acdnoti.php?code=s1201&page=8&mode=read&seq=10565"
+   }
+  ],
+  "error": "",
+  "seconds": 2.49,
+  "search_seconds": 0.52,
+  "embed_seconds": 0.43,
+  "calls": [
+   {
+    "model": "gemini-3.5-flash-lite",
+    "level": "medium",
+    "chars": 41189,
+    "ok": true,
+    "seconds": 1.96
+   }
+  ],
+  "rewrite": false,
+  "log": [],
+  "asked_at": "15:38:03"
+ },
+ {
+  "no": 55,
+  "question": "8학기 마치고 휴학 중인데 2026 여름 계절학기 들을 수 있었어?",
+  "answer": "8학기를 마치고 휴학 중인 경우에는 2026년 여름 계절학기를 들을 수 없습니다. 8학기 이상 이수 후 휴학한 경우에는 수강이 불가능합니다.",
+  "sources": [
+   {
+    "title": "[2026학년도 하계] 여름 계절학기 실시 안내",
+    "url": "https://kau.ac.kr/kaulife/acdnoti.php?code=s1201&page=8&mode=read&seq=10565"
+   }
+  ],
+  "error": "",
+  "seconds": 2.66,
+  "search_seconds": 0.57,
+  "embed_seconds": 0.47,
+  "calls": [
+   {
+    "model": "gemini-3.5-flash-lite",
+    "level": "medium",
+    "chars": 47891,
+    "ok": true,
+    "seconds": 2.08
+   }
+  ],
+  "rewrite": false,
+  "log": [],
+  "asked_at": "15:38:12"
+ },
+ {
+  "no": 56,
+  "question": "2학기만 마친 재학생도 2026 하계 현장실습 할 수 있었어? 휴학생은 돼?",
+  "answer": "2학기만 마친 재학생은 3학기 이상 이수해야 하는 참여 대상 조건에 맞지 않아 참여할 수 없었습니다. 휴학생은 3학기 이상 이수했다면 참여할 수 있었습니다.",
+  "sources": [
+   {
+    "title": "2026학년도 하계방학 현장실습학기제 시행 안내",
+    "url": "https://kau.ac.kr/kaulife/acdnoti.php?code=s1201&page=8&mode=read&seq=10561"
+   }
+  ],
+  "error": "",
+  "seconds": 2.98,
+  "search_seconds": 0.57,
+  "embed_seconds": 0.48,
+  "calls": [
+   {
+    "model": "gemini-3.5-flash-lite",
+    "level": "medium",
+    "chars": 46888,
+    "ok": true,
+    "seconds": 2.4
+   }
+  ],
+  "rewrite": false,
+  "log": [],
+  "asked_at": "15:38:21"
+ },
+ {
+  "no": 57,
+  "question": "현장실습 장학금이 국내 단기랑 유럽 장기가 각각 얼마야? 2026 하계 공지 기준",
+  "answer": "정확한 내용을 확인하지 못했어요. 아래 원문 공지에서 확인해 주세요.",
+  "sources": [
+   {
+    "title": "2026학년도 하계방학 현장실습학기제 시행 안내",
+    "url": "https://kau.ac.kr/kaulife/acdnoti.php?code=s1201&page=8&mode=read&seq=10561"
+   }
+  ],
+  "error": "",
+  "seconds": 5.75,
+  "search_seconds": 0.51,
+  "embed_seconds": 0.41,
+  "calls": [
+   {
+    "model": "gemini-3.5-flash-lite",
+    "level": "medium",
+    "chars": 48905,
+    "ok": true,
+    "seconds": 2.93
+   },
+   {
+    "model": "gemini-3.5-flash-lite",
+    "level": "medium",
+    "chars": 49144,
+    "ok": true,
+    "seconds": 2.29
+   }
+  ],
+  "rewrite": true,
+  "log": [
+   "검사에 걸림: 금액 500,000원이(가) 출처 공지에 없음 / 금액 2,000,000원이(가) 출처 공지에 없음",
+   "다시 쓴 뒤: 금액 500,000원이(가) 출처 공지에 없음 / 금액 2,000,000원이(가) 출처 공지에 없음",
+   "뺀 줄: 국내 단기 현장실습 장학금은 500,000원이고, 유럽(그 외 북남미, 유럽, 오세아니아 등) 장기 현장실습 장학금은 2,000,000원입니다."
+  ],
+  "asked_at": "15:38:28"
+ },
+ {
+  "no": 58,
+  "question": "졸업 전까지 현장실습으로 학점을 최대 몇 학점 딸 수 있어? 평점에도 들어가?",
+  "answer": "졸업 전까지 현장실습으로는 최대 36학점(장기현장실습 2회, 단기현장실습 2회)까지 딸 수 있습니다. \n\n현장실습 교과목은 P/NP로 평가하며, 취득한 성적은 평점평균 산출 시 포함되지 않습니다.",
+  "sources": [
+   {
+    "title": "2026학년도 하계방학 현장실습학기제 시행 안내",
+    "url": "https://kau.ac.kr/kaulife/acdnoti.php?code=s1201&page=8&mode=read&seq=10561"
+   },
+   {
+    "title": "2026학년도 2학기 현장실습학기제 시행 안내",
+    "url": "https://kau.ac.kr/kaulife/acdnoti.php?code=s1201&page=4&mode=read&seq=10917"
+   },
+   {
+    "title": "2026학년도 1학기 현장실습학기제 시행 안내",
+    "url": "https://kau.ac.kr/kaulife/acdnoti.php?code=s1201&page=10&mode=read&seq=10089"
+   }
+  ],
+  "error": "",
+  "seconds": 2.97,
+  "search_seconds": 0.77,
+  "embed_seconds": 0.68,
+  "calls": [
+   {
+    "model": "gemini-3.5-flash-lite",
+    "level": "medium",
+    "chars": 44231,
+    "ok": true,
+    "seconds": 2.19
+   }
+  ],
+  "rewrite": false,
+  "log": [],
+  "asked_at": "15:39:07"
+ },
+ {
+  "no": 59,
+  "question": "초과학기생이나 2026년 8월 졸업예정자도 하계 현장실습 참여할 수 있었어?",
+  "answer": "초과학기생이나 2026년 8월 졸업예정자는 하계 현장실습에 참여할 수 없었습니다.",
+  "sources": [
+   {
+    "title": "2026학년도 하계방학 현장실습학기제 시행 안내",
+    "url": "https://kau.ac.kr/kaulife/acdnoti.php?code=s1201&page=8&mode=read&seq=10561"
+   }
+  ],
+  "error": "",
+  "seconds": 3.05,
+  "search_seconds": 0.6,
+  "embed_seconds": 0.48,
+  "calls": [
+   {
+    "model": "gemini-3.5-flash-lite",
+    "level": "medium",
+    "chars": 68813,
+    "ok": true,
+    "seconds": 2.43
+   }
+  ],
+  "rewrite": false,
+  "log": [],
+  "asked_at": "15:39:20"
+ },
+ {
+  "no": 60,
+  "question": "2026-1학기 어린이날이랑 노동절 수업은 각각 언제 보강했어?",
+  "answer": "2026학년도 1학기 어린이날 수업은 2026년 6월 18일(목)에 보강했습니다. \n\n노동절 수업은 담당 교수와 수강생이 협의하여 2026년 6월 22일(월) 또는 2026년 6월 23일(화) 중 선택하여 보강했습니다.",
+  "sources": [
+   {
+    "title": "[2026학년도 1학기] 보강기간 안내 (수정 26.04.13. 11:00)",
+    "url": "https://kau.ac.kr/kaulife/acdnoti.php?code=s1201&page=8&mode=read&seq=10388"
+   }
+  ],
+  "error": "",
+  "seconds": 3.31,
+  "search_seconds": 0.61,
+  "embed_seconds": 0.51,
+  "calls": [
+   {
+    "model": "gemini-3.5-flash-lite",
+    "level": "medium",
+    "chars": 45606,
+    "ok": true,
+    "seconds": 2.7
+   }
+  ],
+  "rewrite": false,
+  "log": [],
+  "asked_at": "15:39:30"
+ },
+ {
+  "no": 61,
+  "question": "7월 27일 휴일 예비군훈련 신청한 걸 바꾸려면 언제까지 바꿔야 해? 몇 번까지 돼?",
+  "answer": "7월 27일 훈련 신청 변경은 7월 23일 23:59분까지 1회만 할 수 있어요. 훈련을 신청한 후 불참하면 무단불참 처리되어 차수가 늘어나거나 고발 등의 불이익을 받을 수 있으니 주의해 주세요. 취소해야 할 경우에는 대학 예비군대대(02-300-0267 / 0270)로 문의해야 합니다.",
+  "sources": [
+   {
+    "title": "2026학년도 휴일 및 전국단위 예비군훈련 신청절차 안내",
+    "url": "https://kau.ac.kr/kaulife/acdnoti.php?code=s1201&page=7&mode=read&seq=10389"
+   }
+  ],
+  "error": "",
+  "seconds": 3.2,
+  "search_seconds": 0.56,
+  "embed_seconds": 0.47,
+  "calls": [
+   {
+    "model": "gemini-3.5-flash-lite",
+    "level": "medium",
+    "chars": 62002,
+    "ok": true,
+    "seconds": 2.63
+   }
+  ],
+  "rewrite": false,
+  "log": [],
+  "asked_at": "15:39:37"
+ },
+ {
+  "no": 62,
+  "question": "2026-1학기 온라인 모의토익을 맥북으로 볼 수 있어? 안 되면 어떻게 해?",
+  "answer": "맥북(Mac OS)으로는 볼 수 없고, 모바일 앱을 사용해서 봐야 해요.\n\n맥북밖에 없다면 모바일 앱을 통해 응시할 수 있으며, 회원가입은 반드시 컴퓨터에서 먼저 하셔야 합니다.",
+  "sources": [
+   {
+    "title": "2026학년도 1학기 영어학력평가(모의 TOEIC) 실시 안내[응시 매뉴얼 파일 업데이트]",
+    "url": "https://kau.ac.kr/kaulife/acdnoti.php?code=s1201&page=8&mode=read&seq=10331"
+   },
+   {
+    "title": "2026-1 온라인 모의 토익 실시 안내",
+    "url": "https://kau.ac.kr/kaulife/notice.php?code=s1101&page=24&mode=read&seq=10332"
+   }
+  ],
+  "error": "",
+  "seconds": 2.7,
+  "search_seconds": 0.52,
+  "embed_seconds": 0.42,
+  "calls": [
+   {
+    "model": "gemini-3.5-flash-lite",
+    "level": "medium",
+    "chars": 36862,
+    "ok": true,
+    "seconds": 2.17
+   }
+  ],
+  "rewrite": false,
+  "log": [],
+  "asked_at": "15:39:42"
+ },
+ {
+  "no": 63,
+  "question": "2026-1학기 졸업인증 제출 마감이 왜 연장됐고 최종 마감은 언제였어?",
+  "answer": "2026학년도 1학기 졸업인증 제출 마감은 직원연수로 인해 교무팀 업무를 운영하지 않게 되어 연장되었고, 최종 마감일은 2026년 7월 6일(월)이었습니다.",
+  "sources": [
+   {
+    "title": "2026학년도 1학기 졸업인증 제출 관련 안내(마감)",
+    "url": "https://kau.ac.kr/kaulife/acdnoti.php?code=s1201&page=8&mode=read&seq=10279"
+   }
+  ],
+  "error": "",
+  "seconds": 2.86,
+  "search_seconds": 0.58,
+  "embed_seconds": 0.48,
+  "calls": [
+   {
+    "model": "gemini-3.5-flash-lite",
+    "level": "medium",
+    "chars": 30119,
+    "ok": true,
+    "seconds": 2.27
+   }
+  ],
+  "rewrite": false,
+  "log": [],
+  "asked_at": "15:40:16"
+ },
+ {
+  "no": 64,
+  "question": "2019학번은 졸업인증 몇 개 따야 해? 꼭 따야 하는 것도 있어?",
+  "answer": "2019학번은 SPACE인증 5개 분야 중 2개 이상을 따야 합니다. 이 중 '글로벌소통역량인증'은 꼭 따야 하는 필수 인증입니다.",
+  "sources": [
+   {
+    "title": "졸업인증제 미통과자 명단 공고(2027년 2월 졸업대상자)",
+    "url": "https://kau.ac.kr/kaulife/acdnoti.php?code=s1201&page=1&mode=read&seq=11422"
+   },
+   {
+    "title": "2026학년도 2학기 졸업인증 제출 관련 안내(~1/10)",
+    "url": "https://kau.ac.kr/kaulife/acdnoti.php?code=s1201&page=1&mode=read&seq=11075"
+   },
+   {
+    "title": "2025학년도 후기(제69회) 졸업 확정자 공지",
+    "url": "https://kau.ac.kr/kaulife/acdnoti.php?code=s1201&page=4&mode=read&seq=11032"
+   }
+  ],
+  "error": "",
+  "seconds": 4.6,
+  "search_seconds": 0.56,
+  "embed_seconds": 0.46,
+  "calls": [
+   {
+    "model": "gemini-3.5-flash-lite",
+    "level": "medium",
+    "chars": 42481,
+    "ok": true,
+    "seconds": 4.03
+   }
+  ],
+  "rewrite": false,
+  "log": [],
+  "asked_at": "15:40:30"
+ },
+ {
+  "no": 65,
+  "question": "2015학번 신입학이면 졸업인증 뭐 해야 해? 2018학번이랑 달라?",
+  "answer": "2015학번 신입학이라면 '영어분야' 인증을 취득해야 합니다. \n\n2018학번과 다르며, 2018학번 이후 재학생은 SPACE인증 5개 분야 중 2개 이상(단, '글로벌소통역량인증'은 필수)을 취득해야 합니다.",
+  "sources": [
+   {
+    "title": "졸업인증제 미통과자 명단 공고(2027년 2월 졸업대상자)",
+    "url": "https://kau.ac.kr/kaulife/acdnoti.php?code=s1201&page=1&mode=read&seq=11422"
+   },
+   {
+    "title": "2025학년도 후기(제69회) 졸업 확정자 공지",
+    "url": "https://kau.ac.kr/kaulife/acdnoti.php?code=s1201&page=4&mode=read&seq=11032"
+   },
+   {
+    "title": "2026학년도 2학기 졸업인증 제출 관련 안내(~1/10)",
+    "url": "https://kau.ac.kr/kaulife/acdnoti.php?code=s1201&page=1&mode=read&seq=11075"
+   },
+   {
+    "title": "2026학년도 전기(2027년 2월) 졸업사정 대상자 명단 공고",
+    "url": "https://kau.ac.kr/kaulife/acdnoti.php?code=s1201&page=1&mode=read&seq=11377"
+   }
+  ],
+  "error": "",
+  "seconds": 2.94,
+  "search_seconds": 0.57,
+  "embed_seconds": 0.47,
+  "calls": [
+   {
+    "model": "gemini-3.5-flash-lite",
+    "level": "medium",
+    "chars": 39522,
+    "ok": true,
+    "seconds": 2.36
+   }
+  ],
+  "rewrite": false,
+  "log": [],
+  "asked_at": "15:40:35"
+ },
+ {
+  "no": 66,
+  "question": "SPACE 졸업인증에서 취업 프로그램 참가 횟수가 몇 번으로 바뀌었고 언제부터야?",
+  "answer": "취업 프로그램 참가 횟수는 기존 3회에서 5회 이상으로 바뀌었으며, 2026학년도 2학기부터 시행됩니다.",
+  "sources": [
+   {
+    "title": "SPACE 졸업인증제 관련 변동 사항 안내 (2026.02.)",
+    "url": "https://kau.ac.kr/kaulife/acdnoti.php?code=s1201&page=2&mode=read&seq=10264"
+   }
+  ],
+  "error": "",
+  "seconds": 2.01,
+  "search_seconds": 0.52,
+  "embed_seconds": 0.42,
+  "calls": [
+   {
+    "model": "gemini-3.5-flash-lite",
+    "level": "medium",
+    "chars": 39438,
+    "ok": true,
+    "seconds": 1.49
+   }
+  ],
+  "rewrite": false,
+  "log": [],
+  "asked_at": "15:40:39"
+ },
+ {
+  "no": 67,
+  "question": "SPACE 졸업인증 외국어를 일본어나 중국어로 하려면 몇 점이나 몇 급이 필요해?",
+  "answer": "SPACE 졸업인증을 일본어나 중국어나 다른 외국어로 하려면 다음의 점수나 급수가 필요합니다.\n\n- 일본어: JPT 525점, JPLT N2\n- 중국어: HSK 3급, CPT 4급",
+  "sources": [
+   {
+    "title": "SPACE 졸업인증제 관련 변동 사항 안내 (2026.02.)",
+    "url": "https://kau.ac.kr/kaulife/acdnoti.php?code=s1201&page=2&mode=read&seq=10264"
+   }
+  ],
+  "error": "",
+  "seconds": 2.71,
+  "search_seconds": 0.54,
+  "embed_seconds": 0.44,
+  "calls": [
+   {
+    "model": "gemini-3.5-flash-lite",
+    "level": "medium",
+    "chars": 41901,
+    "ok": true,
+    "seconds": 2.15
+   }
+  ],
+  "rewrite": false,
+  "log": [],
+  "asked_at": "15:40:45"
+ },
+ {
+  "no": 68,
+  "question": "새내기성공센터 3중멘토링 하면 졸업인증 봉사 시간 몇 시간 인정돼?",
+  "answer": "새내기성공센터 3중멘토링을 하면 졸업인증 봉사 시간 20시간이 인정돼요.",
+  "sources": [
+   {
+    "title": "SPACE 졸업인증제 관련 변동 사항 안내 (2026.02.)",
+    "url": "https://kau.ac.kr/kaulife/acdnoti.php?code=s1201&page=2&mode=read&seq=10264"
+   }
+  ],
+  "error": "",
+  "seconds": 2.32,
+  "search_seconds": 0.5,
+  "embed_seconds": 0.41,
+  "calls": [
+   {
+    "model": "gemini-3.5-flash-lite",
+    "level": "medium",
+    "chars": 38844,
+    "ok": true,
+    "seconds": 1.81
+   }
+  ],
+  "rewrite": false,
+  "log": [],
+  "asked_at": "15:40:49"
+ },
+ {
+  "no": 69,
+  "question": "7학기 다니는 중에 조기졸업 신청할 수 있어? 평점은 몇 점 넘어야 해?",
+  "answer": "7학기 이수 중에는 조기졸업을 신청할 수 없습니다. 조기졸업은 7학기 진입 전에 신청해야 합니다.\n\n졸업 시 전 학년 통산 평점평균 4.0 이상이 가능해야 합니다.",
+  "sources": [
+   {
+    "title": "2026학년도 2학기 조기졸업 신청 안내(2026.8.10. 수정)",
+    "url": "https://kau.ac.kr/kaulife/acdnoti.php?code=s1201&page=5&mode=read&seq=10941"
+   },
+   {
+    "title": "2026학년도 1학기 조기졸업 신청 안내",
+    "url": "https://kau.ac.kr/kaulife/acdnoti.php?code=s1201&page=9&mode=read&seq=10110"
+   }
+  ],
+  "error": "",
+  "seconds": 2.54,
+  "search_seconds": 0.51,
+  "embed_seconds": 0.41,
+  "calls": [
+   {
+    "model": "gemini-3.5-flash-lite",
+    "level": "medium",
+    "chars": 29668,
+    "ok": true,
+    "seconds": 2.03
+   }
+  ],
+  "rewrite": false,
+  "log": [],
+  "asked_at": "15:40:54"
+ },
+ {
+  "no": 70,
+  "question": "2014학번이 조기졸업 신청하려면 2학년 마칠 때 몇 학점 들었어야 해?",
+  "answer": "2014학번이 조기졸업을 신청하려면 65학점 이상 이수했어야 합니다.",
+  "sources": [
+   {
+    "title": "2026학년도 2학기 조기졸업 신청 안내(2026.8.10. 수정)",
+    "url": "https://kau.ac.kr/kaulife/acdnoti.php?code=s1201&page=5&mode=read&seq=10941"
+   },
+   {
+    "title": "2026학년도 1학기 조기졸업 신청 안내",
+    "url": "https://kau.ac.kr/kaulife/acdnoti.php?code=s1201&page=9&mode=read&seq=10110"
+   }
+  ],
+  "error": "",
+  "seconds": 2.73,
+  "search_seconds": 0.57,
+  "embed_seconds": 0.47,
+  "calls": [
+   {
+    "model": "gemini-3.5-flash-lite",
+    "level": "medium",
+    "chars": 34990,
+    "ok": true,
+    "seconds": 2.16
+   }
+  ],
+  "rewrite": false,
+  "log": [],
+  "asked_at": "15:41:23"
+ },
+ {
+  "no": 71,
+  "question": "조기졸업 신청하면 장학금에 영향 있어? 포기하려면 뭘 내야 해?",
+  "answer": "조기졸업을 신청하면 마지막 학기 장학금 사정 대상에서 제외됩니다. 조기졸업을 포기하려면 ‘조기졸업 취소원’을 장학금 배정 시기 전에 제출해야 합니다.",
+  "sources": [
+   {
+    "title": "2026학년도 2학기 조기졸업 신청 안내(2026.8.10. 수정)",
+    "url": "https://kau.ac.kr/kaulife/acdnoti.php?code=s1201&page=5&mode=read&seq=10941"
+   },
+   {
+    "title": "2026학년도 1학기 조기졸업 신청 안내",
+    "url": "https://kau.ac.kr/kaulife/acdnoti.php?code=s1201&page=9&mode=read&seq=10110"
+   }
+  ],
+  "error": "",
+  "seconds": 2.88,
+  "search_seconds": 0.57,
+  "embed_seconds": 0.48,
+  "calls": [
+   {
+    "model": "gemini-3.5-flash-lite",
+    "level": "medium",
+    "chars": 52697,
+    "ok": true,
+    "seconds": 2.3
+   }
+  ],
+  "rewrite": false,
+  "log": [],
+  "asked_at": "15:41:38"
+ },
+ {
+  "no": 72,
+  "question": "평점 얼마 밑이면 성적경고야? 2025-2학기에 한 번 받았으면 수강신청 전에 뭘 해야 해?",
+  "answer": "평점평균 1.80 미만이면 성적경고입니다.\n\n2025-2학기에 성적경고를 1회 받으셨다면 수강신청 전에 다음을 해야 합니다.\n- 소속 학부(과)에서 지도교수와 상담을 하고, 교수가 서명한 상담일지를 소속 학부(과)에 제출해야 수강신청이 허가됩니다.\n- 성적경고자 상담과 별개로 웹수강지도 상담도 실시해야 수강신청을 할 수 있습니다.\n- 상담교수나 학생생활상담소의 추천이 있다면 전문가 상담이나 학습법 특강을 진행해야 합니다.",
+  "sources": [
+   {
+    "title": "★ 성적경고자 상담 등 절차 안내",
+    "url": "https://kau.ac.kr/kaulife/acdnoti.php?code=s1201&page=5&mode=read&seq=10904"
+   },
+   {
+    "title": "★ 성적경고자 상담 등 절차 안내",
+    "url": "https://kau.ac.kr/kaulife/acdnoti.php?code=s1201&page=10&mode=read&seq=10082"
+   }
+  ],
+  "error": "",
+  "seconds": 5.7,
+  "search_seconds": 0.55,
+  "embed_seconds": 0.45,
+  "calls": [
+   {
+    "model": "gemini-3.5-flash-lite",
+    "level": "medium",
+    "chars": 48665,
+    "ok": true,
+    "seconds": 5.14
+   }
+  ],
+  "rewrite": false,
+  "log": [],
+  "asked_at": "15:41:50"
+ },
+ {
+  "no": 73,
+  "question": "2026년 사물함 사용 기간이 1학기랑 2학기 각각 언제까지야?",
+  "answer": "2026년 사물함 사용 기간은 다음과 같습니다.\n\n- 1학기: 2026. 3. 12.(목) ~ 2026. 7. 17.(금)\n- 2학기: 2026. 9. 1.(화) ~ 2027. 1. 18.(월)",
+  "sources": [
+   {
+    "title": "2026학년도 1학기 사물함 신청 안내",
+    "url": "https://kau.ac.kr/kaulife/notice.php?code=s1101&page=25&mode=read&seq=10294"
+   },
+   {
+    "title": "2026학년도 2학기 사물함 신청 안내",
+    "url": "https://kau.ac.kr/kaulife/notice.php?code=s1101&page=9&mode=read&seq=11057"
+   }
+  ],
+  "error": "",
+  "seconds": 3.44,
+  "search_seconds": 0.57,
+  "embed_seconds": 0.47,
+  "calls": [
+   {
+    "model": "gemini-3.5-flash-lite",
+    "level": "medium",
+    "chars": 38990,
+    "ok": true,
+    "seconds": 2.87
+   }
+  ],
+  "rewrite": false,
+  "log": [],
+  "asked_at": "15:41:56"
+ },
+ {
+  "no": 74,
+  "question": "2026년 학부생 정기주차권 선착순 신청 날짜를 학기별로 알려줘. 몇 대까지야?",
+  "answer": "2026년 학부생 정기주차권 선착순 신청 날짜와 대수는 다음과 같습니다.\n\n- 1학기: 2026년 2월 13일(금) 10시~ (선착순 250대)\n- 2학기: 2026년 8월 18일(화) 10시~ (선착순 250대)",
+  "sources": [
+   {
+    "title": "2026. 1학기 학부생 정기주차권 신청 안내",
+    "url": "https://kau.ac.kr/kaulife/notice.php?code=s1101&page=27&mode=read&seq=10180"
+   },
+   {
+    "title": "2026. 2학기 학부생 정기주차권 신청 안내",
+    "url": "https://kau.ac.kr/kaulife/notice.php?code=s1101&page=10&mode=read&seq=11014"
+   }
+  ],
+  "error": "",
+  "seconds": 2.65,
+  "search_seconds": 0.6,
+  "embed_seconds": 0.5,
+  "calls": [
+   {
+    "model": "gemini-3.5-flash-lite",
+    "level": "medium",
+    "chars": 42969,
+    "ok": true,
+    "seconds": 2.05
+   }
+  ],
+  "rewrite": false,
+  "log": [],
+  "asked_at": "15:42:00"
+ },
+ {
+  "no": 75,
+  "question": "2026-1학기 편입생이 전 학교로 국가장학금을 신청했으면 뭘 해야 했어? 기간이랑 낼 곳도",
+  "answer": "2026학년도 국가장학금을 전적대학(전 학교)으로 신청한 신·편입생은 한국항공대학교로 **소속대학 변경신청**을 해야 했습니다. 변경하지 않으면 국가장학금을 받을 수 없습니다.\n\n- 대상: 2026학년도 국가장학금을 신청한 신/편입생 중 전적대학으로 국가장학금을 신청한 학생\n- 기간: 2026. 3. 4.(수) ~ 2026. 3. 6.(금)\n- 낼 곳(방법): “소속대학 변경 요청서”를 작성해 학생지원팀 이메일(kau0022@kau.ac.kr)로 제출 (이메일 제목: “국가장학 소속대학 변경 신청_성명”)\n- 문의처: 학생지원팀 (☎ 02-300-0023)",
+  "sources": [
+   {
+    "title": "2026학년도 국가장학금 소속대학 변경신청 안내",
+    "url": "https://kau.ac.kr/kaulife/notice.php?code=s1101&page=27&mode=read&seq=10154"
+   },
+   {
+    "title": "2026 편입생 오리엔테이션 실시 안내",
+    "url": "https://kau.ac.kr/kaulife/acdnoti.php?code=s1201&page=9&mode=read&seq=10198"
+   }
+  ],
+  "error": "",
+  "seconds": 3.85,
+  "search_seconds": 0.57,
+  "embed_seconds": 0.47,
+  "calls": [
+   {
+    "model": "gemini-3.5-flash-lite",
+    "level": "medium",
+    "chars": 41654,
+    "ok": true,
+    "seconds": 3.26
+   }
+  ],
+  "rewrite": false,
+  "log": [],
+  "asked_at": "15:42:06"
+ },
+ {
+  "no": 76,
+  "question": "졸업요건을 못 채운 학생도 2027-1학기 초과학기 등록신청서 내야 해?",
+  "answer": "아니요, 졸업요건을 못 채운 학생은 제출 대상이 아닙니다. 졸업요건 미충족자는 별도 신청 없이 자동으로 초과학기로 진입됩니다.",
+  "sources": [
+   {
+    "title": "2027학년도 1학기 초과학기 신청 안내",
+    "url": "https://kau.ac.kr/kaulife/acdnoti.php?code=s1201&page=1&mode=read&seq=11657"
+   }
+  ],
+  "error": "",
+  "seconds": 3.66,
+  "search_seconds": 0.85,
+  "embed_seconds": 0.76,
+  "calls": [
+   {
+    "model": "gemini-3.5-flash-lite",
+    "level": "medium",
+    "chars": 30273,
+    "ok": true,
+    "seconds": 2.8
+   }
+  ],
+  "rewrite": false,
+  "log": [],
+  "asked_at": "15:42:33"
+ },
+ {
+  "no": 77,
+  "question": "2027-1학기 초과학기 등록신청서 내놓고 수강신청을 안 하면 어떻게 돼?",
+  "answer": "'초과학기 등록신청서'를 제출한 후 수강신청을 하지 않으면 자동 수료 처리됩니다. (복학생 수료처리일자에 수료처리 됨)",
+  "sources": [
+   {
+    "title": "2027학년도 1학기 초과학기 신청 안내",
+    "url": "https://kau.ac.kr/kaulife/acdnoti.php?code=s1201&page=1&mode=read&seq=11657"
+   }
+  ],
+  "error": "",
+  "seconds": 3.15,
+  "search_seconds": 0.75,
+  "embed_seconds": 0.66,
+  "calls": [
+   {
+    "model": "gemini-3.5-flash-lite",
+    "level": "medium",
+    "chars": 45467,
+    "ok": true,
+    "seconds": 2.4
+   }
+  ],
+  "rewrite": false,
+  "log": [],
+  "asked_at": "15:42:47"
+ },
+ {
+  "no": 78,
+  "question": "충남학사관 입사 신청 지금 할 수 있어?",
+  "answer": "지금은 충남학사관 입사 신청을 할 수 없습니다. 신청 기간은 2027년 1월 4일부터 시작됩니다.\n\n- 대상: 본인 또는 부·모, 직계존속이 공고일 기준 1년 이상 충청남도에 주민등록이 되어 있는 서울·인천·경기 소재 대학 재학생(신입생 포함), 복학예정자, 휴학생, 대학원생\n- 기간: 2027. 1. 4.(월) ~ 2027. 1. 10.(일) 17:00\n- 방법: 충남학사관 홈페이지(hs.clehrd.or.kr)를 통한 온라인 신청\n- 문의처: 02-6344-7800",
+  "sources": [
+   {
+    "title": "2027년도 충남학사관(서울) 입사생 모집 안내",
+    "url": "https://kau.ac.kr/kaulife/notice.php?code=s1101&page=1&mode=read&seq=11655"
+   }
+  ],
+  "error": "",
+  "seconds": 5.51,
+  "search_seconds": 0.68,
+  "embed_seconds": 0.58,
+  "calls": [
+   {
+    "model": "gemini-3.5-flash-lite",
+    "level": "medium",
+    "chars": 46650,
+    "ok": true,
+    "seconds": 4.82
+   }
+  ],
+  "rewrite": false,
+  "log": [],
+  "asked_at": "15:43:01"
+ },
+ {
+  "no": 79,
+  "question": "2027년 충남학사관은 몇 명 뽑아? 휴학생도 신청돼?",
+  "answer": "2027년 충남학사관은 총 280명(남 92명, 여 188명, 장애인실 4실 포함)을 선발합니다. 휴학생도 신청할 수 있으며, 휴학생은 예비입사대상자(2순위)로 선발됩니다. (단, 선발확정 후 휴학 등 학적상태가 변동되면 입사 취소될 수 있습니다.)\n\n- 대상: 본인 또는 직계존속이 공고일 기준 1년 이상 충청남도에 주소를 두고 있는 서울·인천·경기 소재 대학 재학생(신입 포함) 및 복학예정자, 휴학생, 대학원생\n- 기간: 2027. 1. 4.(월) ~ 2027. 1. 10.(일) 17:00까지\n- 방법: 충남학사관(서울) 홈페이지(hs.clehrd.or.kr)를 통한 온라인 신청 (시·군 추천선발은 해당 시·군 접수처에 별도 신청)\n- 문의처: 충남서울학사관 02-6344-7800, 7809",
+  "sources": [
+   {
+    "title": "2027년도 충남학사관(서울) 입사생 모집 안내",
+    "url": "https://kau.ac.kr/kaulife/notice.php?code=s1101&page=1&mode=read&seq=11655"
+   }
+  ],
+  "error": "",
+  "seconds": 5.24,
+  "search_seconds": 0.73,
+  "embed_seconds": 0.63,
+  "calls": [
+   {
+    "model": "gemini-3.5-flash-lite",
+    "level": "medium",
+    "chars": 48969,
+    "ok": true,
+    "seconds": 4.5
+   }
+  ],
+  "rewrite": false,
+  "log": [],
+  "asked_at": "15:43:09"
+ },
+ {
+  "no": 80,
+  "question": "2026-1학기 희망사다리 Ⅰ유형 장학금은 등록금 말고 얼마 더 줘? 연장된 마감은?",
+  "answer": "등록금 외에 매 학기 취·창업지원금 200만 원을 더 지원합니다. 연장된 신청 마감일은 2026년 3월 27일(금) 18:00까지입니다.",
+  "sources": [
+   {
+    "title": "(기간연장) 2026년 1학기 중소기업취업연계 장학금(희망사다리Ⅰ유형) 신규장학생 신청기간 연장 안내",
+    "url": "https://kau.ac.kr/kaulife/notice.php?code=s1101&page=23&mode=read&seq=10314"
+   }
+  ],
+  "error": "",
+  "seconds": 3.37,
+  "search_seconds": 0.66,
+  "embed_seconds": 0.56,
+  "calls": [
+   {
+    "model": "gemini-3.5-flash-lite",
+    "level": "medium",
+    "chars": 36547,
+    "ok": true,
+    "seconds": 2.7
+   }
+  ],
+  "rewrite": false,
+  "log": [],
+  "asked_at": "15:43:14"
+ },
+ {
+  "no": 81,
+  "question": "2026년 IEEE 퀴즈대회에 휴학생이 참가해서 상 받으면 뭘 더 내야 해? 1등 상금은?",
+  "answer": "휴학생이 상을 받을 경우 휴학증명서를 제출해야 합니다. 1등 상금은 200만 원입니다.",
+  "sources": [
+   {
+    "title": "제13회 전국 대학생 IEEE 퀴즈대회(4월 16일까지 기간 연장, 1등 장학금 200만원 수여)",
+    "url": "https://kau.ac.kr/kaulife/notice.php?code=s1101&page=25&mode=read&seq=10297"
+   }
+  ],
+  "error": "",
+  "seconds": 2.51,
+  "search_seconds": 0.56,
+  "embed_seconds": 0.46,
+  "calls": [
+   {
+    "model": "gemini-3.5-flash-lite",
+    "level": "medium",
+    "chars": 34496,
+    "ok": true,
+    "seconds": 1.95
+   }
+  ],
+  "rewrite": false,
+  "log": [],
+  "asked_at": "15:43:19"
+ },
+ {
+  "no": 82,
+  "question": "2026 한진 항공대 아이디어 허브 공모전은 몇 명이 한 팀이고 주제가 뭐뭐야?",
+  "answer": "2026 한진 항공대 아이디어 허브 공모전은 반드시 4인 1팀으로 구성해야 하며, 주제는 다음과 같습니다.\n\n- 가. 할랄푸드 활성화 캠페인: 국내 요식업자 대상, K-할랄푸드 공급자 확대를 위한 캠페인 전략\n- 나. K-푸드 홍보 전략 기획: 한국을 방문하는 외국인 관람객 대상, 각 지역 농협 조합과 특산품을 활용한 K-푸드 홍보 전략 기획\n- 다. 기내식 상품 기획: 대학생 타켓의 GS25와 매일유업 상품을 활용한 하늘 위 기내식 기획",
+  "sources": [
+   {
+    "title": "[필독] 2026년 (주)한진&항공대 아이디어 허브 공모전 행사 참가팀 모집 안내(2026.03.12 업데이트)",
+    "url": "https://kau.ac.kr/kaulife/notice.php?code=s1101&page=25&mode=read&seq=10295"
+   }
+  ],
+  "error": "",
+  "seconds": 3.46,
+  "search_seconds": 0.79,
+  "embed_seconds": 0.69,
+  "calls": [
+   {
+    "model": "gemini-3.5-flash-lite",
+    "level": "medium",
+    "chars": 35652,
+    "ok": true,
+    "seconds": 2.67
+   }
+  ],
+  "rewrite": false,
+  "log": [],
+  "asked_at": "15:43:42"
+ },
+ {
+  "no": 83,
+  "question": "2026 보잉데이 참가팀이랑 스태프 모집 마감이 각각 언제였어?",
+  "answer": "2026 보잉데이 참가팀 모집 마감은 2026년 9월 15일(화) 15시였고, 스태프 모집 마감은 2026년 9월 9일(수) 16시였습니다.",
+  "sources": [
+   {
+    "title": "2026년 BOEING DAY 프로그램 참가팀 모집 안내",
+    "url": "https://kau.ac.kr/kaulife/notice.php?code=s1101&page=8&mode=read&seq=11113"
+   },
+   {
+    "title": "2026년 Boeing Day 프로그램 Staff 모집 안내",
+    "url": "https://kau.ac.kr/kaulife/notice.php?code=s1101&page=9&mode=read&seq=11105"
+   }
+  ],
+  "error": "",
+  "seconds": 2.8,
+  "search_seconds": 0.81,
+  "embed_seconds": 0.71,
+  "calls": [
+   {
+    "model": "gemini-3.5-flash-lite",
+    "level": "medium",
+    "chars": 36283,
+    "ok": true,
+    "seconds": 1.98
+   }
+  ],
+  "rewrite": false,
+  "log": [],
+  "asked_at": "15:43:55"
+ },
+ {
+  "no": 84,
+  "question": "휴학생이 2026 보잉데이 참가팀으로 나갈 수 있었어? 스태프는?",
+  "answer": "휴학생은 2026 보잉데이 참가팀으로 나갈 수 없었습니다. (참가팀은 2026년 2학기 정규학기 재학생만 지원할 수 있었습니다.) \n\n스태프의 경우, 일반 스태프는 정규학기 재학생 및 휴학생이 모두 지원할 수 있어 휴학생도 참여할 수 있었습니다. (다만 팀장은 2026년 2학기 재학생만 지원 가능했습니다.)",
+  "sources": [
+   {
+    "title": "2026년 Boeing Day 프로그램 Staff 모집 안내",
+    "url": "https://kau.ac.kr/kaulife/notice.php?code=s1101&page=9&mode=read&seq=11105"
+   },
+   {
+    "title": "2026년 BOEING DAY 프로그램 참가팀 모집 안내",
+    "url": "https://kau.ac.kr/kaulife/notice.php?code=s1101&page=8&mode=read&seq=11113"
+   }
+  ],
+  "error": "",
+  "seconds": 3.62,
+  "search_seconds": 0.84,
+  "embed_seconds": 0.74,
+  "calls": [
+   {
+    "model": "gemini-3.5-flash-lite",
+    "level": "medium",
+    "chars": 35225,
+    "ok": true,
+    "seconds": 2.78
+   }
+  ],
+  "rewrite": false,
+  "log": [],
+  "asked_at": "15:44:11"
+ },
+ {
+  "no": 85,
+  "question": "천원의 아침밥 2026년 2학기에는 언제까지 했어?",
+  "answer": "2026년 2학기 천원의 아침밥은 2026년 9월 23일(수)까지 운영되었습니다.",
+  "sources": [
+   {
+    "title": "2026년 천원의 아침밥 운영 축소 안내",
+    "url": "https://kau.ac.kr/kaulife/notice.php?code=s1101&page=9&mode=read&seq=11093"
+   }
+  ],
+  "error": "",
+  "seconds": 2.77,
+  "search_seconds": 0.51,
+  "embed_seconds": 0.41,
+  "calls": [
+   {
+    "model": "gemini-3.5-flash-lite",
+    "level": "medium",
+    "chars": 28926,
+    "ok": true,
+    "seconds": 2.25
+   }
+  ],
+  "rewrite": false,
+  "log": [],
+  "asked_at": "15:44:15"
+ },
+ {
+  "no": 86,
+  "question": "천원의 아침밥 선착순이 끝난 뒤에 온 학생이나 교직원은 얼마 내야 해?",
+  "answer": "선착순 이후에 온 학생과 교직원은 조식 정상금액인 5,000원을 내야 합니다.",
+  "sources": [
+   {
+    "title": "2026학년도 천원의 아침밥 이용 안내",
+    "url": "https://kau.ac.kr/kaulife/notice.php?code=s1101&page=24&mode=read&seq=10346"
+   }
+  ],
+  "error": "",
+  "seconds": 3.43,
+  "search_seconds": 0.5,
+  "embed_seconds": 0.41,
+  "calls": [
+   {
+    "model": "gemini-3.5-flash-lite",
+    "level": "medium",
+    "chars": 29343,
+    "ok": true,
+    "seconds": 2.93
+   }
+  ],
+  "rewrite": false,
+  "log": [],
+  "asked_at": "15:44:21"
+ },
+ {
+  "no": 87,
+  "question": "2026-2학기 비교과 영어회화에 9번 출석하면 참가비랑 마일리지 받을 수 있어?",
+  "answer": "참가비는 환급받을 수 있지만, 마일리지는 11회 이상 참여해야 지급되므로 받을 수 없습니다.",
+  "sources": [
+   {
+    "title": "[미래교육혁신원 교수학습센터] 2026-2학기 KAU 비교과 영어회화 프로그램 참여자 모집",
+    "url": "https://kau.ac.kr/kaulife/notice.php?code=s1101&page=8&mode=read&seq=11127"
+   }
+  ],
+  "error": "",
+  "seconds": 2.32,
+  "search_seconds": 0.59,
+  "embed_seconds": 0.49,
+  "calls": [
+   {
+    "model": "gemini-3.5-flash-lite",
+    "level": "medium",
+    "chars": 31235,
+    "ok": true,
+    "seconds": 1.73
+   }
+  ],
+  "rewrite": false,
+  "log": [],
+  "asked_at": "15:44:25"
+ },
+ {
+  "no": 88,
+  "question": "2026-2학기 NALDA 학습공동체 3명이서 신청할 수 있어? 두 팀에 들어가는 건?",
+  "answer": "2026-2학기 NALDA 학습공동체는 팀당 최소 4명에서 최대 6명으로 구성해야 하므로 3명이서 신청할 수 없습니다. 또한, 한 명이 2개 이상의 팀에 중복으로 지원하거나 활동할 수 없습니다.",
+  "sources": [
+   {
+    "title": "[미래교육혁신원 교수학습센터] 2026-2학기 NALDA 학습공동체 참여팀 모집",
+    "url": "https://kau.ac.kr/kaulife/notice.php?code=s1101&page=8&mode=read&seq=11126"
+   }
+  ],
+  "error": "",
+  "seconds": 2.6,
+  "search_seconds": 0.53,
+  "embed_seconds": 0.43,
+  "calls": [
+   {
+    "model": "gemini-3.5-flash-lite",
+    "level": "medium",
+    "chars": 40507,
+    "ok": true,
+    "seconds": 2.07
+   }
+  ],
+  "rewrite": false,
+  "log": [],
+  "asked_at": "15:44:30"
+ },
+ {
+  "no": 89,
+  "question": "항공운항학과 2학년이 2026-2학기 학습 멘토링 멘토를 할 수 있었어? 평점 조건은?",
+  "answer": "네, 항공운항학과 2학년도 2026-2학기 학습 멘토링 멘토를 할 수 있었습니다. 평점 조건은 평균평점 3.5 이상입니다.",
+  "sources": [
+   {
+    "title": "[미래교육혁신원 교수학습센터] 2026-2학기 학습/글로벌 멘토링 멘토/멘티 모집",
+    "url": "https://kau.ac.kr/kaulife/notice.php?code=s1101&page=8&mode=read&seq=11123"
+   }
+  ],
+  "error": "",
+  "seconds": 3.65,
+  "search_seconds": 0.62,
+  "embed_seconds": 0.51,
+  "calls": [
+   {
+    "model": "gemini-3.5-flash-lite",
+    "level": "medium",
+    "chars": 35856,
+    "ok": true,
+    "seconds": 3.03
+   }
+  ],
+  "rewrite": false,
+  "log": [],
+  "asked_at": "15:44:51"
+ },
+ {
+  "no": 90,
+  "question": "9월 7일 LIG 현직자 취업특강은 어디서 몇 시에 했고 신청은 언제까지였어?",
+  "answer": "9월 7일 LIG 현직자 취업특강은 한국항공대학교 강의동 108호에서 16:30부터 18:00까지 진행되었고, 신청은 2026. 9. 7.(월) 12:00까지였습니다.\n\n신청 정보는 다음과 같습니다.\n- 대상: 한국항공대학교 학생\n- 기간: ~ 2026. 9. 7.(월) 12:00\n- 방법: 구글폼 작성 후 제출\n- 조건: 사전 신청자에 한해 다과 제공",
+  "sources": [
+   {
+    "title": "[차세대통신 혁신융합대학사업단] LIG 현직자 초청 취업 특강 개최 안내",
+    "url": "https://kau.ac.kr/kaulife/notice.php?code=s1101&page=8&mode=read&seq=11117"
+   }
+  ],
+  "error": "",
+  "seconds": 9.03,
+  "search_seconds": 0.61,
+  "embed_seconds": 0.51,
+  "calls": [
+   {
+    "model": "gemini-3.5-flash-lite",
+    "level": "medium",
+    "chars": 50134,
+    "ok": true,
+    "seconds": 4.98
+   },
+   {
+    "model": "gemini-3.5-flash-lite",
+    "level": "medium",
+    "chars": 50499,
+    "ok": true,
+    "seconds": 3.43
+   }
+  ],
+  "rewrite": true,
+  "log": [
+   "검사에 걸림: 전화번호 0220750663이(가) 출처 공지에 없음",
+   "다시 쓴 뒤: 문제 없음"
+  ],
+  "asked_at": "15:45:09"
+ },
+ {
+  "no": 91,
+  "question": "2026 하반기 공기업 취업 패키지에서 수리능력 수업은 언제였고 대면으로 하는 날은 언제야?",
+  "answer": "수리능력 수업은 2026년 11월 10일(화) 17:00 ~ 21:00에 진행되었고, 대면으로 하는 날(1:1 컨설팅)은 2026년 11월 5일(목) 13:00 ~ 18:00입니다.",
+  "sources": [
+   {
+    "title": "2026 하반기 공기업 취업 패키지 참여 안내",
+    "url": "https://kau.ac.kr/kaulife/notice.php?code=s1101&page=4&mode=read&seq=11344"
+   }
+  ],
+  "error": "",
+  "seconds": 2.81,
+  "search_seconds": 0.59,
+  "embed_seconds": 0.5,
+  "calls": [
+   {
+    "model": "gemini-3.5-flash-lite",
+    "level": "medium",
+    "chars": 40408,
+    "ok": true,
+    "seconds": 2.21
+   }
+  ],
+  "rewrite": false,
+  "log": [],
+  "asked_at": "15:45:29"
+ },
+ {
+  "no": 92,
+  "question": "토익 640점에 평점 3.1이면 2027-1학기 UNLV 해외연구실습 지원할 수 있어?",
+  "answer": "토익 640점으로는 지원할 수 없어요. 2027-1학기 UNLV 해외연구실습의 지원 자격 중 공인어학성적이 토익 기준 650점 이상이어야 하기 때문이에요. (평균 평점은 3.0 이상으로 기준을 충족합니다.)",
+  "sources": [
+   {
+    "title": "2027학년도 1학기 미국 UNLV 해외연구실습 (SURE) 파견 학생 선발 안내",
+    "url": "https://kau.ac.kr/kaulife/notice.php?code=s1101&page=6&mode=read&seq=11274"
+   }
+  ],
+  "error": "",
+  "seconds": 3.5,
+  "search_seconds": 0.52,
+  "embed_seconds": 0.42,
+  "calls": [
+   {
+    "model": "gemini-3.5-flash-lite",
+    "level": "medium",
+    "chars": 53580,
+    "ok": true,
+    "seconds": 2.97
+   }
+  ],
+  "rewrite": false,
+  "log": [],
+  "asked_at": "15:45:35"
+ },
+ {
+  "no": 93,
+  "question": "2026 동계 어학연수 캐나다랑 호주는 교육비하고 인정 학점이 어떻게 달라?",
+  "answer": "캐나다와 호주의 교육비와 인정 학점은 다음과 다릅니다.\n\n- 캐나다: 교육비 CAD 3,085 (숙소, 항공권, 식비 등 별도), 계절학기 어학연수 3학점 인정 가능\n- 호주: 교육비 AUD 1,950 (교재비 포함, 기숙사, 항공권, 식비 등 별도), 계절학기 어학연수 2학점 인정 가능",
+  "sources": [
+   {
+    "title": "2026 동계 어학연수 모집(Advanced Language Program)(수정)",
+    "url": "https://kau.ac.kr/kaulife/notice.php?code=s1101&page=6&mode=read&seq=11230"
+   }
+  ],
+  "error": "",
+  "seconds": 3.67,
+  "search_seconds": 1.01,
+  "embed_seconds": 0.92,
+  "calls": [
+   {
+    "model": "gemini-3.5-flash-lite",
+    "level": "medium",
+    "chars": 48392,
+    "ok": true,
+    "seconds": 2.65
+   }
+  ],
+  "rewrite": false,
+  "log": [],
+  "asked_at": "15:45:41"
+ },
+ {
+  "no": 94,
+  "question": "2026년 9월 헌혈대전은 언제 했고 한 번 헌혈하면 봉사시간 몇 시간이야?",
+  "answer": "2026년 9월 헌혈대전은 2026년 9월 7일(월)과 9월 14일(월) 10:00~16:30에 실시되었으며, 헌혈 1회당 봉사시간은 4시간이 인정됩니다.",
+  "sources": [
+   {
+    "title": "[의료지원실]단과별 대항전, '헌혈대전' 참여 안내",
+    "url": "https://kau.ac.kr/kaulife/notice.php?code=s1101&page=6&mode=read&seq=11131"
+   }
+  ],
+  "error": "",
+  "seconds": 4.75,
+  "search_seconds": 0.85,
+  "embed_seconds": 0.74,
+  "calls": [
+   {
+    "model": "gemini-3.5-flash-lite",
+    "level": "medium",
+    "chars": 60202,
+    "ok": true,
+    "seconds": 3.89
+   }
+  ],
+  "rewrite": false,
+  "log": [],
+  "asked_at": "15:46:19"
+ },
+ {
+  "no": 95,
+  "question": "2026 전자정보 박람회에서 에어팟 당첨됐는데 추첨할 때 현장에 없었으면 받을 수 있어?",
+  "answer": "받을 수 없습니다. 갤럭시 버즈 및 에어팟은 추첨 현장에 있는 참여자에게만 증정하기 때문입니다.",
+  "sources": [
+   {
+    "title": "2026 학술정보관 전자정보 박람회",
+    "url": "https://kau.ac.kr/kaulife/notice.php?code=s1101&page=7&mode=read&seq=11179"
+   },
+   {
+    "title": "[학술정보관] 2026 학술정보관 전자정보 박람회",
+    "url": "https://kau.ac.kr/kaulife/notice.php?code=s1101&page=6&mode=read&seq=11165"
+   }
+  ],
+  "error": "",
+  "seconds": 3.59,
+  "search_seconds": 0.77,
+  "embed_seconds": 0.67,
+  "calls": [
+   {
+    "model": "gemini-3.5-flash-lite",
+    "level": "medium",
+    "chars": 31736,
+    "ok": true,
+    "seconds": 2.81
+   }
+  ],
+  "rewrite": false,
+  "log": [],
+  "asked_at": "15:46:25"
+ },
+ {
+  "no": 96,
+  "question": "2026-2학기 신입생 비전캠프는 어디서 듣고 아이디랑 비밀번호는 뭐야? 언제까지야?",
+  "answer": "2026-2학기 신입생 비전캠프는 KAU LXP((원문 참고))에서 '2026-2 새내기 VISION CAMP 강좌'로 들을 수 있습니다. \n\n아이디는 '26+수험번호'이고, 비밀번호는 '생년월일'입니다. \n\n기간은 2026년 8월 13일부터 2026년 9월 30일까지였습니다.\n\n자세한 내용은 원문 공지의 이미지에 있어요. 아래 링크에서 확인해 주세요.",
+  "sources": [
+   {
+    "title": "2026학년도 2학기 신입생 VISION CAMP 운영안내",
+    "url": "https://kau.ac.kr/kaulife/notice.php?code=s1101&page=10&mode=read&seq=11024"
+   }
+  ],
+  "error": "",
+  "seconds": 6.37,
+  "search_seconds": 0.79,
+  "embed_seconds": 0.69,
+  "calls": [
+   {
+    "model": "gemini-3.5-flash-lite",
+    "level": "medium",
+    "chars": 33775,
+    "ok": true,
+    "seconds": 5.58
+   }
+  ],
+  "rewrite": false,
+  "log": [],
+  "asked_at": "15:46:33"
+ },
+ {
+  "no": 97,
+  "question": "2027학년도 1학기 수강신청 날짜 나왔어?",
+  "answer": "2027학년도 1학기 수강신청 날짜는 아직 공지가 없어요. \n\n같은 1학기였던 지난번 공지(2026학년도 1학기 수강신청 안내)는 2026년 1월 28일에 올라왔고, 당시 본수강신청 기간은 2026년 2월 10일 10:00 ~ 2월 11일 17:00였어요. 이번에도 비슷할 수 있지만 예상일 뿐이에요.",
+  "sources": [
+   {
+    "title": "[2026학년도 1학기] 수강신청 안내 (재학생)",
+    "url": "https://kau.ac.kr/kaulife/acdnoti.php?code=s1201&page=9&mode=read&seq=10137"
+   }
+  ],
+  "error": "",
+  "seconds": 6.13,
+  "search_seconds": 0.57,
+  "embed_seconds": 0.47,
+  "calls": [
+   {
+    "model": "gemini-3.5-flash-lite",
+    "level": "medium",
+    "chars": 47494,
+    "ok": true,
+    "seconds": 5.55
+   }
+  ],
+  "rewrite": false,
+  "log": [],
+  "asked_at": "15:46:41"
+ },
+ {
+  "no": 98,
+  "question": "2027년 보잉데이 참가팀 모집 언제부터야?",
+  "answer": "2027년 보잉데이 참가팀 모집 공고는 아직 없어요. \n\n작년(2026년)에는 2026년 9월 1일에 공지가 올라왔고, 모집 기간은 2026년 9월 2일(수) ~ 2026. 9. 15.(화) 15:00였어요. 이번에도 비슷할 수 있지만 예상일 뿐이에요.",
+  "sources": [
+   {
+    "title": "2026년 BOEING DAY 프로그램 참가팀 모집 안내",
+    "url": "https://kau.ac.kr/kaulife/notice.php?code=s1101&page=8&mode=read&seq=11113"
+   }
+  ],
+  "error": "",
+  "seconds": 3.87,
+  "search_seconds": 0.57,
+  "embed_seconds": 0.47,
+  "calls": [
+   {
+    "model": "gemini-3.5-flash-lite",
+    "level": "medium",
+    "chars": 34067,
+    "ok": true,
+    "seconds": 3.29
+   }
+  ],
+  "rewrite": false,
+  "log": [],
+  "asked_at": "15:46:47"
+ },
+ {
+  "no": 99,
+  "question": "이번 설 연휴에 학술정보관 문 열어?",
+  "answer": "공지에서 찾지 못했어요.",
+  "sources": [],
+  "error": "",
+  "seconds": 2.51,
+  "search_seconds": 0.56,
+  "embed_seconds": 0.47,
+  "calls": [
+   {
+    "model": "gemini-3.5-flash-lite",
+    "level": "medium",
+    "chars": 27704,
+    "ok": true,
+    "seconds": 1.94
+   }
+  ],
+  "rewrite": false,
+  "log": [],
+  "asked_at": "15:46:52"
+ },
+ {
+  "no": 100,
+  "question": "편입해서 한 학기만 다녔는데 2027-1학기 교환학생 지원할 수 있어? 평점은 얼마여야 해?",
+  "answer": "네, 편입생의 경우 1학기 이상 이수하셨다면 2027-1학기 해외 교환/방문 파견학생에 지원하실 수 있습니다. 평점은 누적 평점 평균 3.0 이상이어야 합니다.",
+  "sources": [
+   {
+    "title": "2027-1학기 해외 교환/방문 파견학생 선발 안내(수정)",
+    "url": "https://kau.ac.kr/kaulife/notice.php?code=s1101&page=11&mode=read&seq=10991"
+   }
+  ],
+  "error": "",
+  "seconds": 2.91,
+  "search_seconds": 0.51,
+  "embed_seconds": 0.41,
+  "calls": [
+   {
+    "model": "gemini-3.5-flash-lite",
+    "level": "medium",
+    "chars": 69453,
+    "ok": true,
+    "seconds": 2.39
+   }
+  ],
+  "rewrite": false,
+  "log": [],
+  "asked_at": "15:46:57"
+ }
+]
