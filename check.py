@@ -22,21 +22,22 @@ def table_money(text):
 
 # 답과 메모에 적힌 계산식("35,500원 x 3학점 x 2/3", "270,000원 x 0.5", "12,790원 x 33시간")을 직접 계산해서 맞는 금액만 모으기
 # 식에 나온 큰 수는 공지나 질문에 있는 금액이거나 앞에서 계산한 금액이어야 해
-SUM = re.compile(r"[\d.(][\d.()+*/ -]*[+*/-][\d.()+*/ -]*[\d)]")
+NUMBER = r"[( ]*\d+(?:\.\d+)?[ )]*"
+SUM = re.compile(rf"{NUMBER}(?:[-+*/]{NUMBER})+")
 UNIT = r"(?<=\d)\s*(?:원|점|학점|학기|과목|개월|개|회|명|인|팀|번|일|주|시간|분)(?![가-힣])"
 
 def computed_money(text, known):
     text = re.sub(r"(\d[\d,]*(?:\.\d+)?)\s*만\s*(?:원|(?=\s*[-+x×X*/=)]))", lambda m: str(round(float(m[1].replace(",", "")) * 10000)), plain(text))
     text = re.sub(r"(\d+(?:\.\d+)?)\s*%", lambda m: f"{float(m[1]) / 100:g}", re.sub(r"(?<=\d),(?=\d{3})|[*]{2}", "", text))
     text = re.sub(r"\s*[x×X]\s*(?=[\d(])", " * ", re.sub(UNIT, "", text)).replace("÷", "/").replace("−", "-")
-    text = re.sub(r"(?<=\d)\s*\((?=\s*[\d(])", " ; (", text)  # "71,000원(35,500원 x 2)"처럼 답이 식보다 먼저 나온 것 떼어 놓기
     found = set()
     for _ in range(3):  # 앞에서 계산한 금액을 다시 쓴 식도 있으니까 몇 번 더 보기
         for sum_ in SUM.findall(text):
             if sum_.count("(") != sum_.count(")"):  # "(106,500원 x 2/3 = 71,000원)"은 괄호가 한쪽만 잡혀
                 sum_ = sum_.strip("() ")
+            sum_ = sum_.strip()
             big = [float(x) for x in re.findall(r"\d+(?:\.\d+)?", sum_) if float(x) >= 1000]
-            if not big or len(sum_) > 120 or "**" in sum_ or any(x not in known | found for x in big):
+            if not big or len(sum_) > 120 or any(x not in known | found for x in big):
                 continue
             try:
                 found.add(round(eval(sum_, {"__builtins__": {}})))  # SUM에 맞는 숫자와 + - * / ( )만 들어와
@@ -73,7 +74,7 @@ def problems(answer, ground, rows, now, question="", whole=""):
     base["money"] |= table_money(plain(ground))
     base["money"] |= computed_money(whole or answer, base["money"] | asked["money"])
     found = [f"{name} {show(key, x)}이(가) 출처 공지에 없음"
-             for key, name in NAMES.items() for x in sorted(mine[key] - base[key] - asked[key])]
+             for key, name in NAMES.items() for x in sorted(mine[key] - base[key] - asked[key] - {0})]  # "0원"은 환불이 없다는 말
     # 요일: 연도가 없으면 그 날짜를 가진 일정의 연도로, 일정에도 없으면 작년~내년과 공지에 나온 연도로 보기
     for y, m, d, w in sorted(set(re.findall(r"(?<![\d.])(?:(20\d\d)\s*[.년/-]\s*)?(\d{1,2})\s*[.월/-]\s*(\d{1,2})\s*[.일]*\s*\(([월화수목금토일])\)", plain(answer)))):
         years = {int(y)} if y else {int(x[:4]) for r in rows for x in (r["start"], r["end"]) if month_day(x) == (int(m), int(d))}

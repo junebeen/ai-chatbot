@@ -43,9 +43,15 @@ LOOSE = re.compile(r"(?<![ㄱ-ㅎㅏ-ㅣ])[ㄱ-ㅎㅏ-ㅣ](?![ㄱ-ㅎㅏ-ㅣ])")
 # 답을 쓸 때 늘 나오는 풀이말은 공지에 없어도 괜찮아
 VERB = re.compile(r"(?:니다|니까|세요|어요|아요|에요|예요|해요|돼요|지만|므로|으며|이며|었고|였고|았고|는데|다면|으면|거나|도록|면서|지|고|서|면|더라도|[어아여해셔]도|했기)$")
 
-# "넘긴"처럼 받침만 바뀐 말은 "넘기"로도 찾아보기
+# "넘긴"처럼 받침만 바뀐 말은 "넘기"로도 찾아보고, 질문의 "합쳐"를 "합친"으로 바꿔 쓴 것도 찾아보기
 def root(word):
     return word[0] + chr(ord(word[1]) - (ord(word[1]) - ord("가")) % 28)
+
+def same_start(word, text):
+    if (ord(word[1]) - ord("가")) // 588 == 11:  # 첫소리가 ㅇ이면 "들었"과 "들아"처럼 다른 말도 많아서 안 보기
+        return False
+    first = (ord(word[1]) - ord("가")) // 588 * 588 + ord("가")  # 둘째 글자의 첫소리가 같은 글자들의 시작
+    return bool(re.search(f"{word[0]}[{chr(first)}-{chr(first + 587)}]", text))
 
 def strange(text, near, known, question):
     if not re.search("[가-힣]", question):  # 영어나 중국어로 물으면 답도 그 말로 쓰니까 안 보기
@@ -53,7 +59,7 @@ def strange(text, near, known, question):
     text, asked = re.sub(r"https?://\S+|[\w.+-]+@[\w.-]+", " ", text), question.lower()
     found = [w for w in FOREIGN.findall(text) + LOOSE.findall(text) if w not in near and w not in question]
     found += [w for w in re.findall(r"[A-Za-z]{3,}", text) if w.lower() not in known and w.lower() not in asked]
-    found += [w for w in re.findall(r"(?<![\d가-힣])[가-힣]{2,}", text) if not any(x in known or x in asked for x in (w[:2], root(w))) and not VERB.search(w)
+    found += [w for w in re.findall(r"(?<![\d가-힣])[가-힣]{2,}", text) if not any(x in known or x in asked for x in (w[:2], root(w))) and not same_start(w, asked) and not VERB.search(w)
               and not (len(w) == 2 and w[1] == "야")]  # "따야", "써야"
     return [f"엉뚱한 말 '{w}'이(가) 섞임. 빼거나 바르게 써" for w in dict.fromkeys(found)]
 
