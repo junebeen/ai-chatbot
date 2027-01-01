@@ -1,0 +1,13 @@
+# 채점용 API(api.py)를 Vercel에 올릴 때만 쓰는 설정. 화면(app.py)은 requirements.txt를 써
+[project]
+name = "kau-notice-api"
+version = "1.0.0"
+requires-python = ">=3.12"
+dependencies = [
+    "fastapi>=0.135",
+    "google-genai>=3.12",
+    "python-dotenv",
+]
+
+[tool.vercel]
+entrypoint = "api:app"

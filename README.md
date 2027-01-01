@@ -7,6 +7,8 @@
 | 하는 일 | 파일 |
 |---|---|
 | 화면 | `app.py` |
+| 채점용 API (Vercel에 올리는 주소) | `api.py`, 설정은 `pyproject.toml`과 `vercel.json` |
+| 사이트가 잠들지 않게 들어가 보기 | `awake.py` |
 | 답 만들기 | `answer.py` |
 | 질문에 맞는 공지 찾기 | `search.py` |
 | 비슷한 공지 중 다른 학기 것을 골라 올 때 | `series.py` |
@@ -27,6 +29,12 @@
 | 학생 명단 빼기 | `privacy.py` |
 
 `compare.py`는 모델을 비교할 때만 썼어요. 지금 챗봇과 자동 업데이트는 이 파일을 안 써요.
+
+## 채점용 API
+
+`POST /ask`에 `{"question": "휴학 신청 언제까지야?"}`를 보내면 `answer`(답), `sources`(출처 공지의 제목과 주소), `genTime`(걸린 초)을 돌려줘요. 답을 못 만들면 503 오류를 돌려줘요.
+
+`main`이 바뀌면 Vercel이 알아서 새로 올려요. 키는 Vercel의 Settings > Environment Variables에 `GEMINI_API_KEY`로 넣어요.
 
 ## 직접 업데이트하기
 
