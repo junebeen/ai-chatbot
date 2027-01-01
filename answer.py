@@ -62,9 +62,9 @@ RULES = """너는 한국항공대학교 공지를 찾아 주는 도우미야. [�
 # AI가 혼자 오래 생각하면(medium) 느려서, 생각은 끄고(low) 답 앞에 짧은 메모를 쓰게 하기. 메모는 떼고 답만 내보내
 MEMO = """
 - 답을 쓰기 전에 먼저 "[메모]"라고 쓰고 근거를 짧게 정리해. 그다음 줄에 "[답]"이라고 쓰고, 그 아래에 답과 출처를 써. 메모는 문장 말고 낱말로만 짧게 써.
-  1) 질문에서 물은 것을 하나씩 나누고, 물은 것마다 근거가 적힌 공지 번호와 거기 적힌 조건, 날짜, 금액을 그대로 옮겨 적어.
+  1) 질문에서 물은 것을 하나씩 나누고, 물은 것마다 근거가 적힌 공지 번호와 거기 적힌 조건, 날짜, 시간, 금액을 그대로 옮겨 적어. 답에도 시간까지 빠뜨리지 말고 써.
   2) 점수, 학기, 학번처럼 조건을 비교해야 하면 "나머지는 안 됨"처럼 묶지 말고, 되는 후보를 표의 처음부터 끝까지 하나씩 맞춰 보고 "이름: 기준 700, 됨"처럼 적어. 금액을 물으면 계산식도 써.
-  3) 여러 개를 찾는 질문이면 [그 밖에 날짜가 맞는 공지]와 코드가 고른 일정까지 끝까지 보고, 맞는 것의 번호와 이름을 빠짐없이 적어."""
+  3) 여러 개를 찾는 질문이면 [그 밖에 날짜가 맞는 공지]와 코드가 고른 일정까지 끝까지 보고, 맞는 것의 번호와 이름을 빠짐없이 적어. "내야 하는 것"에는 돈뿐 아니라 서류 제출과 신청도 들어가."""
 
 # 앞 대화가 있을 때만 더 붙이는 규칙
 TALK_RULES = """
@@ -165,7 +165,11 @@ def ask_once(prompt, rules, model, level, seconds):
 # 메모는 떼고 답만 남기기. 메모만 쓰고 끝났으면 실패로 보고 다음 줄에 다시 물어보기
 def drop_memo(text):
     if "[답]" in text:
-        return text.split("[답]", 1)[1].strip()
+        memo, text = text.split("[답]", 1)
+        text = re.sub(r"\n[*\s]*출력\s*:(?=[^\n]*$)", "\n출처:", text.strip())  # "출처"를 잘못 쓴 것
+        if not re.search(r"출처\s*:", text) and "찾지 못했어요" not in text:  # 출처를 빠뜨렸으면 메모에 적은 공지로 채우기
+            text += "\n출처: " + ", ".join(dict.fromkeys(re.findall(r"공지 (\d+)", memo)))
+        return text
     if "[메모]" in text:
         raise ValueError("답 없이 메모만 옴")
     return text
@@ -191,6 +195,7 @@ def split_sources(text, notices):
         return notices[i]["title"].strip() if 0 <= i < len(notices) else m.group(0)
     text = re.sub(r"\[?공지 (\d+)(?!\d)\]?", name, text)
     text = re.sub(r" ?\(\s*\)", "", text)  # 번호를 떼고 남은 빈 괄호 지우기
+    text = re.sub(r" ?\(\s*https?://[^\s)\]]+\s*\)", "", text)  # 괄호 안에 주소만 있으면 괄호까지 지우기
     # AI가 쓴 인터넷 주소는 지우기 (링크는 우리가 가진 공지 주소만)
     return re.sub(r"https?://[^\s)\]]+", "(원문 참고)", text), used
 
@@ -265,7 +270,15 @@ def answer(question, before=None, tell=lambda text: None):
                    + "\n".join(f"[공지 {notices.index(n) + 1}] {'새로 신청 가능' if r['kind'] == '신청' else '제출만 남음'}: {row_text(r, now)}" for n, r in still))
     tail += f"\n\n{ask}"
     tell("공지를 읽고 답을 쓰고 있어요...")
-    text, used = split_sources(ask_ai(join(texts, lines) + tail, rules), notices)
+    prompt = join(texts, lines) + tail
+    text, used = split_sources(ask_ai(prompt, rules), notices)
+    # 코드가 고른 일정이 있는데 첫 줄에서 없다고 하면, 더 생각하게 해서 한 번 더 묻기
+    if picked and re.search("없습니다|없어요|찾지 못했", text.split("\n")[0]):
+        print("일정이 있는데 없다고 해서 다시 묻기")
+        try:
+            text, used = split_sources(ask_ai(prompt, rules, FIX_TRIES), notices)
+        except Exception as e:
+            print("다시 묻기 실패:", type(e).__name__)
 
     # 7. 내보내기 전에 검사하기: 틀린 곳이 있으면 한 번만 다시 쓰게 하기
     def check(text, used):
