@@ -45,7 +45,8 @@ def prose(line):
     return "\n\n".join(found)
 
 # 4. "- 기간: ..."처럼 항목 이름이 있는 줄은 그림을 붙이고, 중요한 것(기간)부터 쓰기
-ICONS = [("기간|일정|일시|마감|시작|시간|날짜", "📅"), ("대상|자격|조건", "👤"), ("방법|절차|경로|메뉴", "📝"), ("서류|제출", "📎"), ("장소|제출처|위치", "📍"), ("금액|비용|지원|혜택|상금", "💰"), ("문의|연락", "📞"), ("주의|유의|불이익|참고", "⚠️")]
+ICONS = [("기간|일정|일시|마감|시작|시간|날짜", "📅"), ("대상|자격|조건", "👤"), ("방법|절차|경로|메뉴", "📝"), ("서류|제출", "📎"),
+         ("장소|제출처|위치", "📍"), ("금액|비용|지원|혜택|상금", "💰"), ("문의|연락", "📞"), ("주의|유의|불이익|참고", "⚠️")]
 
 def label_of(line):
     found = re.fullmatch(r"- \*\*([^*]{1,20})\*\*: (.+)", line)
@@ -57,51 +58,58 @@ def label_of(line):
     return None
 
 # 항목 줄이 이어진 덩어리를 한 번에 꾸미기. 주의사항은 접어 둘 것(more)으로 따로 모으기
-def labels(block, more, alone):
+def labels(block, more, fold):
     found = [label_of(line) for line in block]
     if len(block) < 2 or not all(found):
         return block
     lines = []
     for rank, icon, name, value in sorted(found, key=lambda f: f[0]):
-        if icon == "⚠️" and alone:
+        if icon == "⚠️" and fold:
             more += [f"- {one}" for one in re.split(r"(?<=[다요]\.) +", value)]
         else:
             lines += [f"{icon} **{name}**  ", value, ""]
     return lines
+
+# 5. 줄마다 꾸미기: 목록, 작은 제목, 보통 문장. 목록 앞뒤에는 빈 줄 하나 넣기
+def decorate(text, year):
+    lines, was_item = [], False
+    for line in text.split("\n"):
+        line = dates(line.rstrip(), year)
+        is_item = bool(re.match(r"\s*[-*•]\s+\S", line))
+        if was_item != is_item and lines and lines[-1]:
+            lines.append("")
+        if is_item:
+            lines += item(line)
+        elif re.fullmatch(r"\d{1,2}\. .{1,60}|\[.{1,40}\]", line):  # "1. 졸업인증제 서류", "[제출만 남은 것]"은 작은 제목으로
+            lines.append(f"##### {line.strip('[]')}")
+        elif line:
+            lines.append(prose(line))
+        elif lines and lines[-1]:
+            lines.append("")
+        was_item = is_item
+    return lines
+
+# 6. 이어진 목록끼리 묶어서 그림 붙이기: (보여 줄 줄, 접어 둘 줄)
+def group_items(lines):
+    fold = not any(line.startswith("#####") for line in lines)  # 작은 제목이 있으면 주의사항이 어느 것의 것인지 헷갈리니까 접지 않기
+    shown, more, block = [], [], []
+    for line in lines + [""]:
+        if line.startswith("- ") or (block and line.startswith("    ")):
+            block.append(line)
+        else:
+            shown += labels(block, more, fold) + [line]
+            block = []
+    return shown, more
 
 # 내용 없이 시작하는 첫 줄 ("휴학 신청에 대한 안내는 다음과 같습니다.")
 EMPTY = re.compile(r"[^.\d]{0,40}(?:안내|내용|정보|사항|일정|방법)[은는이가]? ?(?:다음|아래)과 같(?:습니다|아요)[.:]?")
 
 # 돌려주는 것: (보여 줄 글, 접어 둘 글)
 def readable(text, year):
-    lines, more, was_item = [], [], False
-    for line in text.split("\n"):
-        line = dates(line.rstrip(), year)
-        is_item = bool(re.match(r"\s*[-*•]\s+\S", line))
-        if is_item:
-            if not was_item and lines and lines[-1]:
-                lines.append("")
-            lines += item(line)
-        elif line:
-            if was_item:
-                lines.append("")
-            head = re.fullmatch(r"(\d{1,2}\. .{1,60}|\[.{1,40}\])", line)  # "1. 졸업인증제 서류", "[제출만 남은 것]"은 작은 제목으로
-            lines.append(f"##### {line.strip('[]')}" if head else prose(line))
-        elif lines and lines[-1]:
-            lines.append("")
-        was_item = is_item
-    # 이어진 목록끼리 묶어서 꾸미기. 작은 제목이 여러 개면 주의사항이 어느 것의 것인지 헷갈리니까 접지 않기
-    alone = not any(line.startswith("#####") for line in lines)
-    out, block = [], []
-    for line in lines + [""]:
-        if line.startswith("- ") or (block and line.startswith("    ")):
-            block.append(line)
-        else:
-            out += labels(block, more, alone) + [line]
-            block = []
-    if more and out and EMPTY.fullmatch(out[0]) or (out and EMPTY.fullmatch(out[0]) and any(line.startswith("📅") for line in out)):
-        out = out[1:]
-    return mark("\n".join(out)), mark("\n".join(more))
+    shown, more = group_items(decorate(text, year))
+    if EMPTY.fullmatch(shown[0]) and (more or any(line.startswith("📅") for line in shown)):
+        shown = shown[1:]
+    return mark("\n".join(shown)), mark("\n".join(more))
 
 # 글자가 마크다운 기호로 잘못 읽히지 않게 하기
 def mark(text):
