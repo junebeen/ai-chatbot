@@ -334,12 +334,10 @@ for name in ("data/data.json", "data/pieces.json", "data/cards.json"):
         DATA_MARK.update(f.read())
 DATA_MARK = DATA_MARK.hexdigest()[:12]
 
-# 답을 저장하고 걸린 시간을 붙여서 돌려주기
-def save(key, result, start):
+def save(key, result):
     if len(SAVED) >= 500:
         SAVED.pop(next(iter(SAVED)))
     SAVED[key] = copy.deepcopy(result)
-    return {**result, "genTime": round(time.time() - start, 2)}
 
 # ==================== 7. 전체 순서 ====================
 
@@ -347,11 +345,10 @@ def save(key, result, start):
 # before: 바로 앞 질문과 답 {"question", "answer", "sources"} (없으면 None)
 # tell: 지금 무엇을 하는지 화면에 알려 주는 함수 (없어도 돼)
 def answer(question, before=None, tell=lambda text: None):
-    start = time.time()
     now = now_kst()
     key = (re.sub(r"[\W_]", "", question.lower()), day_text(now.strftime("%Y-%m-%d")), DATA_MARK)
     if not before and key in SAVED:
-        return {**copy.deepcopy(SAVED[key]), "genTime": round(time.time() - start, 2)}
+        return copy.deepcopy(SAVED[key])
 
     tell("관련 공지를 찾고 있어요...")
     p = Prompt(question, before, now)
@@ -377,9 +374,9 @@ def answer(question, before=None, tell=lambda text: None):
     if any(n.get("image_missing") for n in used) and "이미지" not in text:
         text += "\n\n자세한 내용은 원문 공지의 이미지에 있어요. 아래 링크에서 확인해 주세요."
     result = {"answer": text, "sources": [{"title": n["title"], "url": n["url"]} for n in used]}
-    if before:
-        return {**result, "genTime": round(time.time() - start, 2)}
-    return save(key, result, start)
+    if not before:
+        save(key, result)
+    return result
 
 # 직접 질문해 보기
 if __name__ == "__main__":
@@ -387,8 +384,9 @@ if __name__ == "__main__":
         question = input("\n질문 (끝내려면 엔터): ")
         if question == "":
             break
+        start = time.time()
         result = answer(question)
         print(result["answer"])
         for s in result["sources"]:
             print("-", s["title"], s["url"])
-        print("걸린 시간:", result["genTime"], "초")
+        print("걸린 시간:", round(time.time() - start, 2), "초")
