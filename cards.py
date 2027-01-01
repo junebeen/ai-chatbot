@@ -8,7 +8,7 @@ import sys
 import time
 from datetime import date
 from facts import facts_of
-from models import MAIN, BACKUP
+from models import MAIN, BACKUP, day_limit
 from privacy import without_people
 
 FILE = "data/cards.json"
@@ -140,7 +140,7 @@ def main():
                 return {str(r.get("id")): r for r in rows if isinstance(r, dict)}
             except Exception as e:
                 print("실패:", type(e).__name__, getattr(e, "code", ""), flush=True)
-                if "PerDay" in str(e):
+                if day_limit(e):
                     save()
                     sys.exit("오늘 사용량을 다 썼어. 내일 다시 실행하면 이어서 해. 부른 횟수: " + str(calls[0]))
                 time.sleep(5 + 5 * attempt)

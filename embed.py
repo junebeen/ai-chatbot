@@ -4,7 +4,7 @@ import os
 import time
 from dotenv import load_dotenv
 from google import genai
-from models import EMBED, EMBED_SIZE
+from models import EMBED, EMBED_SIZE, day_limit
 from privacy import without_people
 
 # 1. 키와 공지 불러오기
@@ -32,7 +32,7 @@ def embed(title, text):
             time.sleep(2)
             return [round(x, 5) for x in answer.embeddings[0].values]
         except Exception as e:
-            if getattr(e, "code", None) not in (429, 503) or "PerDay" in str(e) or again == 9:
+            if getattr(e, "code", None) not in (429, 503) or day_limit(e) or again == 9:
                 raise
             print("한도에 걸려서 30초 쉬기")
             time.sleep(30)

@@ -14,9 +14,9 @@ from dotenv import load_dotenv
 from google import genai
 from PIL import Image
 from privacy import hide_people
-from models import MAIN
+from models import MAIN, day_limit
 
-PROMPT = """이 그림에 있는 글자를 제목부터 빠짐없이 그대로 적어 줘. 날짜와 요일은 특히 정확하게 적어. 표는 줄마다 칸을 | 로 나눠 적어. 여러 칸이 하나로 합쳐져 있으면 그 글을 합쳐진 칸마다 되풀이해 적어서 모든 줄의 칸 수를 맞춰. 없는 내용은 지어내지 말고, 설명도 붙이지 마. 글자가 없으면 '없음'이라고만 적어."""
+PROMPT = """이 그림에 있는 글자를 제목부터 빠짐없이 그대로 적어 줘. 날짜와 요일은 특히 정확하게 적어. 표는 줄마다 칸을 | 로 나눠 적어. 없는 내용은 지어내지 말고, 설명도 붙이지 마. 글자가 없으면 '없음'이라고만 적어."""
 
 # 1. 그림 하나 가져와서 흰 바탕 그림으로 바꾸기 (투명한 그림은 글자가 안 보여서)
 def get_picture(src, url):
@@ -60,7 +60,7 @@ def read(client, picture):
             time.sleep(5)
             return "" if text.strip("'. ") == "없음" else text
         except Exception as e:
-            if "PerDay" in str(e):
+            if day_limit(e):
                 sys.exit("오늘 사용량을 다 썼어. 내일 다시 실행하면 이어서 해.")
             if again == 3:
                 raise
