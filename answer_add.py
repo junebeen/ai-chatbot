@@ -134,8 +134,8 @@ def programs(notices, card_of):
         if n["date"] < oldest:
             break
         if any(r["kind"] == "신청" and r["actor"] in ("", "학생") for r in card_of(n)["rows"]):
-            name = re.sub(r"\s*(?:(?:참여자|참가자|참가|참여|수강생|교육생|멘토/멘티)?\s*(?:모집|신청|접수)|참여자|참가자|참가|참여)$", "", re.sub(r"^(?:\d|20\d\d)\.? (?=\D)", "", title_name(n["title"])))
-            if 3 <= len(name) <= 40 and name not in TOPICS and not re.search("명단|폐강|조사|강의평가|연장|변경|등록금|성적|시행|마감|까지|홍보| 및$|[-_]|[)]$", name):
+            name = re.sub(r"\s*(?:(?:참여자|참가자|참가|참여|수강생|교육생|멘토/멘티)?\s*(?:모집|신청|접수)|참여자|참가자|참가|참여|실시)$", "", re.sub(r"^(?:\d|20\d\d)\.? (?=\D)", "", title_name(n["title"])))
+            if 3 <= len(name) <= 40 and name not in TOPICS and not re.search("명단|신고|폐강|조사|강의평가|연장|변경|등록금|성적|시행|마감|까지|홍보| 및$|[-_]|[)]$", name):
                 names.setdefault(name.replace(" ", ""), name)
     return list(names.values())
 
@@ -159,7 +159,7 @@ export default function({ data, parentElement, setTriggerValue }) {
       if (!all) return [];
       const others = data.questions.filter((q) => plain(q) !== all);
       const front = others.filter((q) => plain(q).startsWith(all));
-      const inside = others.filter((q) => !front.includes(q) && words.every((w) => q.toLowerCase().split(' ').some((part) => part.startsWith(w))));
+      const inside = all.length < 2 ? [] : others.filter((q) => !front.includes(q) && words.every((w) => q.toLowerCase().split(' ').some((part) => part.startsWith(w))));
       return [...front, ...inside].slice(0, 3);
     };
     const typed = input.value.trim();
