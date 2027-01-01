@@ -9,7 +9,8 @@ import re
 import time
 from concurrent.futures import FIRST_COMPLETED, ThreadPoolExecutor, wait
 from google import genai
-from facts import TONE, asked_days, day_text, group, now_kst, problems, row_text, status
+from check import TONE, problems
+from facts import asked_days, day_text, group, now_kst, row_text, status
 from garble import lost_times, mend, strange, tidy
 from schedule import add_missing, broad, rows_between, rows_open
 from search import data, search
