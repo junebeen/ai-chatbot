@@ -1,12 +1,12 @@
 """생각하는 정도(thinking_level)만 바꿔서 같은 질문을 번갈아 묻고, 단계별 시간과 답을 저장한다. 정답표는 챗봇에 주지 않는다.
 쓰는 법: python speedtest.py <코드 폴더> <결과 파일> <실험들 예: A,B> <one|list|all> [--max 110] [--limit 30] [--gap 12] [--fake]
-  A = medium, B = low, C = minimal (검사에 걸려 다시 쓸 때는 셋 다 medium)
+  A = medium, B = low, C = minimal, D = low + 메모 (검사에 걸려 다시 쓸 때는 셋 다 medium)
 .env는 코드 폴더에 있는 것을 챗봇 코드가 스스로 읽는다. 키는 출력하지 않는다.
 이미 결과 파일에 있는 (질문, 실험)은 건너뛰므로 끊기면 같은 명령으로 이어서 하면 된다."""
 import argparse, contextlib, io, json, os, sys, threading, time
 p = argparse.ArgumentParser()
 p.add_argument("code"); p.add_argument("out"); p.add_argument("variants"); p.add_argument("types")
-p.add_argument("--vectors"); p.add_argument("--questions", default="questions.json"); p.add_argument("--max", type=int, default=110); p.add_argument("--limit", type=int, default=99)
+p.add_argument("--vectors"); p.add_argument("--ids", default=""); p.add_argument("--questions", default="questions.json"); p.add_argument("--max", type=int, default=110); p.add_argument("--limit", type=int, default=99)
 p.add_argument("--gap", type=float, default=12); p.add_argument("--fake", action="store_true")
 a = p.parse_args()
 if a.vectors:
@@ -17,7 +17,8 @@ if a.fake:
     os.environ["GEMINI_API_KEY"] = "fake"
 import answer as bot, search as finder
 
-LEVEL = {"A": "medium", "B": "low", "C": "minimal"}
+LEVEL = {"A": "medium", "B": "low", "C": "minimal", "D": "low"}  # D = low + 답 앞에 메모 쓰기
+MEMO = bot.MEMO
 FIX = list(bot.TRIES)  # 다시 쓰기는 원래대로 medium
 calls, lock, step = [], threading.Lock(), {}
 
@@ -35,7 +36,8 @@ def ask_once(prompt, rules, model, level, seconds):
         u = r.usage
         row.update(sec=round(time.time() - t, 2), input=u.total_input_tokens, cached=u.total_cached_tokens,
                    thought=u.total_thought_tokens, output=u.total_output_tokens)
-        return r.output_text.strip()
+        row["raw"] = r.output_text.strip()
+        return bot.drop_memo(row["raw"])
     except Exception as e:
         row.update(sec=round(time.time() - t, 2), error=type(e).__name__, why=str(getattr(e, "status_code", "")) or str(getattr(e, "code", "")))
         raise
@@ -60,7 +62,7 @@ real_ask = bot.ask_ai
 # 기본값 tries=TRIES는 함수를 만들 때 정해지므로, 첫 답(tries를 안 줌)만 실험의 생각 정도로 바꾸기
 bot.ask_ai = lambda prompt, rules, tries=None: real_ask(prompt, rules, tries if tries is not None else now_tries)
 
-qs = [q for q in json.load(open(os.path.join(here, a.questions), encoding="utf-8")) if a.types in ("all", q["type"])][:a.limit]
+qs = [q for q in json.load(open(os.path.join(here, a.questions), encoding="utf-8")) if a.types in ("all", q["type"]) and (not a.ids or q["id"] in a.ids.split(","))][:a.limit]
 done = json.load(open(out, encoding="utf-8")) if os.path.exists(out) else []
 have, used = {(r["id"], r["v"]) for r in done if "error" not in r}, sum(len(r["calls"]) for r in done)
 variants = a.variants.split(",")
@@ -73,6 +75,7 @@ for i, q in enumerate(qs):
             sys.exit(f"호출 {used}번: 정한 수를 다 써서 멈춤")
         bot.SAVED.clear(); calls, log = [], io.StringIO(); step.clear()
         now_tries = [(m, LEVEL[v] if n < 2 else lv, s) for n, (m, lv, s) in enumerate(FIX)]
+        bot.MEMO = MEMO if v == "D" else ""
         row, t = {"id": q["id"], "type": q["type"], "v": v, "question": q["question"], "at": time.strftime("%H:%M:%S")}, time.time()
         try:
             with contextlib.redirect_stdout(log):
