@@ -1,9 +1,13 @@
-# 모호한 질문에 되묻기 (사이트에서만 써. AI 안 부름)
-# 채점용 API는 질문을 한 번만 보내고 끝나니까 되묻지 않아
+# 답하기에 더한 기능 모음 (사이트에서만 써. AI 안 부름. 채점용 API와 answer.py는 이 파일을 안 써)
+#   1. 되묻기: 모호한 질문이면 버튼으로 다시 묻기
+#   2. 이어서 물어보기: 답 아래에 다음 질문 버튼
+#   3. 예상 질문: 글자를 치는 동안 질문 칸 위에 2~3개 보여 주기
 import re
+import streamlit as st
 from facts import asked_days, group, status
 from shorten import many
 
+# ---------- 1. 되묻기 ----------
 MOST = 4  # 버튼은 4개까지
 
 # 무엇을 묻는지 알려 주는 말. 이 말이 있으면 "언제", "어떻게"처럼 묻는 것이 분명한 질문이야
@@ -25,7 +29,7 @@ def topic_of(question):
     return " ".join(left)
 
 # 돌려주는 것: {"text": 되묻는 말, "options": [(버튼 글자, 누르면 보낼 질문)], "first": 답 없이 바로 되물을지} 또는 None
-def choices(question, notices, card_of, now, talking=False):
+def ask_back(question, notices, card_of, now, talking=False):
     if not re.search("[가-힣]", question) or re.search(HELLO, question):
         return None
     topic = topic_of(question)
@@ -60,7 +64,7 @@ def choices(question, notices, card_of, now, talking=False):
     options.append(("문의처", f"{topic} 문의는 어디로 해?"))
     return {"text": f"{topic}에 대해 더 알고 싶은 것을 골라 주세요.", "options": options[:MOST], "first": False}
 
-# ---------- 이어서 물어볼 질문: 답에 쓴 공지를 보고 아직 안 물은 것을 버튼으로 ----------
+# ---------- 2. 이어서 물어보기: 답에 쓴 공지를 보고 아직 안 물은 것을 버튼으로 ----------
 ASKS = [("기간", "언제|며칠|까지|부터|기간|마감|일정|날짜", "신청 기간", "{} 언제부터 언제까지야?"),
         ("방법", "방법|어떻게|어디|하려면|절차", "신청 방법", "{} 방법 알려줘"),
         ("대상", "대상|자격|조건|누가|누구|되나|돼|가능", "대상과 조건", "{} 대상과 조건이 뭐야?"),
@@ -92,7 +96,7 @@ def follow_ups(question, text, sources, notices, card_of):
                and (key == "문의" or re.search(key, body))]
     return {"text": "이어서 물어보기", "options": options[:3], "first": False} if options else None
 
-# ---------- 글자를 치는 동안 보여 줄 예상 질문: 공지 제목에 있는 주제만 ----------
+# ---------- 3. 예상 질문: 공지 제목에 있는 주제만 ----------
 TOPICS = ["휴학", "복학", "재입학", "전과", "복수전공", "융합전공", "마이크로디그리", "학기재수", "초과학기", "조기졸업", "졸업인증제", "졸업", "수강신청", "수강지도상담", "계절학기", "학점교류",
           "장학금", "등록금", "생활관", "기숙사", "교환학생", "어학연수", "글로벌 캠프", "동아리", "공모전", "멘토링", "사물함", "학생증", "예비군", "영어회화", "스피치 클리닉", "현장실습", "강의평가", "성적"]
 NOT_APPLY = {"성적": "성적 확인", "강의평가": "강의평가", "예비군": "예비군 훈련", "등록금": "등록금 분할납부", "졸업": "졸업"}  # 신청하는 일이 아닌 주제는 이 이름으로
@@ -112,3 +116,76 @@ def suggestions(notices, card_of):
         name = topic if topic.endswith("신청") or "신청" not in kinds else topic + " 신청"
         found += [f"{name} 언제부터 할 수 있어?", f"{name} 언제까지야?", f"{name} 어떻게 해?", f"{name} 누가 할 수 있어?"] if "신청" in kinds else [f"{topic} 일정이 언제야?", f"{topic} 방법 알려줘"]
     return found + GENERAL
+
+# 치고 있는 글자는 파이썬이 알 수 없어서, 이 부분만 브라우저에서 도는 자바스크립트로 만들었어
+JS = """
+export default function({ data, parentElement, setTriggerValue }) {
+  // 질문 칸은 화면이 바뀔 때 새로 만들어질 수 있어서, 쓸 때마다 다시 찾기
+  const ours = (e) => e.target.closest && e.target.closest('[data-testid="stChatInput"]');
+  let list = document.getElementById('kau-suggest');
+  if (!list) { list = document.createElement('div'); list.id = 'kau-suggest'; document.body.appendChild(list); }
+  list.style.cssText = 'position:fixed;z-index:1000000;display:none;border-radius:12px;overflow:hidden;box-shadow:0 4px 20px rgba(0,0,0,.35);border:1px solid rgba(128,128,128,.35);';
+  const plain = (t) => t.toLowerCase().replace(/\\s+/g, '');
+
+  const draw = () => {
+    const box = document.querySelector('[data-testid="stChatInput"]');
+    const input = box && box.querySelector('textarea');
+    if (!input) return;
+    const match = (typed) => {
+      const all = plain(typed), words = typed.split(/\\s+/).map(plain).filter(Boolean);
+      if (!all) return [];
+      const found = data.questions.filter((q) => plain(q) !== all && words.every((w) => plain(q).includes(w)));
+      found.sort((a, b) => plain(b).startsWith(all) - plain(a).startsWith(all));  // 친 글자로 시작하는 것부터
+      return found.slice(0, 3);
+    };
+    const typed = input.value.trim();
+    let found = match(typed);
+    if (!found.length && typed.length > 1) found = match(typed.slice(0, -1));  // 한글은 "휴하"처럼 덜 친 글자가 있어서 마지막 글자를 빼고 한 번 더
+    list.replaceChildren(...found.map((q) => {
+      const row = document.createElement('div');
+      row.textContent = q;
+      row.setAttribute('role', 'button');
+      row.style.cssText = 'padding:10px 16px;cursor:pointer;font-size:15px;';
+      row.onmouseenter = () => { row.style.background = 'rgba(128,128,128,.25)'; };
+      row.onmouseleave = () => { row.style.background = ''; };
+      row.onpointerdown = (e) => {  // 누르면 바로 그 질문을 보내고 칸은 비우기
+        e.preventDefault();
+        Object.getOwnPropertyDescriptor(HTMLTextAreaElement.prototype, 'value').set.call(input, '');
+        input.dispatchEvent(new Event('input', { bubbles: true }));
+        list.style.display = 'none';
+        setTriggerValue('picked', q);
+      };
+      return row;
+    }));
+    const at = box.getBoundingClientRect();
+    list.style.left = at.left + 'px';
+    list.style.width = at.width + 'px';
+    list.style.bottom = (window.innerHeight - at.top + 6) + 'px';
+    list.style.background = getComputedStyle(document.querySelector('.stApp')).backgroundColor;
+    list.style.color = getComputedStyle(input).color;
+    list.style.fontFamily = getComputedStyle(input).fontFamily;
+    list.style.display = found.length ? 'block' : 'none';
+  };
+  const hide = () => { list.style.display = 'none'; };
+  const jobs = {
+    input: (e) => ours(e) && draw(),
+    focusin: (e) => ours(e) && draw(),
+    focusout: (e) => ours(e) && setTimeout(hide, 150),
+    keydown: (e) => ours(e) && ['Enter', 'Escape'].includes(e.key) && hide(),
+  };
+  for (const name in jobs) document.addEventListener(name, jobs[name]);
+  if (document.activeElement && ours({ target: document.activeElement })) draw();
+  return () => {
+    for (const name in jobs) document.removeEventListener(name, jobs[name]);
+    hide();
+  };
+}
+"""
+
+# 누른 질문을 돌려주기 (안 눌렀으면 None). 이 기능이 안 돼도 질문은 할 수 있어야 하니까 오류는 넘어가기
+def suggest(questions):
+    try:
+        show = st.components.v2.component("suggest", js=JS)
+        return show(data={"questions": questions}, key="suggest", on_picked_change=lambda: None).picked
+    except Exception as e:
+        print("예상 질문 실패:", type(e).__name__, e)

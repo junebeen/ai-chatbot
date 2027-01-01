@@ -13,11 +13,11 @@ def load_answer(mark):
     for name in CODE:
         sys.modules.pop(name[:-3], None)
     importlib.invalidate_caches()
-    return importlib.import_module("answer"), importlib.import_module("choices"), importlib.import_module("view").readable, importlib.import_module("suggest").suggest
+    return importlib.import_module("answer"), importlib.import_module("answer_add"), importlib.import_module("view").readable
 
 CODE = sorted(name for name in os.listdir() if name.endswith(".py") and name != "app.py")
 FILES = ["data/data.json", "data/cards.json", "data/pieces.json", "data/vectors.json"] + CODE
-bot, choices, readable, suggest = load_answer(tuple(os.path.getmtime(name) for name in FILES))
+bot, add, readable = load_answer(tuple(os.path.getmtime(name) for name in FILES))
 answer = bot.answer
 
 MAX_QUESTIONS = 30
@@ -34,7 +34,7 @@ if "chat" not in st.session_state:
 # 되물을지 정하기. 여기서 오류가 나도 답은 나가야 하니까 그냥 넘어가기
 def ask_again(question, before):
     try:
-        return choices.choices(question, bot.data, bot.card_of, bot.now_kst(), talking=bool(before))
+        return add.ask_back(question, bot.data, bot.card_of, bot.now_kst(), talking=bool(before))
     except Exception as e:
         print("되묻기 실패:", type(e).__name__)
 
@@ -62,7 +62,7 @@ for message in st.session_state.chat:
 # 3. 질문 받기
 question = st.chat_input("궁금한 걸 물어보세요", max_chars=300)
 # 글자를 치는 동안 예상 질문을 보여 주고, 누르면 그것을 질문으로 쓰기
-picked = suggest(choices.suggestions(bot.data, bot.card_of))
+picked = add.suggest(add.suggestions(bot.data, bot.card_of))
 question = question or picked
 # 마지막 답 밑에서 되묻거나 이어서 물어볼 질문을 보여 주고, 누른 버튼을 다음 질문으로 쓰기
 again = st.session_state.chat[-1].get("again") if st.session_state.chat else None
@@ -95,7 +95,7 @@ if question:
             try:
                 result = answer(question, before, tell=lambda text: box.update(label=text))
                 reply = {"role": "assistant", "text": result["answer"], "sources": result["sources"],
-                         "again": again or choices.follow_ups(question, result["answer"], result["sources"], bot.data, bot.card_of)}
+                         "again": again or add.follow_ups(question, result["answer"], result["sources"], bot.data, bot.card_of)}
             except Exception as e:
                 print("답변 실패:", type(e).__name__)
                 reply = {"role": "assistant", "text": "지금은 답을 만들 수 없어요. 잠시 뒤 다시 물어봐 주세요."}
