@@ -3,6 +3,7 @@ import os
 import re
 import sys
 import streamlit as st
+import api_awake
 
 st.set_page_config(page_title="KAU 공지 챗봇", page_icon="✈️")
 
@@ -19,6 +20,13 @@ CODE = sorted(name for name in os.listdir() if name.endswith(".py") and name != 
 FILES = ["data/data.json", "data/cards.json", "data/pieces.json", "data/vectors.json", "answer_add.js"] + CODE
 bot, add, readable = load_answer(tuple(os.path.getmtime(name) for name in FILES))
 answer = bot.answer
+
+# 심사용 API 깨워 두기 (여러 명이 들어와도 한 번만 시작)
+@st.cache_resource(show_spinner=False)
+def keep_api_awake():
+    return api_awake.start()
+
+keep_api_awake()
 
 MAX_QUESTIONS = 30
 VERSION = "0.9"  # 질문 칸 아래에 작은 회색 글씨로 보여. 예선 제출 때 1.0, 그 뒤 작은 수정은 1.0.1, 새 기능은 1.1

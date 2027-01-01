@@ -9,6 +9,7 @@
 | 화면 | `app.py` |
 | 채점용 API (Vercel에 올리는 주소) | `api.py`, 설정은 `pyproject.toml`과 `vercel.json` |
 | 사이트가 잠들지 않게 들어가 보기 | `awake.py` |
+| 심사용 API가 잠들지 않게 사이트에서 2분마다 부르기 | `api_awake.py` |
 | 답 만들기 | `answer.py` |
 | 질문에 맞는 공지 찾기 | `search.py` |
 | 비슷한 공지 중 다른 학기 것을 골라 올 때 | `series.py` |
