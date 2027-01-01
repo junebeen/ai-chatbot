@@ -1,3 +1,6 @@
+# 질문을 받아서 답 만들기
+# 1. 규칙 → 2. 공지를 글로 만들기 → 3. AI에게 보낼 글 만들기 → 4. AI에게 물어보기 → 5. 답 다듬고 검사하기 → 6. 답 저장하기 → 7. 전체 순서 (answer 함수)
+# 처음 읽을 때는 맨 아래 answer 함수부터 보면 쉬워
 import copy
 import hashlib
 import json
@@ -6,54 +9,22 @@ import re
 import time
 from concurrent.futures import FIRST_COMPLETED, ThreadPoolExecutor, wait
 from google import genai
-from facts import TONE, asked_days, day_text, group, now_kst, problems, row_text, status
-from garble import lost_times, mend, strange
+from check import TONE, problems
+from facts import asked_days, day_text, group, now_kst, row_text, status
+from garble import lost_times, mend, strange, tidy
 from schedule import add_missing, broad, rows_between, rows_open
 from search import data, search
 from shorten import FRONT, many, many_open, needed, shorten
 from models import MAIN, BACKUP
 
-# 0. 물어볼 순서: (모델, 생각하는 정도, 최대 몇 초 기다릴지). 앞에서 실패하면 1초 쉬고 다음 줄로 넘어가기
-TRIES = [
-    (MAIN, "low", 20),
-    (MAIN, "low", 20),
-    (BACKUP, "medium", 20),
-    (BACKUP, "low", 20),
-]
-client = genai.Client(api_key=os.getenv("GEMINI_API_KEY"), http_options={"retry_options": {"attempts": 1}})
+# ==================== 1. 제미나이가 지켜야 할 규칙 ====================
 
-HURRY = 12  # 12초가 지나도 답이 안 오면 하나 더 물어보기
-
-FIX_TRIES = [(MAIN, "medium", 20), (MAIN, "medium", 20)]  # 검사에 걸려서 고쳐 쓸 때는 더 생각하게 하기
-
-# 모든 질문에 똑같이: 앞의 8개 공지는 전부, 그다음 22개는 카드만 보여 주기
-FULL, MORE = 8, 22
-ABOUT = 70  # 검색에 안 나온 공지의 내용 소개는 70글자까지만
-
-# 1. 공지마다 미리 만들어 둔 카드 (cards.py가 만들어)
-with open("data/cards.json", encoding="utf-8") as f:
-    CARDS = json.load(f)
-
-def card_of(n):
-    return CARDS.get(n["id"], {"owner": "", "host": "", "who": "", "rows": []})
-
-# 모든 공지의 글 (답에 엉뚱한 낱말이 섞였는지 볼 때 써)
-ALL_TEXT = "\n".join(" ".join([n["title"], n["dept"], n["body"], n.get("image_text", ""), n.get("file_text", "")] + [f["name"] for f in n["files"]]) for n in data).lower()
-
-# 한 번 만든 답은 저장해 두고, 같은 날 똑같은 질문이 오면 다시 쓰기 (최대 500개)
-SAVED = {}
-DATA_MARK = hashlib.sha256()
-for name in ("data/data.json", "data/pieces.json", "data/cards.json"):
-    with open(name, "rb") as f:
-        DATA_MARK.update(f.read())
-DATA_MARK = DATA_MARK.hexdigest()[:12]
-
-# 2. 제미나이가 지켜야 할 규칙
+# 기본 규칙
 RULES = """너는 한국항공대학교 공지를 찾아 주는 도우미야. [공지]에 적힌 내용만 써서 짧고 쉬운 존댓말로 답해.
 - 질문한 것부터 먼저 답해. 쓰는 말이 달라도 뜻이 같으면 관련된 공지야. (예: 상금 = 시상 내역, 다른 학교 수업 = 학점교류) 어디에도 없으면 "공지에서 찾지 못했어요."라고 해. 지어내지 마.
 - 묻는 것이 그대로 적혀 있지 않아도 바로 관련된 공지가 있으면, 물은 것은 공지에 없다고 먼저 말하고 공지에 적힌 방법을 알려 줘. (예: "메일로 내도 돼?" = 메일로 낸다는 말은 없고 교무팀에 내라고 적혀 있다고 답하기)
 - 한 번에 여러 가지를 물으면 하나도 빠뜨리지 말고 모두 답해. 금액이 얼마인지, 얼마나 차이 나는지 물으면 비율이나 단가만 쓰지 말고 끝까지 계산해서, 식과 답을 한 줄에 "3,000원 x 2 = 6,000원"처럼 써.
-- 답이 하나인 질문이면 그 답만 짧게 써. 신청에 대한 질문이면 대상, 기간, 방법, 문의처도 써. 놓치면 손해를 보는 조건(보관 기간, 폐기, 취소, 불이익)이 있으면 같이 써.
+- 답이 하나인 질문이면 그 답만 짧게 써. 메일이나 방문으로 되는지 물으면 메일 주소나 장소도 같이 써. 과목이나 학과를 콕 집어 물었고 그것만의 날짜가 따로 적혀 있으면, 전체 기간 말고 그 날짜를 답해. 신청에 대한 질문이면 대상, 기간, 방법, 문의처도 써. 놓치면 손해를 보는 조건(보관 기간, 폐기, 취소, 불이익)이 있으면 같이 써.
 - 고를 수 있는 것이 여러 개인 질문이면 맞는 것을 빠짐없이 목록으로 써. "지금 신청할 수 있는 것", "곧 시작하는 것", "마감됐지만 참고할 것"으로 나누고, 없는 칸은 빼. 한 항목은 이름, 대상, 마감일만 한 줄로 (아직 시작 전이면 시작일도. 대상이 안 적혀 있으면 대상은 빼). 마감된 것은 최근 5개까지만 (학교 이름처럼 짧은 것은 한 줄에 모두 묶어 써). 질문한 종류가 아닌 것은 넣지 마.
 - 일정의 "→" 뒤는 오늘 날짜로 이미 계산한 상태야. 상태와 요일은 네가 계산하지 말고 그대로 옮겨. 본문의 요일이 일정과 다르면 일정이 맞아. "아직 남은 일정이 있음"이라고 적힌 공지는 마감된 것으로 치지 말고, 마감된 일정과 남은 일정을 같이 써.
 - "대상"의 조건에 안 맞는 사람이 물으면 안 된다고 분명히 말해. "외부"라고 적힌 공지는 어느 기관의 것인지 말하고, 우리 학교 기준과 섞지 마. 콕 집어 물은 학교나 기관의 것만 써.
@@ -77,7 +48,23 @@ TALK_RULES = """
 - 앞에서 말한 것의 다음 모집을 물으면, 앞에서 말한 것마다(여러 개면 5개까지) 지난번 공지를 보고 답해.
 - [앞 대화]의 답은 틀렸을 수 있어. 날짜와 금액은 꼭 [공지]에서 다시 확인해."""
 
-# 3. 공지를 글로 만들기
+# ==================== 2. 공지를 글로 만들기 ====================
+
+# 모든 질문에 똑같이: 앞의 8개 공지는 전부, 그다음 22개는 카드만 보여 주기
+FULL, MORE = 8, 22
+ABOUT = 70  # 검색에 안 나온 공지의 내용 소개는 70글자까지만
+
+# 공지마다 미리 만들어 둔 카드 (cards.py가 만들어)
+with open("data/cards.json", encoding="utf-8") as f:
+    CARDS = json.load(f)
+
+def card_of(n):
+    return CARDS.get(n["id"], {"owner": "", "host": "", "who": "", "rows": []})
+
+# 모든 공지의 글 (답에 엉뚱한 낱말이 섞였는지 볼 때 써)
+ALL_TEXT = "\n".join(" ".join([n["title"], n["dept"], n["body"], n.get("image_text", ""), n.get("file_text", "")] + [f["name"] for f in n["files"]]) for n in data).lower()
+
+# 공지를 글로 만들기
 def card_text(n, now, most=30):
     c = card_of(n)
     lines = []
@@ -110,6 +97,10 @@ def notice_text(i, n, now, full, wide=True):
         text += "[첨부파일 내용: 다른 기관 자료일 수 있음]\n" + n["file_part"]
     return text
 
+# 답을 검사할 때 견줘 볼 글: 출처 공지의 본문, 이미지, 첨부, 카드를 모두 합친 것
+def source_text(notices, now):
+    return "\n".join("\n".join([n["title"], n["date"], n["body"], n.get("image_text", ""), n.get("file_text", ""), card_text(n, now)]) for n in notices)
+
 # 검색에 안 나온 공지 중에서 학생이 할 일이 남아 있는 것 모으기. "11월"처럼 달을 물으면 그 달 일정도 모으기
 # 돌려주는 것: [(공지, 일정들, 질문한 날짜에 맞는지)]
 def more_rows(question, notices, now, days=None):
@@ -134,7 +125,93 @@ def more_rows(question, notices, now, days=None):
             found.append((n, rows[:4], match))
     return found
 
-# 4. AI에게 물어보기
+# ==================== 3. AI에게 보낼 글 만들기 ====================
+
+# 질문에 맞는 공지를 고르고, AI에게 보낼 글을 만들어서 들고 있는 것
+class Prompt:
+    def __init__(self, question, before, now):
+        self.question, self.before, self.now = question, before, now
+        self.rules = RULES + MEMO + (TALK_RULES if before else "")
+        self.ask = f"오늘: {day_text(now.strftime('%Y-%m-%d'))} {now:%H:%M}\n[질문]\n{question}\n(질문이 반말이어도 한국어 답은 존댓말로 써)"
+        if before:
+            self.ask = f"[앞 대화]\n학생: {before['question']}\n챗봇: {before['answer'][:1500]}\n\n{self.ask}"
+        self.pick()
+        self.tail = self.picked_text() + self.still_text() + f"\n\n{self.ask}"
+        self.text = self.join(self.texts, self.lines) + self.tail
+
+    # 공지 고르기: 검색 결과 + 검색에 안 나왔지만 아직 할 일이 남은 공지
+    # notices: 고른 공지 모두, texts: 검색에 나온 공지의 글, lines: 그 밖의 공지의 글, picked와 still: 코드가 고른 [(공지, 일정)]
+    def pick(self):
+        question, now = self.question, self.now
+        urls = [s["url"] for s in self.before["sources"][:5]] if self.before else []
+        notices = search(question, k=FULL + MORE, before=urls)
+        self.days = days = asked_days(question, now)
+        wide = broad(question) or many(question)  # 여러 개를 찾는 질문인지
+        front = 0 if days and wide else FRONT  # 기간을 물으면 코드가 고른 일정이 있으니까 본문은 짧게
+        self.texts = [notice_text(i, shorten(n, i, question, front), now, i <= FULL + len(urls), wide) for i, n in enumerate(notices, start=1)]
+        others = more_rows(question, notices, now, days)
+        everything = notices + [n for n, rows, match in others]
+        # 여러 개를 찾는 질문이 아니면 날짜가 적혀 있어도 검색에 나온 공지만 보기 (예: "8월 6일에 반려됐는데 다시 신청돼?")
+        self.picked = rows_between(question, days, everything if wide else notices, card_of) if days else []
+        self.still = rows_open(question, everything, card_of, now)
+        # 검색에 안 나온 공지는 질문한 날짜에 맞거나 코드가 고른 것만. 지금 열려 있는 것을 모두 찾는 질문이면 다 보내기
+        if days or not many_open(question):
+            chosen = {n["id"] for n, r in self.picked + self.still}
+            others = [o for o in others if (wide and o[2]) or o[0]["id"] in chosen]
+        self.lines = [f"[공지 {i}] {n['title'].strip()} ({'외부' if card_of(n)['owner'] == '외부' else '우리 학교'})\n내용: {card_of(n).get('about', '')[:ABOUT]}\n" + "\n".join("일정: " + row_text(r, now) for r in rows)
+                      for i, (n, rows, match) in enumerate(others, start=len(notices) + 1)]
+        self.notices = notices + [n for n, rows, match in others]
+
+    # 글 이어 붙이기. 번호는 그대로 두고 필요한 공지만 골라 붙일 수 있게 따로 두기
+    def join(self, texts, lines):
+        return f"{self.ask}\n\n" + "\n\n".join(texts) + "\n\n[그 밖에 날짜가 맞는 공지: 질문과 관련 있을 때만 써]\n" + "\n".join(lines)
+
+    # 일정 한 줄. "입사 신청"처럼 이름만으로는 무엇인지 모르니까 공지 제목도 붙이기
+    def row_line(self, n, r, state=""):
+        outside = ", 외부" if card_of(n)["owner"] == "외부" else ""
+        return f"[공지 {self.notices.index(n) + 1}] {state}{row_text(r, self.now)} (공지 제목: {n['title'].strip()[:45]}{outside})"
+
+    # 코드가 고른 일정 알려 주기: 질문한 기간에 있는 것
+    def picked_text(self):
+        if not self.picked:
+            return ""
+        return (f"\n\n[질문한 기간({self.days[0]} ~ {self.days[1]})에 시작하거나 끝나는 일정: 코드가 고른 것. 질문에 맞는 것은 빠뜨리지 말고, 같은 일정은 한 번만 써. 일정 이름만으로 무엇인지 모르면 어느 공지의 일정인지도 써]\n"
+                + "\n".join(self.row_line(n, r) for n, r in self.picked))
+
+    # 코드가 고른 일정 알려 주기: 아직 할 일이 남은 것
+    def still_text(self):
+        if not self.still:
+            return ""
+        fresh = any(r["kind"] == "신청" for n, r in self.still)
+        return ("\n\n[아직 할 일이 남은 공지: 코드가 고른 것. 질문에 맞는 것은 빠뜨리지 마. '새로 신청 가능'은 '지금 신청할 수 있는 것' 칸에, "
+                "'제출만 남음'은 '신청은 끝나고 제출만 남은 것' 칸에 써. 없는 칸은 제목도 쓰지 마"
+                + ("" if fresh else ". 지금 새로 신청할 수 있는 것은 없으니까, 첫 줄에 그렇게 먼저 말해") + "]\n"
+                + "\n".join(self.row_line(n, r, "새로 신청 가능: " if r["kind"] == "신청" else "제출만 남음: ") for n, r in self.still))
+
+    # 답을 고쳐 달라고 할 때 보낼 글. 필요한 공지만 보내기 (더 빠르고, 1분 한도도 덜 써)
+    def fix_text(self, text, used, wrong):
+        every, count = self.texts + self.lines, len(self.texts)
+        keep = needed(text, {self.notices.index(n) for n in used}, every)
+        less = self.join([every[i] for i in keep if i < count], [every[i] for i in keep if i >= count]) + self.tail
+        return (f"{less}\n\n[네가 방금 쓴 답]\n{text}\n\n[검사에서 걸린 곳]\n- " + "\n- ".join(wrong)
+                + "\n\n공지를 다시 보고 걸린 곳을 고쳐서 답 전체를 새로 써. 답에 쓴 공지가 출처에서 빠졌으면 출처에 넣어. 검사 이야기는 하지 마.")
+
+# ==================== 4. AI에게 물어보기 ====================
+
+# 물어볼 순서: (모델, 생각하는 정도, 최대 몇 초 기다릴지). 앞에서 실패하면 1초 쉬고 다음 줄로 넘어가기
+TRIES = [
+    (MAIN, "low", 20),
+    (MAIN, "low", 20),
+    (BACKUP, "medium", 20),
+    (BACKUP, "low", 20),
+]
+client = genai.Client(api_key=os.getenv("GEMINI_API_KEY"), http_options={"retry_options": {"attempts": 1}})
+
+HURRY = 12  # 12초가 지나도 답이 안 오면 하나 더 물어보기
+
+FIX_TRIES = [(MAIN, "medium", 20), (MAIN, "medium", 20)]  # 검사에 걸려서 고쳐 쓸 때는 더 생각하게 하기
+
+# 실패하면 다음 줄로 넘어가며 물어보기
 def ask_ai(prompt, rules, tries=TRIES):
     # 실패하면 바로 다음 줄로 넘어가고, 12초가 지나도 답이 없으면 다음 줄에도 물어봐서 먼저 온 답을 쓰기
     pool = ThreadPoolExecutor(len(tries))
@@ -178,7 +255,9 @@ def drop_memo(text):
         raise ValueError("답 없이 메모만 옴")
     return "", text
 
-# 5. 마지막 줄의 "출처: 1, 3"을 떼서 진짜 공지로 바꾸기
+# ==================== 5. 답 다듬고 검사하기 ====================
+
+# 마지막 줄의 "출처: 1, 3"을 떼서 진짜 공지로 바꾸기
 def split_sources(text, notices):
     used = []
     found = re.search(r"\n?[*\s]*출처\s*:\s*([^\n]*)$", text)
@@ -216,133 +295,98 @@ def drop_wrong(text, used, check):
     good = "\n".join(line for line in text.split("\n") if line not in bad)
     return good + "\n\n확인되지 않은 내용은 뺐어요. 자세한 것은 원문 공지에서 확인해 주세요."
 
-# 답을 저장하고 걸린 시간을 붙여서 돌려주기
-def save(key, result, start):
+# AI에게 묻고 (메모, 답, 쓴 공지)로 나누기
+def ask(p, text, tries=TRIES):
+    memo, text = ask_ai(text, p.rules, tries)
+    text, used = split_sources(text, p.notices)
+    return memo, tidy(mend(text, source_text(used or p.notices[:FULL], p.now) + p.question)), used
+
+# 검사하기: 틀린 곳이 있으면 한 번만 다시 쓰게 하고, 그래도 틀린 줄은 빼기
+def check_and_fix(p, memo, text, used, tell):
+    def check(text, used):
+        base = used or p.notices[:FULL]
+        return problems(text, source_text(base, p.now), [r for n in base for r in card_of(n)["rows"]], p.now, p.ask)
+    # 엉뚱한 말이 섞이거나 메모에 있는 시간이 빠진 것은 다시 쓰게만 하고, 줄을 빼지는 않기
+    def slips(text, used):
+        return strange(text, source_text(used or p.notices[:FULL], p.now), ALL_TEXT, p.question) + lost_times(memo, text)
+    wrong = check(text, used) + slips(text, used)
+    if not wrong:
+        return text, used
+    tell("날짜와 내용을 다시 확인하고 있어요...")
+    print("검사에 걸림:", " / ".join(wrong))
+    try:
+        _, text2, used2 = ask(p, p.fix_text(text, used, wrong), FIX_TRIES)
+        left = check(text2, used2) + slips(text2, used2)
+        print("다시 쓴 뒤:", " / ".join(left) or "문제 없음")
+        if len(left) < len(wrong):
+            text, used = text2, used2
+    except Exception as e:
+        print("다시 쓰기 실패:", type(e).__name__)
+    return drop_wrong(text, used, lambda line: check(line, used)), used
+
+# ==================== 6. 답 저장하기 ====================
+
+# 한 번 만든 답은 저장해 두고, 같은 날 똑같은 질문이 오면 다시 쓰기 (최대 500개)
+SAVED = {}
+DATA_MARK = hashlib.sha256()
+for name in ("data/data.json", "data/pieces.json", "data/cards.json"):
+    with open(name, "rb") as f:
+        DATA_MARK.update(f.read())
+DATA_MARK = DATA_MARK.hexdigest()[:12]
+
+def save(key, result):
     if len(SAVED) >= 500:
         SAVED.pop(next(iter(SAVED)))
     SAVED[key] = copy.deepcopy(result)
-    return {**result, "genTime": round(time.time() - start, 2)}
 
-# 6. 질문하면 답, 출처, 걸린 시간을 돌려주기
+# ==================== 7. 전체 순서 ====================
+
+# 질문하면 답, 출처, 걸린 시간을 돌려주기
 # before: 바로 앞 질문과 답 {"question", "answer", "sources"} (없으면 None)
 # tell: 지금 무엇을 하는지 화면에 알려 주는 함수 (없어도 돼)
 def answer(question, before=None, tell=lambda text: None):
-    start = time.time()
     now = now_kst()
-    today = day_text(now.strftime("%Y-%m-%d"))
-    key = (re.sub(r"[\W_]", "", question.lower()), today, DATA_MARK)
+    key = (re.sub(r"[\W_]", "", question.lower()), day_text(now.strftime("%Y-%m-%d")), DATA_MARK)
     if not before and key in SAVED:
-        return {**copy.deepcopy(SAVED[key]), "genTime": round(time.time() - start, 2)}
+        return copy.deepcopy(SAVED[key])
 
-    # 공지 고르기: 검색 결과 + 검색에 안 나왔지만 아직 할 일이 남은 공지
     tell("관련 공지를 찾고 있어요...")
-    urls = [s["url"] for s in before["sources"][:5]] if before else []
-    notices = search(question, k=FULL + MORE, before=urls)
-    days = asked_days(question, now)
-    wide = broad(question) or many(question)  # 여러 개를 찾는 질문인지
-    front = 0 if days and wide else FRONT  # 기간을 물으면 코드가 고른 일정이 있으니까 본문은 짧게
-    texts = [notice_text(i, shorten(n, i, question, front), now, i <= FULL + len(urls), wide) for i, n in enumerate(notices, start=1)]
-    others = more_rows(question, notices, now, days)
-    everything = notices + [n for n, rows, match in others]
-    # 여러 개를 찾는 질문이 아니면 날짜가 적혀 있어도 검색에 나온 공지만 보기 (예: "8월 6일에 반려됐는데 다시 신청돼?")
-    picked = rows_between(question, days, everything if wide else notices, card_of) if days else []
-    still = rows_open(question, everything, card_of, now)
-    # 검색에 안 나온 공지는 질문한 날짜에 맞거나 코드가 고른 것만. 지금 열려 있는 것을 모두 찾는 질문이면 다 보내기
-    if days or not many_open(question):
-        chosen = {n["id"] for n, r in picked + still}
-        others = [o for o in others if (wide and o[2]) or o[0]["id"] in chosen]
-    lines = [f"[공지 {i}] {n['title'].strip()} ({'외부' if card_of(n)['owner'] == '외부' else '우리 학교'})\n내용: {card_of(n).get('about', '')[:ABOUT]}\n" + "\n".join("일정: " + row_text(r, now) for r in rows)
-             for i, (n, rows, match) in enumerate(others, start=len(notices) + 1)]
-    notices = notices + [n for n, rows, match in others]
-    ask = f"오늘: {today} {now:%H:%M}\n[질문]\n{question}\n(질문이 반말이어도 한국어 답은 존댓말로 써)"
-    rules = RULES + MEMO
-    if before:
-        rules += TALK_RULES
-        ask = f"[앞 대화]\n학생: {before['question']}\n챗봇: {before['answer'][:1500]}\n\n{ask}"
-    # texts에는 검색에 나온 공지, 그 뒤에는 그 밖의 공지. 번호는 그대로 두고 필요한 것만 골라 붙일 수 있게 따로 두기
-    def join(texts, lines):
-        return f"{ask}\n\n" + "\n\n".join(texts) + "\n\n[그 밖에 날짜가 맞는 공지: 질문과 관련 있을 때만 써]\n" + "\n".join(lines)
-    # "입사 신청"처럼 이름만으로는 무엇인지 모르니까 공지 제목도 붙이기
-    def from_text(n):
-        return f" (공지 제목: {n['title'].strip()[:45]}{', 외부' if card_of(n)['owner'] == '외부' else ''})"
-    tail = ""
-    if picked:
-        tail += (f"\n\n[질문한 기간({days[0]} ~ {days[1]})에 시작하거나 끝나는 일정: 코드가 고른 것. 질문에 맞는 것은 빠뜨리지 말고, 같은 일정은 한 번만 써. 일정 이름만으로 무엇인지 모르면 어느 공지의 일정인지도 써]\n"
-                   + "\n".join(f"[공지 {notices.index(n) + 1}] {row_text(r, now)}{from_text(n)}" for n, r in picked))
-    if still:
-        fresh = any(r["kind"] == "신청" for n, r in still)
-        tail += ("\n\n[아직 할 일이 남은 공지: 코드가 고른 것. 질문에 맞는 것은 빠뜨리지 마. '새로 신청 가능'은 '지금 신청할 수 있는 것' 칸에, "
-                   "'제출만 남음'은 '신청은 끝나고 제출만 남은 것' 칸에 써. 없는 칸은 제목도 쓰지 마"
-                   + ("" if fresh else ". 지금 새로 신청할 수 있는 것은 없으니까, 첫 줄에 그렇게 먼저 말해") + "]\n"
-                   + "\n".join(f"[공지 {notices.index(n) + 1}] {'새로 신청 가능' if r['kind'] == '신청' else '제출만 남음'}: {row_text(r, now)}{from_text(n)}" for n, r in still))
-    tail += f"\n\n{ask}"
+    p = Prompt(question, before, now)
     tell("공지를 읽고 답을 쓰고 있어요...")
-    prompt = join(texts, lines) + tail
-    def ask_and_split(prompt, tries=TRIES):
-        memo, text = ask_ai(prompt, rules, tries)
-        text, used = split_sources(text, notices)
-        return memo, mend(text, source_text(used) + question), used
-    def source_text(used):
-        return "\n".join("\n".join([n["title"], n["date"], n["body"], n.get("image_text", ""), n.get("file_text", ""), card_text(n, now)]) for n in used or notices[:FULL])
-    memo, text, used = ask_and_split(prompt)
+    memo, text, used = ask(p, p.text)
     # 코드가 고른 일정이 있는데 첫 줄에서 없다고 하면, 더 생각하게 해서 한 번 더 묻기
-    if picked and re.search("없습니다|없어요|찾지 못했", text.split("\n")[0]):
+    if p.picked and re.search("없습니다|없어요|찾지 못했", text.split("\n")[0]):
         print("일정이 있는데 없다고 해서 다시 묻기")
         try:
-            memo, text, used = ask_and_split(prompt, FIX_TRIES)
+            memo, text, used = ask(p, p.text, FIX_TRIES)
         except Exception as e:
             print("다시 묻기 실패:", type(e).__name__)
-
-    # 7. 내보내기 전에 검사하기: 틀린 곳이 있으면 한 번만 다시 쓰게 하기
-    def check(text, used):
-        ground = source_text(used)
-        return problems(text, ground, [r for n in used or notices[:FULL] for r in card_of(n)["rows"]], now, ask)
-    # 엉뚱한 말이 섞이거나 메모에 있는 시간이 빠진 것은 다시 쓰게만 하고, 줄을 빼지는 않기
-    def slips(text, used):
-        return strange(text, source_text(used), ALL_TEXT, question) + lost_times(memo, text)
-    wrong = check(text, used) + slips(text, used)
-    if wrong:
-        tell("날짜와 내용을 다시 확인하고 있어요...")
-        print("검사에 걸림:", " / ".join(wrong))
-        # 고쳐 쓸 때는 필요한 공지만 보내기 (더 빠르고, 1분 한도도 덜 써)
-        every = texts + lines
-        keep = needed(text, {notices.index(n) for n in used}, every)
-        less = join([every[i] for i in keep if i < len(texts)], [every[i] for i in keep if i >= len(texts)]) + tail
-        fix = (f"{less}\n\n[네가 방금 쓴 답]\n{text}\n\n[검사에서 걸린 곳]\n- " + "\n- ".join(wrong)
-               + "\n\n공지를 다시 보고 걸린 곳을 고쳐서 답 전체를 새로 써. 답에 쓴 공지가 출처에서 빠졌으면 출처에 넣어. 검사 이야기는 하지 마.")
-        try:
-            memo2, text2, used2 = ask_and_split(fix, FIX_TRIES)
-            left = check(text2, used2) + slips(text2, used2)
-            print("다시 쓴 뒤:", " / ".join(left) or "문제 없음")
-            if len(left) < len(wrong):
-                text, used = text2, used2
-        except Exception as e:
-            print("다시 쓰기 실패:", type(e).__name__)
-        text = drop_wrong(text, used, lambda line: check(line, used))
+    text, used = check_and_fix(p, memo, text, used, tell)
 
     # 물은 기간의 일정이나 아직 할 일이 남은 공지가 답에서 빠졌으면 코드가 채우기
     if broad(question):
-        text, added = add_missing(text, picked, "이 기간에 있는 다른 일정이에요.", question, card_of, now)
+        text, added = add_missing(text, p.picked, "이 기간에 있는 다른 일정이에요.", question, card_of, now)
     else:
-        text, added = add_missing(text, still, "아직 일정이 남은 것은 이렇게 있어요. (신청은 끝나고 제출만 남은 것도 있을 수 있어요)", question, card_of, now)
-    used += [n for n in added if n not in used]
+        text, added = add_missing(text, p.still, "아직 일정이 남은 것은 이렇게 있어요. (신청은 끝나고 제출만 남은 것도 있을 수 있어요)", question, card_of, now)
+    used = list({n["id"]: n for n in used + added}.values())  # 같은 공지는 한 번만
 
     # 못 읽은 이미지가 있는 공지를 썼으면 알려 주기
     if any(n.get("image_missing") for n in used) and "이미지" not in text:
         text += "\n\n자세한 내용은 원문 공지의 이미지에 있어요. 아래 링크에서 확인해 주세요."
     result = {"answer": text, "sources": [{"title": n["title"], "url": n["url"]} for n in used]}
-    if before:
-        return {**result, "genTime": round(time.time() - start, 2)}
-    return save(key, result, start)
+    if not before:
+        save(key, result)
+    return result
 
-# 8. 직접 질문해 보기
+# 직접 질문해 보기
 if __name__ == "__main__":
     while True:
         question = input("\n질문 (끝내려면 엔터): ")
         if question == "":
             break
+        start = time.time()
         result = answer(question)
         print(result["answer"])
         for s in result["sources"]:
             print("-", s["title"], s["url"])
-        print("걸린 시간:", result["genTime"], "초")
+        print("걸린 시간:", round(time.time() - start, 2), "초")

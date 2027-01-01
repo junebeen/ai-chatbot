@@ -7,6 +7,11 @@ PEOPLE = ["명단", "대상자", "합격자", "미통과자", "미복학자"]
 def people_file(name):
     return any(word in name for word in PEOPLE)
 
+# 읽어 둔 첨부 글자에서 명단 파일만 빼기 (졸업자, 미복학자 명단처럼 학생 정보가 든 파일)
+def without_people(file_text):
+    parts = file_text.split("\n\n[첨부: ")
+    return "\n\n[첨부: ".join(p for p in parts if "명단" not in p.split("\n")[0])
+
 # 2. 서로 다른 학번(20으로 시작하는 10자리, *로 가린 것도)이 3개 이상이면 명단으로 보고 글을 통째로 빼기
 # (PDF는 학번과 이름이 다른 줄에 있을 때가 많아서, 학번 줄만 지우면 이름이 남아)
 STUDENT_ID = re.compile(r"(?<!\d)20[0-3]\d[\d*]{6}(?![\d*])")

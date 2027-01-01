@@ -26,7 +26,11 @@ with open("data/data.json", encoding="utf-8") as f:
 
 os.makedirs("data/file_text", exist_ok=True)
 MAX_SIZE = 20 * 1024 * 1024  # 20MB보다 큰 파일은 안 읽기
-MAX_SCANS = 10  # AI가 읽어야 하는 쪽이 이보다 많은 PDF는 안 읽기 (하루 사용량을 다 쓰지 않게)
+MAX_SCANS = 10  # AI가 읽어야 하는 쪽이 이보다 많은 PDF나 zip은 안 읽기 (하루 사용량을 다 쓰지 않게)
+MAX_ZIP_FILES = 30  # zip 안의 파일은 앞에서부터 이만큼만 읽기
+MAX_ZIP_TEXT = 30000  # zip 안의 파일 하나가 이보다 길면 안 읽기 (다른 학교 과목 전체 목록 같은 것)
+MAX_ZIP_ALL = 60000  # zip 하나에서 모두 이만큼까지만 읽기
+MAX_ZIP_SIZE = 50 * 1024 * 1024  # 풀었을 때 50MB보다 큰 zip은 안 읽기
 
 # 2. AI에게 두 번 읽히고, 숫자가 다르면 표시하기
 def read_ai(raw, kind, mime):
@@ -142,7 +146,57 @@ def read_xlsx(raw):
                 lines.append(" | ".join(cells))
     return "\n".join(lines), True
 
-# 7. 파일 종류마다 어떤 함수로 읽을지 정하기
+# 7. zip: 안에 든 파일을 하나씩 아래 READERS로 읽기 (컴퓨터에 풀지 않고 메모리에서만)
+def zip_name(info):  # 깨진 한글 이름 고치기
+    if info.flag_bits & 0x800:  # 이름이 이미 utf-8
+        return info.filename
+    try:
+        return info.filename.encode("cp437").decode("cp949")
+    except UnicodeError:
+        return info.filename
+
+def ai_pages(kind, raw):  # AI가 읽어야 하는 쪽이 몇 쪽인지
+    if kind in (".jpg", ".png"):
+        return 1
+    if kind == ".pdf":
+        return sum(not readable(page.extract_text()) for page in PdfReader(io.BytesIO(raw)).pages)
+    return 0
+
+def read_zip(raw):
+    box = zipfile.ZipFile(io.BytesIO(raw))
+    files = [f for f in box.infolist() if not f.is_dir()]
+    files.sort(key=lambda f: f.filename.lower().endswith(".xlsx"))  # 안내문을 먼저, 표는 나중에
+    files = files[:MAX_ZIP_FILES]
+    if sum(f.file_size for f in files) > MAX_ZIP_SIZE:
+        raise ValueError("zip을 풀면 너무 큼")
+    texts, same, used, letters = [], True, 0, 0
+    for f in files:
+        name = zip_name(f)
+        kind = os.path.splitext(name)[1].lower()
+        if people_file(name) or kind not in READERS or kind == ".zip":
+            print("zip 안에서 안 읽음:", "개인정보" if people_file(name) else name)
+            continue
+        try:
+            inside = box.read(f)
+            pages = ai_pages(kind, inside)
+            if used + pages > MAX_SCANS:
+                raise ValueError("AI가 읽을 쪽이 너무 많음")
+            used += pages
+            text, ok = READERS[kind](inside)
+        except Exception as e:
+            if try_later(e):  # AI가 잠깐 안 된 것이면 zip을 통째로 다음에 다시 읽기
+                raise
+            print("zip 안에서 실패:", name, "/", type(e).__name__, e)
+            continue
+        same = same and ok
+        if len(text) > MAX_ZIP_TEXT or letters + len(text) > MAX_ZIP_ALL:
+            print("zip 안에서 안 읽음: 너무 긺", name)
+        elif text:
+            letters += len(text)
+            texts.append("[첨부: " + name + "]\n" + text)  # 밖의 첨부와 같은 모양이라서 나눌 때도 따로 나뉨
+    return "\n\n".join(texts), same
+
+# 8. 파일 종류마다 어떤 함수로 읽을지 정하기
 READERS = {
     ".pdf": read_pdf,
     ".hwp": read_hwp,
@@ -150,11 +204,12 @@ READERS = {
     ".docx": read_xml,
     ".pptx": read_xml,
     ".xlsx": read_xlsx,
+    ".zip": read_zip,
     ".jpg": lambda raw: read_ai(raw, "image", "image/jpeg"),
     ".png": lambda raw: read_ai(raw, "image", "image/png"),
 }
 
-# 8. 첨부파일을 하나씩 읽어서 저장하기
+# 9. 첨부파일을 하나씩 읽어서 저장하기
 
 def text_path(file):
     return "data/file_text/" + os.path.splitext(file["url"].split("/")[-1])[0] + ".txt"
@@ -205,7 +260,7 @@ def main():
                     f.write(path + " / " + file["name"] + " / " + n["url"] + "\n")
             time.sleep(0.5)
 
-    # 9. 읽은 글자를 data.json에 합치기
+    # 10. 읽은 글자를 data.json에 합치기
     for n in todo:
         texts = []
         for file in n["files"]:

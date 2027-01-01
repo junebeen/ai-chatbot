@@ -9,6 +9,7 @@ import time
 from datetime import date
 from facts import facts_of
 from models import MAIN, BACKUP
+from privacy import without_people
 
 FILE = "data/cards.json"
 MODELS = [MAIN, BACKUP]  # 서버가 바쁘면 번갈아 묻기
@@ -28,8 +29,7 @@ RULES = """너는 대학교 공지를 카드로 정리하는 도우미야. 공�
 
 # 1. AI에게 보여 줄 글. 너무 긴 첨부는 뒤쪽에서 날짜가 있는 줄만 남기기
 def notice_text(n):
-    parts = n.get("file_text", "").split("\n\n[첨부: ")
-    files = "\n\n[첨부: ".join(p for p in parts if "명단" not in p.split("\n")[0])
+    files = without_people(n.get("file_text", ""))
     image = n.get("image_text", "")
     text = "\n".join([n["title"].strip(), "작성일: " + n["date"] + " / 부서: " + n["dept"], n["body"],
                       "[이미지 글자]\n" + image if image else "", files])

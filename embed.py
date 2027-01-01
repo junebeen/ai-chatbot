@@ -5,6 +5,7 @@ import time
 from dotenv import load_dotenv
 from google import genai
 from models import EMBED, EMBED_SIZE
+from privacy import without_people
 
 # 1. 키와 공지 불러오기
 load_dotenv()
@@ -73,9 +74,7 @@ if os.path.exists("data/pieces.json"):
 
 pieces = []
 for n in data:
-    # 졸업자, 미복학자 명단처럼 학생 정보가 든 파일은 챗봇에 안 넣기
-    parts = n.get("file_text", "").split("\n\n[첨부: ")
-    text = "\n\n[첨부: ".join(p for p in parts if "명단" not in p.split("\n")[0])
+    text = without_people(n.get("file_text", ""))
     for start in list(range(0, max(len(text) - 200, 1), STEP))[:MOST]:
         part = text[start:start + SIZE]
         if part.strip():

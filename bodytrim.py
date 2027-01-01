@@ -1,4 +1,3 @@
-import json
 from bs4 import BeautifulSoup #html에서 골라내는 도구
 from urllib.parse import urljoin, urlparse, parse_qs 
 
@@ -44,27 +43,3 @@ def read_page(html, url):
         "files": files,
         "has_image": len(content.select("img")) > 0,
     }
-
-# 3. 처음 한 번만: 저장해 둔 페이지 전부로 data.json 만들기
-# (다시 실행하면 이미지와 첨부 글자가 빠져. 새 공지는 update.py로 가져와)
-def main():
-    with open("data/notices.json", encoding="utf-8") as f:
-        notices = json.load(f)
-
-    result = []
-    seen = set()
-    for n in notices:
-        name = notice_id(n["url"])
-        if name in seen:
-            continue
-        seen.add(name)
-        with open("data/pages/" + name + ".html", encoding="utf-8") as f:
-            result.append(read_page(f.read(), n["url"]))
-
-    with open("data/data.json", "w", encoding="utf-8") as f:
-        json.dump(result, f, ensure_ascii=False, indent=2)
-    print("총", len(result), "개 저장 완료")
-    print("본문이 빈 공지:", sum(r["body"] == "" for r in result), "개")
-
-if __name__ == "__main__":
-    main()
