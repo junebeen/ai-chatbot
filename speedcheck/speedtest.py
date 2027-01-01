@@ -3,7 +3,7 @@
   A = medium, B = low, C = minimal, D = low + 메모 (검사에 걸려 다시 쓸 때는 셋 다 medium)
 .env는 코드 폴더에 있는 것을 챗봇 코드가 스스로 읽는다. 키는 출력하지 않는다.
 이미 결과 파일에 있는 (질문, 실험)은 건너뛰므로 끊기면 같은 명령으로 이어서 하면 된다."""
-import argparse, contextlib, io, json, os, sys, threading, time
+import argparse, contextlib, io, json, os, re, sys, threading, time
 p = argparse.ArgumentParser()
 p.add_argument("code"); p.add_argument("out"); p.add_argument("variants"); p.add_argument("types")
 p.add_argument("--vectors"); p.add_argument("--ids", default=""); p.add_argument("--questions", default="questions.json"); p.add_argument("--max", type=int, default=110); p.add_argument("--limit", type=int, default=99)
@@ -17,7 +17,8 @@ if a.fake:
     os.environ["GEMINI_API_KEY"] = "fake"
 import answer as bot, search as finder
 
-LEVEL = {"A": "medium", "B": "low", "C": "minimal", "D": "low", "E": "low", "F": "low", "G": "medium"}  # D = low + 답 앞에 메모 쓰기
+LEVEL = {"A": "medium", "B": "low", "C": "minimal", "D": "low", "E": "low", "F": "low", "G": "medium", "H": "low", "I": "low", "J": "low"}  # D = low + 답 앞에 메모 쓰기
+MODEL = {"H": "gemini-4-hydrogen", "I": "gemini-3.8-flash", "J": "gemini-3.6-flash"}  # 첫 답만 더 똑똑한 모델에게 묻기 (한 번만, 다른 모델로 넘어가지 않음)
 MEMO = bot.MEMO
 FIX = list(bot.TRIES)  # 다시 쓰기는 원래대로 medium
 calls, lock, step = [], threading.Lock(), {}
@@ -39,7 +40,7 @@ def ask_once(prompt, rules, model, level, seconds):
         row["raw"] = r.output_text.strip()
         return bot.drop_memo(row["raw"])
     except Exception as e:
-        row.update(sec=round(time.time() - t, 2), error=type(e).__name__, why=str(getattr(e, "status_code", "")) or str(getattr(e, "code", "")))
+        row.update(sec=round(time.time() - t, 2), error=type(e).__name__, why=str(getattr(e, "status_code", "")) or str(getattr(e, "code", "")), limit=re.findall(r"[^.\n]{0,80}(?:per ?day|per ?minute)[^.\n]{0,60}", str(e), re.I)[:2])
         raise
 bot.ask_once = ask_once
 
@@ -75,7 +76,9 @@ for i, q in enumerate(qs):
             sys.exit(f"호출 {used}번: 정한 수를 다 써서 멈춤")
         bot.SAVED.clear(); calls, log = [], io.StringIO(); step.clear()
         now_tries = [(m, LEVEL[v] if n < 2 else lv, s) for n, (m, lv, s) in enumerate(FIX)]
-        bot.MEMO = MEMO if v in "DEFG" else ""
+        if v in MODEL:
+            now_tries = [(MODEL[v], LEVEL[v], 40)]
+        bot.MEMO = MEMO if v in "DEFGHIJ" else ""
         heat = v  # E, F = D와 같고 temperature만 0, 0.5 (엉뚱한 낱말이 줄어드는지)
         row, t = {"id": q["id"], "type": q["type"], "v": v, "question": q["question"], "at": time.strftime("%H:%M:%S")}, time.time()
         try:
