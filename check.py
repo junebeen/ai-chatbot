@@ -30,7 +30,10 @@ UNIT = r"(?<=\d)\s*(?:원|점|학점|학기|과목|개월|개|회|명|인|팀|�
 def computed_money(text, known):
     text = re.sub(r"(\d[\d,]*(?:\.\d+)?)\s*만\s*(?:원|(?=\s*[-+x×X*/=)]))", lambda m: str(round(float(m[1].replace(",", "")) * 10000)), whole_won(plain(text)))
     percent = {round(k * int(p) / 100) for k in known for p in re.findall(r"(?<![\d.])(\d{1,2})\s*%", text)}  # "10% 추가 지원 10,000원"처럼 식 없이 쓴 비율
-    known = known | percent
+    counts = {(int(n), unit) for n, unit in re.findall(r"(?<![\d.])(\d{1,3})\s*(학점|시간|명|회|개월|일)", text)}
+    units = {price * n for unit, price in re.findall(r"1\s*(학점|시간|명|회|개월|일)당\s*(\d[\d,]*)\s*원?", text.replace("1인당", "1명당"))
+             for price in [int(price.replace(",", ""))] if price in known for n, same in counts if same == unit}  # "1학점당 90,000원 -> 3학점 270,000원"처럼 곱한 식 없이 쓴 것
+    known = known | percent | units
     text = re.sub(r"(?<=[-+(])\s*\d{1,2}\s*%\s*[가-힣][가-힣 ]*(?=\d)", " ", text)
     text = re.sub(r"(\d+(?:\.\d+)?)\s*%", lambda m: f"{float(m[1]) / 100:g}", re.sub(r"(?<=\d),(?=\d{3})|[*]{2}", "", text))
     text = re.sub(rf"({TIMES}) / (\d)", r"\1/\2", re.sub(r"(?<=[\d원]) / (?=\d{1,3}\s*(?:명|팀)?\s*=)", "/", text)).replace(" / ", " ; ")  # "x 2 / 3"과 "500,000원 / 5 ="은 나누기, 그 밖의 " / "는 메모의 구분선
@@ -49,7 +52,7 @@ def computed_money(text, known):
                 found.add(round(eval(sum_, {"__builtins__": {}})))  # SUM에 맞는 숫자와 + - * / ( )만 들어와
             except (SyntaxError, TypeError, ZeroDivisionError, OverflowError):
                 pass
-    return found | percent
+    return found | percent | units
 
 # 질문의 날짜(오늘도)에 공지나 질문의 기간을 더하거나 뺀 날짜 모으기 ("3월 10일에 검사" + "4주 후" = 4월 7일)
 def computed_dates(asked, ground, now):

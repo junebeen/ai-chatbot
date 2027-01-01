@@ -59,8 +59,9 @@ def chosen_only(text):
         return re.sub(r"□[^▣■☑□|\n]*", "", line)
     return re.sub(r"(?m)^(?=.*[▣☑])(?=.*□).*$", fix, text)
 
-# 모든 질문에 똑같이: 앞의 8개 공지는 전부, 그다음 22개는 카드만 보여 주기
-FULL, MORE = 8, 22
+# 검색한 공지 30개 중에서 앞의 5개는 전부, 나머지는 카드만 보여 주기. 여러 개를 찾는 질문이면 앞의 8개까지 전부
+# (질문 200개로 재 보니 정답 공지가 5등 안에 192개, 8등 안에 197개. 적게 보여 줄수록 AI가 덜 헷갈리고 빨라)
+FOUND, FULL, FULL_WIDE = 30, 5, 8
 ABOUT = 70  # 검색에 안 나온 공지의 내용 소개는 70글자까지만
 
 # 공지마다 미리 만들어 둔 카드 (cards.py가 만들어)
@@ -153,11 +154,11 @@ class Prompt:
     def pick(self):
         question, now = self.question, self.now
         urls = [s["url"] for s in self.before["sources"][:5]] if self.before else []
-        notices = search(question, k=FULL + MORE, before=urls)
+        notices = search(question, k=FOUND, before=urls)
         self.days = days = asked_days(question, now)
         self.wide = wide = broad(question) or many(question)  # 여러 개를 찾는 질문인지
         front = 0 if days and wide else FRONT  # 기간을 물으면 코드가 고른 일정이 있으니까 본문은 짧게
-        self.full = FULL + len(urls)  # 본문까지 보여 주는 공지 수
+        self.full = (FULL_WIDE if wide else FULL) + len(urls)  # 본문까지 보여 주는 공지 수
         self.texts = [notice_text(i, shorten(n, i, question, front), now, i <= self.full, wide) for i, n in enumerate(notices, start=1)]
         others = more_rows(question, notices, now, days)
         everything = notices + [n for n, rows, match in others]
@@ -323,16 +324,16 @@ def drop_wrong(text, used, check):
 def ask(p, text, tries=TRIES):
     memo, text = ask_ai(text, p.rules, tries)
     text, used = split_sources(text, p.notices)
-    return memo, tidy(mend(text, source_text(used or p.notices[:FULL], p.now) + p.question)), used
+    return memo, tidy(mend(text, source_text(used or p.notices[:p.full], p.now) + p.question)), used
 
 # 검사하기: 틀린 곳이 있으면 한 번만 다시 쓰게 하고, 그래도 틀린 줄은 빼기
 def check_and_fix(p, memo, text, used, tell):
     def check(text, used, whole):
-        base = used or p.notices[:FULL]
+        base = used or p.notices[:p.full]
         return problems(text, source_text(base, p.now), [r for n in base for r in card_of(n)["rows"]], p.now, p.ask, whole)
     # 엉뚱한 말이 섞이거나 메모에 있는 시간이 빠진 것은 다시 쓰게만 하고, 줄을 빼지는 않기
     def slips(text, used):
-        return strange(text, source_text(used or p.notices[:FULL], p.now), ALL_TEXT, p.question) + lost_times(memo, text)
+        return strange(text, source_text(used or p.notices[:p.full], p.now), ALL_TEXT, p.question) + lost_times(memo, text)
     whole = memo + "\n" + text
     wrong = check(text, used, whole) + slips(text, used)
     if not wrong:
