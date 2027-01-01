@@ -3,6 +3,7 @@
 #   2. 이어서 물어보기: 답 아래에 다음 질문 버튼
 #   3. 예상 질문: 글자를 치는 동안 질문 칸 위에 2~3개 보여 주기
 import re
+from datetime import date, timedelta
 import streamlit as st
 from facts import asked_days, group, status
 from shorten import many
@@ -96,7 +97,7 @@ def follow_ups(question, text, sources, notices, card_of):
                and (key == "문의" or re.search(key, body))]
     return {"text": "이어서 물어보기", "options": options[:3], "first": False} if options else None
 
-# ---------- 3. 예상 질문: 공지 제목에 있는 주제만 ----------
+# ---------- 3. 예상 질문: 공지에 있는 주제와 이름만 ----------
 TOPICS = ["휴학", "복학", "재입학", "전과", "복수전공", "융합전공", "마이크로디그리", "학기재수", "초과학기", "조기졸업", "졸업인증제", "졸업", "수강신청", "수강지도상담", "계절학기", "학점교류",
           "장학금", "등록금", "생활관", "기숙사", "교환학생", "어학연수", "글로벌 캠프", "동아리", "공모전", "멘토링", "사물함", "학생증", "예비군", "영어회화", "스피치 클리닉", "현장실습", "강의평가", "성적"]
 NOT_APPLY = {"성적": "성적 확인", "강의평가": "강의평가", "예비군": "예비군 훈련", "등록금": "등록금 분할납부", "졸업": "졸업"}  # 신청하는 일이 아닌 주제는 이 이름으로
@@ -115,7 +116,28 @@ def suggestions(notices, card_of):
         kinds = {r["kind"] for n in about for r in card_of(n)["rows"] if r["actor"] in ("", "학생")}
         name = topic if topic.endswith("신청") or "신청" not in kinds else topic + " 신청"
         found += [f"{name} 언제부터 할 수 있어?", f"{name} 언제까지야?", f"{name} 어떻게 해?", f"{name} 누가 할 수 있어?"] if "신청" in kinds else [f"{topic} 일정이 언제야?", f"{topic} 방법 알려줘"]
-    return found + GENERAL
+    for major in majors(notices):
+        found += [f"{major} 신청 언제까지야?", f"{major} 신청 어떻게 해?", f"{major} 신청 누가 할 수 있어?"]
+    return found + GENERAL + [f"{name} 신청 기간이랑 방법 알려줘" for name in programs(notices, card_of)]
+
+# 융합전공 공지 본문에 나오는 전공 이름: "반도체융합전공", "자율주행융합전공"...
+def majors(notices):
+    text = " ".join(n["body"] + n.get("image_text", "") + n.get("file_text", "") for n in notices if "융합전공" in n["title"])
+    names = dict.fromkeys(re.findall(r"(?<![가-힣A-Za-z·])[가-힣A-Za-z·]{2,12}융합전공(?![가-힣]*과목)", text))
+    return [name for name in names if not re.search("대학|연계|복수|부전공|소속", name)]
+
+# 학생이 신청하는 공지의 이름: "충남학사관 입사생", "KAU 프런티어 프로그램"... (최근 공지부터, 반년 안의 것만)
+def programs(notices, card_of):
+    names = {}
+    oldest = str(date.fromisoformat(max(n["date"] for n in notices)) - timedelta(days=180))
+    for n in sorted(notices, key=lambda n: n["date"], reverse=True):
+        if n["date"] < oldest:
+            break
+        if any(r["kind"] == "신청" and r["actor"] in ("", "학생") for r in card_of(n)["rows"]):
+            name = re.sub(r"\s*(?:(?:참여자|참가자|참가|참여|수강생|교육생|멘토/멘티)?\s*(?:모집|신청|접수)|참여자|참가자|참가|참여|실시)$", "", re.sub(r"^(?:\d|20\d\d)\.? (?=\D)", "", title_name(n["title"])))
+            if 3 <= len(name) <= 40 and name not in TOPICS and not re.search("명단|신고|폐강|조사|강의평가|연장|변경|등록금|성적|시행|마감|까지|홍보| 및$|[-_]|[)]$", name):
+                names.setdefault(name.replace(" ", ""), name)
+    return list(names.values())
 
 # 치고 있는 글자는 파이썬이 알 수 없어서, 이 부분만 브라우저에서 도는 자바스크립트로 만들었어
 JS = """
@@ -131,16 +153,22 @@ export default function({ data, parentElement, setTriggerValue }) {
     const box = document.querySelector('[data-testid="stChatInput"]');
     const input = box && box.querySelector('textarea');
     if (!input) return;
-    const match = (typed, onlyStart) => {
-      const all = plain(typed), words = typed.split(/\\s+/).map(plain).filter(Boolean);
+    // 앞에서부터 치니까, 친 글자로 시작하는 질문이 먼저. 그다음은 낱말의 앞부분이 맞는 질문 ("창업동" → "학부생 창업동아리...")
+    const match = (typed) => {
+      const all = plain(typed), words = typed.toLowerCase().split(/\\s+/).filter(Boolean);
       if (!all) return [];
-      const found = data.questions.filter((q) => plain(q) !== all && (onlyStart ? plain(q).startsWith(all) : words.every((w) => plain(q).includes(w))));
-      found.sort((a, b) => plain(b).startsWith(all) - plain(a).startsWith(all));  // 친 글자로 시작하는 것부터
-      return found.slice(0, 3);
+      const others = data.questions.filter((q) => plain(q) !== all);
+      const front = others.filter((q) => plain(q).startsWith(all));
+      const inside = all.length < 2 ? [] : others.filter((q) => !front.includes(q) && words.every((w) => q.toLowerCase().split(' ').some((part) => part.startsWith(w))));
+      return [...front, ...inside].slice(0, 3);
     };
     const typed = input.value.trim();
-    let found = match(typed, typed.length < 2);  // 한 글자는 그 글자로 시작하는 것만 ("토"에 "멘토링"이 나오지 않게)
-    if (!found.length && typed.length > 1) found = match(typed.slice(0, -1), true);  // 한글은 "휴하"처럼 덜 친 글자가 있어서 마지막 글자를 빼고 한 번 더
+    let found = match(typed);
+    if (!found.length && typed.length > 1) found = match(typed.slice(0, -1));  // 한글은 "휴하"처럼 덜 친 글자가 있어서 마지막 글자를 빼고 한 번 더
+    if (!found.length) {  // "휴학은 혹시"처럼 길게 쳤으면 그 안에 든 주제의 질문 보여 주기 (긴 이름부터)
+      const topic = data.topics.filter((name) => plain(typed).includes(plain(name))).sort((a, b) => b.length - a.length)[0];
+      if (topic) found = match(topic);
+    }
     list.replaceChildren(...found.map((q) => {
       const row = document.createElement('div');
       row.textContent = q;
@@ -186,6 +214,6 @@ export default function({ data, parentElement, setTriggerValue }) {
 def suggest(questions):
     try:
         show = st.components.v2.component("suggest", js=JS)
-        return show(data={"questions": questions}, key="suggest", on_picked_change=lambda: None).picked
+        return show(data={"questions": questions, "topics": TOPICS}, key="suggest", on_picked_change=lambda: None).picked
     except Exception as e:
         print("예상 질문 실패:", type(e).__name__, e)
