@@ -3,6 +3,7 @@
 import os, subprocess, sys
 here = os.path.dirname(os.path.abspath(__file__))
 keys = [l.split("=", 1)[1].strip().strip("\"'") for l in open(sys.argv[1], encoding="utf-8-sig") if l.strip().startswith("GEMINI_API_KEY")]
-print("키 줄 수:", len(keys), "- 첫 번째 것을 써요")
-env = {**os.environ, "GEMINI_API_KEY": keys[0], "PYTHONUTF8": "1", "PYTHONIOENCODING": "utf-8"}
+which = int(os.environ.get("KEY_LINE", "1"))  # 몇 번째 키 줄을 쓸지 (1 = 사이트 주인, 2 = 팀원)
+print("키 줄 수:", len(keys), "-", which, "번째 것을 써요")
+env = {**os.environ, "GEMINI_API_KEY": keys[which - 1], "PYTHONUTF8": "1", "PYTHONIOENCODING": "utf-8"}
 sys.exit(subprocess.run([sys.executable, os.path.join(here, "speedtest.py"), *sys.argv[2:]], env=env).returncode)
