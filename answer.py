@@ -37,6 +37,9 @@ with open("data/cards.json", encoding="utf-8") as f:
 def card_of(n):
     return CARDS.get(n["id"], {"owner": "", "host": "", "who": "", "rows": []})
 
+# 모든 공지의 글 (답에 엉뚱한 낱말이 섞였는지 볼 때 써)
+ALL_TEXT = "\n".join(" ".join([n["title"], n["dept"], n["body"], n.get("image_text", ""), n.get("file_text", "")] + [f["name"] for f in n["files"]]) for n in data).lower()
+
 # 한 번 만든 답은 저장해 두고, 같은 날 똑같은 질문이 오면 다시 쓰기 (최대 500개)
 SAVED = {}
 DATA_MARK = hashlib.sha256()
@@ -65,7 +68,7 @@ MEMO = """
 - 답을 쓰기 전에 먼저 "[메모]"라고 쓰고 근거를 짧게 정리해. 그다음 줄에 "[답]"이라고 쓰고, 그 아래에 답과 출처를 써. 메모는 문장 말고 낱말로만 짧게 써.
   1) 질문에서 물은 것을 하나씩 나누고, 물은 것마다 근거가 적힌 공지 번호와 거기 적힌 조건, 날짜, 시간, 금액을 그대로 옮겨 적어. 답에도 시간까지 빠뜨리지 말고 써.
   2) 점수, 학기, 학번처럼 조건을 비교해야 하면 "나머지는 안 됨"처럼 묶지 말고, 되는 후보를 표의 처음부터 끝까지 하나씩 맞춰 보고 "이름: 기준 700, 됨"처럼 적어. 금액을 물으면 계산식도 써.
-  3) 여러 개를 찾는 질문이면 [그 밖에 날짜가 맞는 공지]와 코드가 고른 일정까지 끝까지 보고, 맞는 것의 번호와 이름을 빠짐없이 적어. "내야 하는 것"에는 돈뿐 아니라 서류 제출과 신청도 들어가."""
+  3) 여러 개를 찾는 질문이면 [그 밖에 날짜가 맞는 공지]와 코드가 고른 일정까지 끝까지 보고, 맞는 것의 번호와 이름을 빠짐없이 적어. 지금이라고 묻지 않았으면 마감된 것도 "마감"이라고 표시해서 넣어. "내야 하는 것"에는 돈뿐 아니라 서류 제출과 신청도 들어가."""
 
 # 앞 대화가 있을 때만 더 붙이는 규칙
 TALK_RULES = """
@@ -259,16 +262,19 @@ def answer(question, before=None, tell=lambda text: None):
     # texts에는 검색에 나온 공지, 그 뒤에는 그 밖의 공지. 번호는 그대로 두고 필요한 것만 골라 붙일 수 있게 따로 두기
     def join(texts, lines):
         return f"{ask}\n\n" + "\n\n".join(texts) + "\n\n[그 밖에 날짜가 맞는 공지: 질문과 관련 있을 때만 써]\n" + "\n".join(lines)
+    # "입사 신청"처럼 이름만으로는 무엇인지 모르니까 공지 제목도 붙이기
+    def from_text(n):
+        return f" (공지 제목: {n['title'].strip()[:45]}{', 외부' if card_of(n)['owner'] == '외부' else ''})"
     tail = ""
     if picked:
-        tail += (f"\n\n[질문한 기간({days[0]} ~ {days[1]})에 시작하거나 끝나는 일정: 코드가 고른 것. 질문에 맞는 것은 빠뜨리지 말고, 같은 일정은 한 번만 써]\n"
-                   + "\n".join(f"[공지 {notices.index(n) + 1}] {row_text(r, now)}" for n, r in picked))
+        tail += (f"\n\n[질문한 기간({days[0]} ~ {days[1]})에 시작하거나 끝나는 일정: 코드가 고른 것. 질문에 맞는 것은 빠뜨리지 말고, 같은 일정은 한 번만 써. 일정 이름만으로 무엇인지 모르면 어느 공지의 일정인지도 써]\n"
+                   + "\n".join(f"[공지 {notices.index(n) + 1}] {row_text(r, now)}{from_text(n)}" for n, r in picked))
     if still:
         fresh = any(r["kind"] == "신청" for n, r in still)
         tail += ("\n\n[아직 할 일이 남은 공지: 코드가 고른 것. 질문에 맞는 것은 빠뜨리지 마. '새로 신청 가능'은 '지금 신청할 수 있는 것' 칸에, "
                    "'제출만 남음'은 '신청은 끝나고 제출만 남은 것' 칸에 써. 없는 칸은 제목도 쓰지 마"
                    + ("" if fresh else ". 지금 새로 신청할 수 있는 것은 없으니까, 첫 줄에 그렇게 먼저 말해") + "]\n"
-                   + "\n".join(f"[공지 {notices.index(n) + 1}] {'새로 신청 가능' if r['kind'] == '신청' else '제출만 남음'}: {row_text(r, now)}" for n, r in still))
+                   + "\n".join(f"[공지 {notices.index(n) + 1}] {'새로 신청 가능' if r['kind'] == '신청' else '제출만 남음'}: {row_text(r, now)}{from_text(n)}" for n, r in still))
     tail += f"\n\n{ask}"
     tell("공지를 읽고 답을 쓰고 있어요...")
     prompt = join(texts, lines) + tail
@@ -290,9 +296,11 @@ def answer(question, before=None, tell=lambda text: None):
     # 7. 내보내기 전에 검사하기: 틀린 곳이 있으면 한 번만 다시 쓰게 하기
     def check(text, used):
         ground = source_text(used)
-        return problems(text, ground, [r for n in used or notices[:FULL] for r in card_of(n)["rows"]], now, ask) + strange(text, ground + ask)
-    # 메모에는 있는데 답에서 빠진 시간은 내용이 틀린 것은 아니라서, 다시 쓰게만 하고 줄을 빼지는 않기
-    wrong = check(text, used) + lost_times(memo, text)
+        return problems(text, ground, [r for n in used or notices[:FULL] for r in card_of(n)["rows"]], now, ask)
+    # 엉뚱한 말이 섞이거나 메모에 있는 시간이 빠진 것은 다시 쓰게만 하고, 줄을 빼지는 않기
+    def slips(text, used):
+        return strange(text, source_text(used), ALL_TEXT, question) + lost_times(memo, text)
+    wrong = check(text, used) + slips(text, used)
     if wrong:
         tell("날짜와 내용을 다시 확인하고 있어요...")
         print("검사에 걸림:", " / ".join(wrong))
@@ -304,7 +312,7 @@ def answer(question, before=None, tell=lambda text: None):
                + "\n\n공지를 다시 보고 걸린 곳을 고쳐서 답 전체를 새로 써. 답에 쓴 공지가 출처에서 빠졌으면 출처에 넣어. 검사 이야기는 하지 마.")
         try:
             memo2, text2, used2 = ask_and_split(fix, FIX_TRIES)
-            left = check(text2, used2) + lost_times(memo, text2)
+            left = check(text2, used2) + slips(text2, used2)
             print("다시 쓴 뒤:", " / ".join(left) or "문제 없음")
             if len(left) < len(wrong):
                 text, used = text2, used2
