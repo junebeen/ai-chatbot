@@ -102,7 +102,9 @@ def asked_days(question, now):
                 first, last = (date.fromisoformat(d) for d in days)
                 days = str(first - timedelta(days=3)), str(last + timedelta(days=3))
             return days
-        month = re.search(r"(?<![\d.])(1[0-2]|[1-9])\s*월(?!요일)", question)  # "1월 일정"은 그 달 전체
+        # "1월 일정"은 그 달 전체. "2월 졸업인데 1월에 내야 할"처럼 달이 여러 개면 할 일 바로 앞의 달로 보기
+        month = (re.search(r"(?<![\d.])(1[0-2]|[1-9])\s*월\s*(?:초|중순|말)?\s*(?:에|까지|중에)?\s*(?:내야|제출|마감|끝나|시작|일정)", question)
+                 or re.search(r"(?<![\d.])(1[0-2]|[1-9])\s*월(?!요일)", question))
         if month and re.search("일정|마감|시작|끝나|내야|제출할|월 ?(?:초|중순|말(?!고))", question):
             m = int(month.group(1))
             y = min((now.year - 1, now.year, now.year + 1), key=lambda y: abs((date(y, m, 15) - today).days))
