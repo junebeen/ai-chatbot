@@ -43,5 +43,13 @@
  ],
  "notice_10202": [
   "1번째 그림: UnidentifiedImageError"
+ ],
+ "notice_10764": [
+  "1번째 그림: BadRequestError 400"
+ ],
+ "notice_10634": [
+  "1번째 그림: Error",
+  "2번째 그림: BadRequestError 400",
+  "3번째 그림: BadRequestError 400"
  ]
 }
