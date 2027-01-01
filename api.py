@@ -1,3 +1,4 @@
+import time
 from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel, Field
@@ -17,11 +18,19 @@ def home():
     return {"status": "ok"}
 
 # 4. 질문을 받으면 답을 돌려주는 주소
+# 모양은 OT 자료에 나온 그대로: sources는 공지 주소만 담은 목록, gen_time은 1000분의 1초(ms)
+@app.post("/api/chat")
 @app.post("/ask")
 def ask(order: Order):
+    start = time.time()
     for i in range(2):  # 실패하면 한 번만 더 해보기
         try:
-            return answer(order.question)
+            result = answer(order.question)
+            return {
+                "answer": result["answer"],
+                "sources": [s["url"] for s in result["sources"]],
+                "gen_time": round((time.time() - start) * 1000),
+            }
         except Exception as e:
             print("답변 실패:", type(e).__name__)
     # 답을 못 만들었으면 답인 척하지 말고 오류라고 정확히 알려주기
