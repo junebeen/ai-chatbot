@@ -17,6 +17,10 @@ def wrong_owner(question, card):
 def broad(question):
     return not re.sub(COMMON, "", question)
 
+# 학생이 챙겨 볼 일정인지: 학생이 하는 일이거나, 학교가 알려 주는 결과 발표
+def for_student(r):
+    return r["actor"] in ("", "학생") or (r["actor"] == "학교" and (r["kind"] == "발표" or bool(re.search("발표|결과|통보", r["what"]))))
+
 # 1. 물은 기간에 시작하거나 끝나는 일정 고르기: [(공지, 일정)]
 # ("마감"이나 "까지"를 물으면 끝나는 것만, "시작"을 물으면 시작하는 것만. 수업 기간은 수업을 물을 때만)
 def rows_between(question, days, notices, card_of):
@@ -27,9 +31,11 @@ def rows_between(question, days, notices, card_of):
         for r in card_of(n)["rows"]:
             inside = any(r[name] and days[0] <= r[name] <= days[1] for name in names)
             lesson = r["kind"] == "수업" and not re.search("수업|강의|계절", question)
-            if inside and not lesson and r["actor"] in ("", "학생"):
+            if inside and not lesson and for_student(r):
                 found.append((n, r))
-    return sorted(found, key=lambda x: x[1]["end"] or x[1]["start"])[:60]
+    # 60개가 넘으면 우리 학교 일, 학생이 직접 하는 일, 마감이 있는 일부터 남기고 날짜대로 쓰기
+    found.sort(key=lambda x: (card_of(x[0])["owner"] == "외부", x[1]["actor"] == "학교", x[1]["kind"] not in TODO))
+    return sorted(found[:60], key=lambda x: x[1]["end"] or x[1]["start"])
 
 # 2. "지금 공모전 뭐 있어?"처럼 물으면, 제목에 그 주제가 있고 아직 할 일이 남은 공지 고르기
 def rows_open(question, notices, card_of, now):
@@ -52,7 +58,7 @@ def pairs(text):
 
 # 이름이 많이(60% 넘게) 겹치는지. "공과대학 융합전공"과 "AI융합대학 융합전공"은 다른 것으로 봐야 해서 절반보다 높게 잡았어
 def same_name(name, text):
-    name = re.sub(r"20\d\d학년도|학부생|재학생|신청|제출|접수|안내|기간", "", name) or name
+    name = re.sub(r"20\d\d학년도|\d학기|학부생|재학생|신청|제출|접수|안내|기간|승인자|결과|발표|통보", "", name) or name
     return len(pairs(name) & pairs(text)) > len(pairs(name)) * 0.6
 
 # 3. 이 일정이 답에 이미 있는지: 같은 날짜가 있는 줄에 일정 이름이 많이 겹치면 있는 것으로 보기
