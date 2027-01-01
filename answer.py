@@ -262,16 +262,19 @@ def answer(question, before=None, tell=lambda text: None):
     # texts에는 검색에 나온 공지, 그 뒤에는 그 밖의 공지. 번호는 그대로 두고 필요한 것만 골라 붙일 수 있게 따로 두기
     def join(texts, lines):
         return f"{ask}\n\n" + "\n\n".join(texts) + "\n\n[그 밖에 날짜가 맞는 공지: 질문과 관련 있을 때만 써]\n" + "\n".join(lines)
+    # "입사 신청"처럼 이름만으로는 무엇인지 모르니까 공지 제목도 붙이기
+    def from_text(n):
+        return f" (공지 제목: {n['title'].strip()[:45]}{', 외부' if card_of(n)['owner'] == '외부' else ''})"
     tail = ""
     if picked:
-        tail += (f"\n\n[질문한 기간({days[0]} ~ {days[1]})에 시작하거나 끝나는 일정: 코드가 고른 것. 질문에 맞는 것은 빠뜨리지 말고, 같은 일정은 한 번만 써]\n"
-                   + "\n".join(f"[공지 {notices.index(n) + 1}] {row_text(r, now)}" for n, r in picked))
+        tail += (f"\n\n[질문한 기간({days[0]} ~ {days[1]})에 시작하거나 끝나는 일정: 코드가 고른 것. 질문에 맞는 것은 빠뜨리지 말고, 같은 일정은 한 번만 써. 일정 이름만으로 무엇인지 모르면 어느 공지의 일정인지도 써]\n"
+                   + "\n".join(f"[공지 {notices.index(n) + 1}] {row_text(r, now)}{from_text(n)}" for n, r in picked))
     if still:
         fresh = any(r["kind"] == "신청" for n, r in still)
         tail += ("\n\n[아직 할 일이 남은 공지: 코드가 고른 것. 질문에 맞는 것은 빠뜨리지 마. '새로 신청 가능'은 '지금 신청할 수 있는 것' 칸에, "
                    "'제출만 남음'은 '신청은 끝나고 제출만 남은 것' 칸에 써. 없는 칸은 제목도 쓰지 마"
                    + ("" if fresh else ". 지금 새로 신청할 수 있는 것은 없으니까, 첫 줄에 그렇게 먼저 말해") + "]\n"
-                   + "\n".join(f"[공지 {notices.index(n) + 1}] {'새로 신청 가능' if r['kind'] == '신청' else '제출만 남음'}: {row_text(r, now)}" for n, r in still))
+                   + "\n".join(f"[공지 {notices.index(n) + 1}] {'새로 신청 가능' if r['kind'] == '신청' else '제출만 남음'}: {row_text(r, now)}{from_text(n)}" for n, r in still))
     tail += f"\n\n{ask}"
     tell("공지를 읽고 답을 쓰고 있어요...")
     prompt = join(texts, lines) + tail
