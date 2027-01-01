@@ -63,6 +63,12 @@ def wrong(row, facts, written):
             return "공지에 없는 시간: " + row[name]
     return ""
 
+# 시험일이나 발표일처럼 하루짜리인데 AI가 끝나는 날을 비워 뒀으면 채우기 (비어 있으면 답에 "10월 12일부터"라고 쓰게 돼)
+def one_day(row):
+    if row["start"] and not row["end"] and row["kind"] not in ("신청", "제출", "납부") and not re.search("[~～∼]|부터|이후", row["quote"]):
+        row["end"] = row["start"]
+    return row
+
 ROW = ["what", "kind", "actor", "start", "start_time", "end", "end_time", "quote"]
 
 # 3. AI가 준 카드를 다듬고 줄마다 확인하기. 틀린 줄은 몰래 버리지 않고 bad에 이유와 함께 남기기
@@ -72,7 +78,7 @@ def check(raw, n, text):
     card["owner"] = "외부" if card["owner"].startswith("외부") else "우리 학교"
     card["rows"], card["bad"] = [], []
     for r in raw.get("rows") or []:
-        row = {k: str(r.get(k) or "").strip() for k in ROW}
+        row = one_day({k: str(r.get(k) or "").strip() for k in ROW})
         reason = wrong(row, facts, n["date"])
         if reason:
             card["bad"].append({**row, "reason": reason})
