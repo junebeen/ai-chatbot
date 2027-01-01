@@ -42,6 +42,7 @@ def rows_open(question, notices, card_of, now):
     for n in notices:
         if any(w[:3] in n["title"] for w in topics) and not wrong_owner(question, card_of(n)):
             left = [r for r in card_of(n)["rows"] if r["kind"] in TODO and r["actor"] in ("", "학생") and group(status(r, now)) != "마감"]
+            left.sort(key=lambda r: r["kind"] != "신청")  # 아직 신청할 수 있으면 그것부터
             found += [(n, r) for r in left[:1]]
     return found
 
