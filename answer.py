@@ -225,7 +225,7 @@ def answer(question, before=None, tell=lambda text: None):
                    + "\n".join(f"[공지 {notices.index(n) + 1}] {row_text(r, now)}" for n, r in picked))
     still = rows_open(question, notices, card_of, now)
     if still:
-        prompt += ("\n\n[아직 할 일이 남은 공지: 코드가 고른 것. 질문에 맞는 것은 \"지금 신청할 수 있는 것\"에 빠뜨리지 말고, 신청이 끝나고 제출만 남았으면 그렇게 말해]\n"
+        prompt += ("\n\n[아직 할 일이 남은 공지: 코드가 고른 것. 질문에 맞는 것은 \"지금 신청할 수 있는 것\"에 빠뜨리지 말고, 신청이 끝나고 제출만 남았으면 그렇게 말해. 새로 신청할 수 있는 것이 하나도 없으면 첫 줄에 \"지금 새로 신청할 수 있는 것은 없어요.\"라고 먼저 말하고 나서 남은 것을 알려 줘]\n"
                    + "\n".join(f"[공지 {notices.index(n) + 1}] {row_text(r, now)}" for n, r in still))
     prompt += f"\n\n{ask}"
     tell("공지를 읽고 답을 쓰고 있어요...")
