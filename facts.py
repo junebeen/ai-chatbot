@@ -38,7 +38,7 @@ def facts_of(text):
     times |= {(int(h), 0) for h in re.findall(r"(?<![\d.:/-])(\d{1,2})\s*[-~]\s*\d{1,2}\s*시(?!간)", text) if int(h) <= 24}
     for h, m in re.findall(r"(?:오후|PM|pm)\s*(\d{1,2}):(\d{2})", text):
         times.add((int(h) % 12 + 12, int(m)))
-    if re.search(r"자정|24:00|24시", text):
+    if re.search(r"자정|24:00|24시(?!간)", text):
         times |= {(24, 0), (0, 0)}
     if "정오" in text:
         times.add((12, 0))

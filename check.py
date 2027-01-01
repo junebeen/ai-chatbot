@@ -1,6 +1,6 @@
 # 답이 공지와 맞는지 검사하는 코드 (AI 안 부름)
 import re
-from datetime import date
+from datetime import date, timedelta
 from facts import DAYS, facts_of, group, month_day, plain, status
 
 # 답의 날짜, 시간, 금액, 전화번호, 메일이 근거 글에 있는지 + 요일과 상태가 계산과 같은지
@@ -20,22 +20,40 @@ def table_money(text):
         found |= {int(x.replace(",", "")) * size for x in re.findall(r"(?<![\d,])\d{1,3}(?:,\d{3})+(?![\d,])", text[m.end():m.end() + 800])}
     return found
 
-# 답에 계산식("90,000원 x 7 = 630,000원")이 있으면 맞는지 계산해 보고, 맞는 결과 금액만 모으기
-def computed_money(answer, known):
-    text = re.sub(r"(\d[\d,]*)\s*만\s*원", lambda m: str(int(m[1].replace(",", "")) * 10000), plain(answer))
-    text = re.sub(r"(?<=\d),(?=\d{3})|(?<=\d)\s*(?:원|학점|과목|개월|회|명|번|일)|[*]{2}", "", text)
-    text = re.sub(r"\s*[x×X]\s*(?=\d)", " * ", text).replace("÷", "/").replace("−", "-")
+# 답과 메모에 적힌 계산식("35,500원 x 3학점 x 2/3", "270,000원 x 0.5", "12,790원 x 33시간")을 직접 계산해서 맞는 금액만 모으기
+# 식에 나온 큰 수는 공지나 질문에 있는 금액이거나 앞에서 계산한 금액이어야 해
+SUM = re.compile(r"[\d.(][\d.()+*/ -]*[+*/-][\d.()+*/ -]*[\d)]")
+UNIT = r"(?<=\d)\s*(?:원|점|학점|학기|과목|개월|개|회|명|인|팀|번|일|주|시간|분)(?![가-힣])"
+
+def computed_money(text, known):
+    text = re.sub(r"(\d[\d,]*(?:\.\d+)?)\s*만\s*(?:원|(?=\s*[-+x×X*/=)]))", lambda m: str(round(float(m[1].replace(",", "")) * 10000)), plain(text))
+    text = re.sub(r"(\d+(?:\.\d+)?)\s*%", lambda m: f"{float(m[1]) / 100:g}", re.sub(r"(?<=\d),(?=\d{3})|[*]{2}", "", text))
+    text = re.sub(r"\s*[x×X]\s*(?=[\d(])", " * ", re.sub(UNIT, "", text)).replace("÷", "/").replace("−", "-")
     found = set()
-    for left, right in re.findall(r"(\d+(?:\s*[-+*/]\s*\d+)+)\s*=\s*(\d+)", text):
-        numbers, signs = [int(x) for x in re.findall(r"\d+", left)], re.findall(r"[-+*/]", left)
-        # 큰 수는 공지에 있거나 앞에서 계산한 금액이어야 하고, 곱셈과 덧셈이 섞인 식은 안 보기
-        if any(x >= 1000 and x not in known | found for x in numbers) or (set(signs) & set("*/") and set(signs) & set("+-")):
-            continue
-        value = numbers[0]
-        for sign, x in zip(signs, numbers[1:]):
-            value = value + x if sign == "+" else value - x if sign == "-" else value * x if sign == "*" else value / (x or 1)
-        if abs(value - int(right)) < 1:
-            found.add(int(right))
+    for _ in range(3):  # 앞에서 계산한 금액을 다시 쓴 식도 있으니까 몇 번 더 보기
+        for sum_ in SUM.findall(text):
+            if sum_.count("(") != sum_.count(")"):  # "(106,500원 x 2/3 = 71,000원)"은 괄호가 한쪽만 잡혀
+                sum_ = sum_.strip("() ")
+            big = [float(x) for x in re.findall(r"\d+(?:\.\d+)?", sum_) if float(x) >= 1000]
+            if not big or len(sum_) > 120 or "**" in sum_ or any(x not in known | found for x in big):
+                continue
+            try:
+                found.add(round(eval(sum_, {"__builtins__": {}})))  # SUM에 맞는 숫자와 + - * / ( )만 들어와
+            except (SyntaxError, TypeError, ZeroDivisionError, OverflowError):
+                pass
+    return found
+
+# 질문의 날짜(오늘도)에 공지나 질문의 기간을 더하거나 뺀 날짜 모으기 ("3월 10일에 검사" + "4주 후" = 4월 7일)
+def computed_dates(asked, ground, now):
+    gaps = {int(n) * (7 if unit == "주" else 1) for n, unit in re.findall(r"(?<!\d)(\d{1,3})\s*(일|주)(?:일|간)?\s*(?:후|뒤|이후|전|이전|이내|내|경과|지나)", plain(ground))}
+    found = set()
+    for m, d in asked:
+        for gap in gaps:
+            for day in (gap, -gap):
+                try:
+                    found.add(month_day(str(date(now.year, m, d) + timedelta(day))))
+                except ValueError:
+                    pass
     return found
 
 # 반말로 끝난 문장이 있는지 보기
@@ -43,13 +61,16 @@ CASUAL = re.compile(r"(?:이야|까지야|거야|돼|있어|없어|않아|몰라
 
 TONE = "반말로 끝난 문장이 있음. 모두 존댓말로 써"
 
-def problems(answer, ground, rows, now, question=""):
+# whole: 메모와 답 전체 (답을 한 줄씩 볼 때도 계산식은 전체에서 찾게)
+def problems(answer, ground, rows, now, question="", whole=""):
     mine, base, asked = facts_of(answer), facts_of(ground), facts_of(question)
+    asked["times"] |= {(h + 12, m) for h, m in asked["times"] if h < 12}  # "오후 1시랑 3시"의 3시는 15:00
+    base["dates"] |= computed_dates(asked["dates"], ground + question, now)
     base["dates"] |= {(now.month, now.day)} | {month_day(d) for r in rows for d in (r["start"], r["end"]) if d}
     base["times"] |= {((h + 12) % 24, m) for h, m in base["times"] if h <= 12}  # "오후 3시"를 15:00로 쓴 것
     base["times"] |= {(h - 12, m) for h, m in base["times"] if h > 12}
     base["money"] |= table_money(plain(ground))
-    base["money"] |= computed_money(answer, base["money"] | asked["money"])
+    base["money"] |= computed_money(whole or answer, base["money"] | asked["money"])
     found = [f"{name} {show(key, x)}이(가) 출처 공지에 없음"
              for key, name in NAMES.items() for x in sorted(mine[key] - base[key] - asked[key])]
     # 요일: 연도가 없으면 그 날짜를 가진 일정의 연도로, 일정에도 없으면 작년~내년과 공지에 나온 연도로 보기

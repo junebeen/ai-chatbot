@@ -69,6 +69,19 @@ def one_day(row):
         row["end"] = row["start"]
     return row
 
+# "추가모집 12.18 오전까지"처럼 제목에만 적힌 늦춰진 마감일이 본문의 신청 마감보다 뒤면 일정에 넣기
+def title_row(n, rows):
+    found = re.search(r"(\d{1,2})\s*[./월]\s*(\d{1,2})\s*일?[^\d]{0,8}까지", n["title"])
+    ends = [r["end"] for r in rows if r["kind"] == "신청" and r["end"]]
+    if not found or not ends or not re.search("연장|추가", n["title"]):
+        return []
+    end = f"{max(ends)[:4]}-{int(found[1]):02d}-{int(found[2]):02d}"
+    if end <= max(ends):
+        return []
+    what = "추가모집 신청" if "추가" in n["title"] else "연장된 신청"
+    return [{"what": what, "kind": "신청", "actor": "학생", "start": "", "start_time": "", "end": end,
+             "end_time": "12:00" if "오전까지" in n["title"] else "", "quote": n["title"].strip()}]
+
 ROW = ["what", "kind", "actor", "start", "start_time", "end", "end_time", "quote"]
 
 # 3. AI가 준 카드를 다듬고 줄마다 확인하기. 틀린 줄은 몰래 버리지 않고 bad에 이유와 함께 남기기
@@ -84,6 +97,7 @@ def check(raw, n, text):
             card["bad"].append({**row, "reason": reason})
         elif row not in card["rows"]:
             card["rows"].append(row)
+    card["rows"] += title_row(n, card["rows"])
     # 대상 설명에 공지에 없는 날짜나 금액이 있으면 표시하고, 그 설명은 AI에게 안 보여 주기
     mine = facts_of(card["who"])
     extra = [str(x) for k in ("dates", "money") for x in mine[k] - facts[k]]

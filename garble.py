@@ -41,7 +41,11 @@ def tidy(text):
 FOREIGN = re.compile(r"[\u0370-\u10ff\u1200-\u1cff\u3040-\u312f\u3400-\u9fff\uf900-\ufaff\ufffd]+")  # 한글, 영어가 아닌 글자
 LOOSE = re.compile(r"(?<![ㄱ-ㅎㅏ-ㅣ])[ㄱ-ㅎㅏ-ㅣ](?![ㄱ-ㅎㅏ-ㅣ])")  # "ㅏ"처럼 혼자 떨어진 글자
 # 답을 쓸 때 늘 나오는 풀이말은 공지에 없어도 괜찮아
-VERB = re.compile(r"(?:니다|니까|세요|어요|아요|에요|예요|해요|돼요|지만|므로|으며|이며|었고|였고|았고|는데|다면|으면|거나|도록|면서|지|고|서|면)$")
+VERB = re.compile(r"(?:니다|니까|세요|어요|아요|에요|예요|해요|돼요|지만|므로|으며|이며|었고|였고|았고|는데|다면|으면|거나|도록|면서|지|고|서|면|더라도|[어아여해셔]도|했기)$")
+
+# "넘긴"처럼 받침만 바뀐 말은 "넘기"로도 찾아보기
+def root(word):
+    return word[0] + chr(ord(word[1]) - (ord(word[1]) - ord("가")) % 28)
 
 def strange(text, near, known, question):
     if not re.search("[가-힣]", question):  # 영어나 중국어로 물으면 답도 그 말로 쓰니까 안 보기
@@ -49,7 +53,8 @@ def strange(text, near, known, question):
     text, asked = re.sub(r"https?://\S+|[\w.+-]+@[\w.-]+", " ", text), question.lower()
     found = [w for w in FOREIGN.findall(text) + LOOSE.findall(text) if w not in near and w not in question]
     found += [w for w in re.findall(r"[A-Za-z]{3,}", text) if w.lower() not in known and w.lower() not in asked]
-    found += [w for w in re.findall(r"(?<![\d가-힣])[가-힣]{2,}", text) if w[:2] not in known and w[:2] not in asked and not VERB.search(w)]
+    found += [w for w in re.findall(r"(?<![\d가-힣])[가-힣]{2,}", text) if not any(x in known or x in asked for x in (w[:2], root(w))) and not VERB.search(w)
+              and not (len(w) == 2 and w[1] == "야")]  # "따야", "써야"
     return [f"엉뚱한 말 '{w}'이(가) 섞임. 빼거나 바르게 써" for w in dict.fromkeys(found)]
 
 # 3. 메모에는 날짜 뒤에 시간이 있는데 답에는 날짜만 있는 것 찾기

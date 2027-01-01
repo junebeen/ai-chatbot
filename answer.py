@@ -23,11 +23,11 @@ from models import MAIN, BACKUP
 RULES = """너는 한국항공대학교 공지를 찾아 주는 도우미야. [공지]에 적힌 내용만 써서 짧고 쉬운 존댓말로 답해.
 - 질문한 것부터 먼저 답해. 쓰는 말이 달라도 뜻이 같으면 관련된 공지야. (예: 상금 = 시상 내역, 다른 학교 수업 = 학점교류) 어디에도 없으면 "공지에서 찾지 못했어요."라고 해. 지어내지 마.
 - 묻는 것이 그대로 적혀 있지 않아도 바로 관련된 공지가 있으면, 물은 것은 공지에 없다고 먼저 말하고 공지에 적힌 방법을 알려 줘. (예: "메일로 내도 돼?" = 메일로 낸다는 말은 없고 교무팀에 내라고 적혀 있다고 답하기)
-- 한 번에 여러 가지를 물으면 하나도 빠뜨리지 말고 모두 답해. 금액이 얼마인지, 얼마나 차이 나는지 물으면 비율이나 단가만 쓰지 말고 끝까지 계산해서, 식과 답을 한 줄에 "3,000원 x 2 = 6,000원"처럼 써.
-- 답이 하나인 질문이면 그 답만 짧게 써. 메일이나 방문으로 되는지 물으면 메일 주소나 장소도 같이 써. 과목이나 학과를 콕 집어 물었고 그것만의 날짜가 따로 적혀 있으면, 전체 기간 말고 그 날짜를 답해. 신청에 대한 질문이면 대상, 기간, 방법, 문의처도 써. 놓치면 손해를 보는 조건(보관 기간, 폐기, 취소, 불이익)이 있으면 같이 써.
+- 한 번에 여러 가지를 물으면 하나도 빠뜨리지 말고 모두 답해. 금액이 얼마인지, 얼마나 차이 나는지 물으면 비율이나 단가만 쓰지 말고 끝까지 계산해서, 식과 답을 한 줄에 "3,000원 x 2 = 6,000원"처럼 써. 총액이 공지에 적혀 있으면 계산하지 말고 그 금액을 써.
+- 답이 하나인 질문이면 그 답만 짧게 써. 메일이나 방문으로 되는지 물으면 메일 주소나 장소도 같이 써. 과목이나 학과를 콕 집어 물었고 그것만의 날짜가 따로 적혀 있으면, 전체 기간 말고 그 날짜를 답해. 신청에 대한 질문이면 대상, 기간, 방법, 문의처도 써. 놓치면 손해를 보는 조건(보관 기간, 폐기, 취소, 불이익, 담당자에게 꼭 확인하라는 말)이 있으면 같이 써.
 - 고를 수 있는 것이 여러 개인 질문이면 맞는 것을 빠짐없이 목록으로 써. "지금 신청할 수 있는 것", "곧 시작하는 것", "마감됐지만 참고할 것"으로 나누고, 없는 칸은 빼. 한 항목은 이름, 대상, 마감일만 한 줄로 (아직 시작 전이면 시작일도. 대상이 안 적혀 있으면 대상은 빼). 마감된 것은 최근 5개까지만 (학교 이름처럼 짧은 것은 한 줄에 모두 묶어 써). 질문한 종류가 아닌 것은 넣지 마.
 - 일정의 "→" 뒤는 오늘 날짜로 이미 계산한 상태야. 상태와 요일은 네가 계산하지 말고 그대로 옮겨. 본문의 요일이 일정과 다르면 일정이 맞아. "아직 남은 일정이 있음"이라고 적힌 공지는 마감된 것으로 치지 말고, 마감된 일정과 남은 일정을 같이 써.
-- "대상"의 조건에 안 맞는 사람이 물으면 안 된다고 분명히 말해. "외부"라고 적힌 공지는 어느 기관의 것인지 말하고, 우리 학교 기준과 섞지 마. 콕 집어 물은 학교나 기관의 것만 써.
+- "대상"의 조건에 안 맞는 사람이 물으면 안 된다고 분명히 말해. 자기 학점이나 점수를 말하며 되는지 물으면 계산한 값을 기준과 비교해서 되는지 안 되는지 말하고, 안 되면 그때 해야 하는 것을 써. 다른 학교의 이수구분은 그 학교 것이니까, 우리 학교에서 무엇으로 인정되는지는 따로 적힌 말을 찾아서 답해. "외부"라고 적힌 공지는 어느 기관의 것인지 말하고, 우리 학교 기준과 섞지 마. 콕 집어 물은 학교나 기관의 것만 써.
 - 날짜, 시간, 금액, 전화번호는 공지에 적힌 그대로 써. 우리 학교 접수기간이 본문에 있으면 첨부파일의 다른 기관 마감일 대신 그걸 써. 같은 내용의 공지가 여러 개면 최근 것을 써.
 - 다음 학기나 내년 것처럼 아직 공지가 없는 일정을 물으면, 아직 공지가 없다고 먼저 말해. 물은 것과 같은 학기의 지난번 공지가 있으면(1학기는 1학기끼리, 2학기는 2학기끼리) 그 공지가 올라온 날(작성일)과 그때 기간을 연도까지 알려 주고, 이번에도 비슷할 수 있지만 예상일 뿐이라고 해. 지난번 공지가 없으면 짐작하지 마.
 - 질문이 영어면 답 전체를 영어로, 중국어면 중국어로 써.
@@ -38,7 +38,7 @@ RULES = """너는 한국항공대학교 공지를 찾아 주는 도우미야. [�
 MEMO = """
 - 답을 쓰기 전에 먼저 "[메모]"라고 쓰고 근거를 짧게 정리해. 그다음 줄에 "[답]"이라고 쓰고, 그 아래에 답과 출처를 써. 메모는 문장 말고 낱말로만 짧게 써.
   1) 질문에서 물은 것을 하나씩 나누고, 물은 것마다 근거가 적힌 공지 번호와 거기 적힌 조건, 날짜, 시간, 금액을 그대로 옮겨 적어. 답에도 시간까지 빠뜨리지 말고 써.
-  2) 점수, 학기, 학번처럼 조건을 비교해야 하면 "나머지는 안 됨"처럼 묶지 말고, 되는 후보를 표의 처음부터 끝까지 하나씩 맞춰 보고 "이름: 기준 700, 됨"처럼 적어. 금액을 물으면 계산식도 써.
+  2) 점수, 학기, 학번처럼 조건을 비교해야 하면 "나머지는 안 됨"처럼 묶지 말고, 되는 후보를 표의 처음부터 끝까지 하나씩 맞춰 보고 "이름: 기준 700, 됨"처럼 적어. 금액을 물으면 계산식도 쓰는데, 표의 값이 "1시간당"이나 "1학점당"인지 표 제목부터 보고 곱해. 한도가 있으면 "한도 21 - 쓴 것 18 = 남은 것 3"처럼 남은 것까지 계산해.
   3) 여러 개를 찾는 질문이면 [그 밖에 날짜가 맞는 공지]와 코드가 고른 일정까지 끝까지 보고, 맞는 것의 번호와 이름을 빠짐없이 적어. 지금이라고 묻지 않았으면 마감된 것도 "마감"이라고 표시해서 넣어. "내야 하는 것"에는 돈뿐 아니라 서류 제출과 신청도 들어가."""
 
 # 앞 대화가 있을 때만 더 붙이는 규칙
@@ -49,6 +49,15 @@ TALK_RULES = """
 - [앞 대화]의 답은 틀렸을 수 있어. 날짜와 금액은 꼭 [공지]에서 다시 확인해."""
 
 # ==================== 2. 공지를 글로 만들기 ====================
+
+# "대면▣ 비대면□ 없음□"처럼 고르는 칸이 있는 줄은 고른 것만 남기기 (AI가 어느 것이 골라졌는지 헷갈려)
+def chosen_only(text):
+    def fix(m):
+        line = m[0]
+        if re.search(r"[▣■☑]\s*[|)]?\s*$|□\s*[|)]?\s*$", line) and not re.match(r"\s*[▣■☑□]", line):  # 상자가 말 뒤에 있는 줄
+            return re.sub(r"\s*[^\s▣■☑□]+□", "", line)
+        return re.sub(r"□[^▣■☑□|\n]*", "", line)
+    return re.sub(r"(?m)^(?=.*[▣☑])(?=.*□).*$", fix, text)
 
 # 모든 질문에 똑같이: 앞의 8개 공지는 전부, 그다음 22개는 카드만 보여 주기
 FULL, MORE = 8, 22
@@ -94,7 +103,7 @@ def notice_text(i, n, now, full, wide=True):
         text += f"[이미지 글자]\n{n['image_text']}\n"
     text += f"첨부파일: {files}\n"
     if n.get("file_part"):
-        text += "[첨부파일 내용: 다른 기관 자료일 수 있음]\n" + n["file_part"]
+        text += "[첨부파일 내용: 다른 기관 자료일 수 있음]\n" + chosen_only(n["file_part"])
     return text
 
 # 답을 검사할 때 견줘 볼 글: 출처 공지의 본문, 이미지, 첨부, 카드를 모두 합친 것
@@ -146,9 +155,10 @@ class Prompt:
         urls = [s["url"] for s in self.before["sources"][:5]] if self.before else []
         notices = search(question, k=FULL + MORE, before=urls)
         self.days = days = asked_days(question, now)
-        wide = broad(question) or many(question)  # 여러 개를 찾는 질문인지
+        self.wide = wide = broad(question) or many(question)  # 여러 개를 찾는 질문인지
         front = 0 if days and wide else FRONT  # 기간을 물으면 코드가 고른 일정이 있으니까 본문은 짧게
-        self.texts = [notice_text(i, shorten(n, i, question, front), now, i <= FULL + len(urls), wide) for i, n in enumerate(notices, start=1)]
+        self.full = FULL + len(urls)  # 본문까지 보여 주는 공지 수
+        self.texts = [notice_text(i, shorten(n, i, question, front), now, i <= self.full, wide) for i, n in enumerate(notices, start=1)]
         others = more_rows(question, notices, now, days)
         everything = notices + [n for n, rows, match in others]
         # 여러 개를 찾는 질문이 아니면 날짜가 적혀 있어도 검색에 나온 공지만 보기 (예: "8월 6일에 반려됐는데 다시 신청돼?")
@@ -165,6 +175,16 @@ class Prompt:
     # 글 이어 붙이기. 번호는 그대로 두고 필요한 공지만 골라 붙일 수 있게 따로 두기
     def join(self, texts, lines):
         return f"{self.ask}\n\n" + "\n\n".join(texts) + "\n\n[그 밖에 날짜가 맞는 공지: 질문과 관련 있을 때만 써]\n" + "\n".join(lines)
+
+    # 소개와 일정만 보여 준 공지를 답에 썼으면, 그 공지의 전체를 넣어서 글을 다시 만들기 (넣은 것이 없으면 False)
+    def open_up(self, used):
+        short = [i for i in (self.notices.index(n) for n in used) if self.full <= i < len(self.texts)]
+        for i in short:
+            n = self.notices[i]
+            n = {**n, "file_part": n.get("file_part") or n.get("file_text", "")}
+            self.texts[i] = notice_text(i + 1, shorten(n, 1, self.question), self.now, True)
+        self.text = self.join(self.texts, self.lines) + self.tail
+        return bool(short)
 
     # 일정 한 줄. "입사 신청"처럼 이름만으로는 무엇인지 모르니까 공지 제목도 붙이기
     def row_line(self, n, r, state=""):
@@ -303,26 +323,28 @@ def ask(p, text, tries=TRIES):
 
 # 검사하기: 틀린 곳이 있으면 한 번만 다시 쓰게 하고, 그래도 틀린 줄은 빼기
 def check_and_fix(p, memo, text, used, tell):
-    def check(text, used):
+    def check(text, used, whole):
         base = used or p.notices[:FULL]
-        return problems(text, source_text(base, p.now), [r for n in base for r in card_of(n)["rows"]], p.now, p.ask)
+        return problems(text, source_text(base, p.now), [r for n in base for r in card_of(n)["rows"]], p.now, p.ask, whole)
     # 엉뚱한 말이 섞이거나 메모에 있는 시간이 빠진 것은 다시 쓰게만 하고, 줄을 빼지는 않기
     def slips(text, used):
         return strange(text, source_text(used or p.notices[:FULL], p.now), ALL_TEXT, p.question) + lost_times(memo, text)
-    wrong = check(text, used) + slips(text, used)
+    whole = memo + "\n" + text
+    wrong = check(text, used, whole) + slips(text, used)
     if not wrong:
         return text, used
     tell("날짜와 내용을 다시 확인하고 있어요...")
     print("검사에 걸림:", " / ".join(wrong))
     try:
-        _, text2, used2 = ask(p, p.fix_text(text, used, wrong), FIX_TRIES)
-        left = check(text2, used2) + slips(text2, used2)
+        memo2, text2, used2 = ask(p, p.fix_text(text, used, wrong), FIX_TRIES)
+        whole += "\n" + memo2 + "\n" + text2
+        left = check(text2, used2, whole) + slips(text2, used2)
         print("다시 쓴 뒤:", " / ".join(left) or "문제 없음")
         if len(left) < len(wrong):
             text, used = text2, used2
     except Exception as e:
         print("다시 쓰기 실패:", type(e).__name__)
-    return drop_wrong(text, used, lambda line: check(line, used)), used
+    return drop_wrong(text, used, lambda line: check(line, used, whole)), used
 
 # ==================== 6. 답 저장하기 ====================
 
@@ -354,11 +376,18 @@ def answer(question, before=None, tell=lambda text: None):
     p = Prompt(question, before, now)
     tell("공지를 읽고 답을 쓰고 있어요...")
     memo, text, used = ask(p, p.text)
-    # 코드가 고른 일정이 있는데 첫 줄에서 없다고 하면, 더 생각하게 해서 한 번 더 묻기
-    if p.picked and re.search("없습니다|없어요|찾지 못했", text.split("\n")[0]):
+    # 여러 개를 찾는 질문에서 코드가 고른 일정이 있는데 첫 줄에 없다고 하면, 더 생각하게 해서 한 번 더 묻기
+    if p.wide and p.picked and re.search("(?<!수 )(?:없습니다|없어요)|찾지 못했", text.split("\n")[0]):
         print("일정이 있는데 없다고 해서 다시 묻기")
         try:
             memo, text, used = ask(p, p.text, FIX_TRIES)
+        except Exception as e:
+            print("다시 묻기 실패:", type(e).__name__)
+    # 답이 하나인 질문인데 소개만 본 공지를 썼으면, 전체를 보여 주고 다시 묻기 (거기 적힌 조건을 못 봤으니까)
+    elif not p.wide and p.open_up(used):
+        print("소개만 본 공지가 있어서 다시 묻기")
+        try:
+            memo, text, used = ask(p, p.text)
         except Exception as e:
             print("다시 묻기 실패:", type(e).__name__)
     text, used = check_and_fix(p, memo, text, used, tell)
