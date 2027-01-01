@@ -226,7 +226,8 @@ def answer(question, before=None, tell=lambda text: None):
     still = rows_open(question, notices, card_of, now)
     if still:
         fresh = any(r["kind"] == "신청" for n, r in still)
-        prompt += ("\n\n[아직 할 일이 남은 공지: 코드가 고른 것. 질문에 맞는 것은 빠뜨리지 마. "새로 신청 가능"은 "지금 신청할 수 있는 것" 칸에, "제출만 남음"은 "신청은 끝나고 제출만 남은 것" 칸에 써. 없는 칸은 제목도 쓰지 마"
+        prompt += ("\n\n[아직 할 일이 남은 공지: 코드가 고른 것. 질문에 맞는 것은 빠뜨리지 마. '새로 신청 가능'은 '지금 신청할 수 있는 것' 칸에, "
+                   "'제출만 남음'은 '신청은 끝나고 제출만 남은 것' 칸에 써. 없는 칸은 제목도 쓰지 마"
                    + ("" if fresh else ". 지금 새로 신청할 수 있는 것은 없으니까, 첫 줄에 그렇게 먼저 말해") + "]\n"
                    + "\n".join(f"[공지 {notices.index(n) + 1}] {'새로 신청 가능' if r['kind'] == '신청' else '제출만 남음'}: {row_text(r, now)}" for n, r in still))
     prompt += f"\n\n{ask}"
