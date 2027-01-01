@@ -30,7 +30,7 @@ def ask_once(prompt, rules, model, level, seconds):
     try:
         if a.fake:
             time.sleep(0.05); row["sec"] = 0.05
-            return "휴학 신청은 2027. 2. 10.(수)부터예요.\n출처: 1"
+            return "", "휴학 신청은 2027. 2. 10.(수)부터예요.\n출처: 1"
         r = bot.client.interactions.create(model=model, system_instruction=rules, input=prompt,
                                            generation_config={"thinking_level": level, **({"temperature": {"E": 0, "F": 0.5}[heat]} if heat in "EF" else {})}, store=False, timeout=seconds)
         u = r.usage
@@ -60,7 +60,7 @@ if a.vectors:  # 저장해 둔 질문 벡터가 있으면 다시 만들지 않�
 timed(finder, "question_vector"); timed(bot, "search"); timed(bot, "problems")
 real_ask = bot.ask_ai
 # 기본값 tries=TRIES는 함수를 만들 때 정해지므로, 첫 답(tries를 안 줌)만 실험의 생각 정도로 바꾸기
-bot.ask_ai = lambda prompt, rules, tries=None: real_ask(prompt, rules, tries if tries is not None else now_tries)
+bot.ask_ai = lambda prompt, rules, tries=None: real_ask(prompt, rules, now_tries if tries is None or tries is bot.TRIES else tries)
 
 qs = [q for q in json.load(open(os.path.join(here, a.questions), encoding="utf-8")) if a.types in ("all", q["type"]) and (not a.ids or q["id"] in a.ids.split(","))][:a.limit]
 done = json.load(open(out, encoding="utf-8")) if os.path.exists(out) else []
