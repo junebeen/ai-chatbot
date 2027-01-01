@@ -29,8 +29,8 @@ UNIT = r"(?<=\d)\s*(?:원|점|학점|학기|과목|개월|개|회|명|인|팀|�
 def computed_money(text, known):
     text = re.sub(r"(\d[\d,]*(?:\.\d+)?)\s*만\s*(?:원|(?=\s*[-+x×X*/=)]))", lambda m: str(round(float(m[1].replace(",", "")) * 10000)), plain(text))
     text = re.sub(r"(\d+(?:\.\d+)?)\s*%", lambda m: f"{float(m[1]) / 100:g}", re.sub(r"(?<=\d),(?=\d{3})|[*]{2}", "", text))
-    text = re.sub(r"\s*[x×X]\s*(?=[\d(])", " * ", re.sub(UNIT, "", text)).replace("÷", "/").replace("−", "-")
-    text = re.sub(r"(?<=\d)[ ]*\([가-힣 ]+\)|(?<=[-+*/(])[ ]*[가-힣][가-힣 ]{0,14}(?=\d)", " ", text)  # "+ 입사비 60,000원"처럼 식에 낀 이름 빼기
+    text = re.sub(r"\s*[x×X]\s*(?=[\d(])", " * ", re.sub(UNIT, "", text)).replace(" / ", " ; ").replace("÷", "/").replace("−", "-")
+    text = re.sub(r"(?<=\d)[ ]*\([가-힣 ]+\)|(?<=[-+*(])[ ]*[가-힣][가-힣 ]{0,14}(?=\d)", " ", text)  # "+ 입사비 60,000원"처럼 식에 낀 이름 빼기
     found = set()
     for _ in range(3):  # 앞에서 계산한 금액을 다시 쓴 식도 있으니까 몇 번 더 보기
         for sum_ in SUM.findall(text):
