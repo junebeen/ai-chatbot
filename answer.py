@@ -9,6 +9,7 @@ from google import genai
 from facts import TONE, asked_days, day_text, group, now_kst, problems, row_text, status
 from schedule import add_missing, broad, rows_between, rows_open
 from search import data, search
+from shorten import FRONT, many, many_open, needed, shorten
 from models import MAIN, BACKUP
 
 # 0. 물어볼 순서: (모델, 생각하는 정도, 최대 몇 초 기다릴지). 앞에서 실패하면 1초 쉬고 다음 줄로 넘어가기
@@ -24,6 +25,7 @@ HURRY = 12  # 12초가 지나도 답이 안 오면 하나 더 물어보기
 
 # 모든 질문에 똑같이: 앞의 8개 공지는 전부, 그다음 22개는 카드만 보여 주기
 FULL, MORE = 8, 22
+ABOUT = 70  # 검색에 안 나온 공지의 내용 소개는 70글자까지만
 
 # 1. 공지마다 미리 만들어 둔 카드 (cards.py가 만들어)
 with open("data/cards.json", encoding="utf-8") as f:
@@ -95,6 +97,7 @@ def notice_text(i, n, now, full):
     return text
 
 # 검색에 안 나온 공지 중에서 학생이 할 일이 남아 있는 것 모으기. "11월"처럼 달을 물으면 그 달 일정도 모으기
+# 돌려주는 것: [(공지, 일정들, 질문한 날짜에 맞는지)]
 def more_rows(question, notices, now, days=None):
     seen = {n["id"] for n in notices}
     months = {int(m) for m in re.findall(r"(?<![\d.])(\d{1,2})\s*월", question)}
@@ -103,7 +106,7 @@ def more_rows(question, notices, now, days=None):
     for n in data:
         if n["id"] in seen:
             continue
-        rows = []
+        rows, match = [], False
         for r in card_of(n)["rows"]:
             first, last = r["start"] or r["end"], r["end"] or r["start"]
             live = last >= today and r["actor"] in ("", "학생") and r["kind"] != "수업"
@@ -112,8 +115,9 @@ def more_rows(question, notices, now, days=None):
                 asked = asked or any(r[k] and days[0] <= r[k] <= days[1] for k in ("start", "end"))
             if live or asked:
                 rows.append(r)
+            match = match or asked
         if rows:
-            found.append((n, rows[:4]))
+            found.append((n, rows[:4], match))
     return found
 
 # 4. AI에게 물어보기
@@ -207,32 +211,43 @@ def answer(question, before=None, tell=lambda text: None):
     tell("관련 공지를 찾고 있어요...")
     urls = [s["url"] for s in before["sources"][:5]] if before else []
     notices = search(question, k=FULL + MORE, before=urls)
-    texts = [notice_text(i, n, now, i <= FULL + len(urls)) for i, n in enumerate(notices, start=1)]
     days = asked_days(question, now)
+    wide = broad(question) or many(question)  # 여러 개를 찾는 질문인지
+    front = 0 if days and wide else FRONT  # 기간을 물으면 코드가 고른 일정이 있으니까 본문은 짧게
+    texts = [notice_text(i, shorten(n, i, question, front), now, i <= FULL + len(urls)) for i, n in enumerate(notices, start=1)]
     others = more_rows(question, notices, now, days)
-    lines = [f"[공지 {i}] {n['title'].strip()} ({'외부' if card_of(n)['owner'] == '외부' else '우리 학교'})\n내용: {card_of(n).get('about', '')[:150]}\n" + "\n".join("일정: " + row_text(r, now) for r in rows)
-             for i, (n, rows) in enumerate(others, start=len(notices) + 1)]
-    notices = notices + [n for n, rows in others]
+    everything = notices + [n for n, rows, match in others]
+    # 여러 개를 찾는 질문이 아니면 날짜가 적혀 있어도 검색에 나온 공지만 보기 (예: "8월 6일에 반려됐는데 다시 신청돼?")
+    picked = rows_between(question, days, everything if wide else notices, card_of) if days else []
+    still = rows_open(question, everything, card_of, now)
+    # 검색에 안 나온 공지는 질문한 날짜에 맞거나 코드가 고른 것만. 지금 열려 있는 것을 모두 찾는 질문이면 다 보내기
+    if days or not many_open(question):
+        chosen = {n["id"] for n, r in picked + still}
+        others = [o for o in others if (wide and o[2]) or o[0]["id"] in chosen]
+    lines = [f"[공지 {i}] {n['title'].strip()} ({'외부' if card_of(n)['owner'] == '외부' else '우리 학교'})\n내용: {card_of(n).get('about', '')[:ABOUT]}\n" + "\n".join("일정: " + row_text(r, now) for r in rows)
+             for i, (n, rows, match) in enumerate(others, start=len(notices) + 1)]
+    notices = notices + [n for n, rows, match in others]
     ask = f"오늘: {today} {now:%H:%M}\n[질문]\n{question}\n(질문이 반말이어도 한국어 답은 존댓말로 써)"
     rules = RULES
     if before:
         rules += TALK_RULES
         ask = f"[앞 대화]\n학생: {before['question']}\n챗봇: {before['answer'][:1500]}\n\n{ask}"
-    prompt = f"{ask}\n\n" + "\n\n".join(texts) + "\n\n[그 밖에 날짜가 맞는 공지: 질문과 관련 있을 때만 써]\n" + "\n".join(lines)
-    picked = rows_between(question, days, notices, card_of) if days else []
+    # texts에는 검색에 나온 공지, 그 뒤에는 그 밖의 공지. 번호는 그대로 두고 필요한 것만 골라 붙일 수 있게 따로 두기
+    def join(texts, lines):
+        return f"{ask}\n\n" + "\n\n".join(texts) + "\n\n[그 밖에 날짜가 맞는 공지: 질문과 관련 있을 때만 써]\n" + "\n".join(lines)
+    tail = ""
     if picked:
-        prompt += (f"\n\n[질문한 기간({days[0]} ~ {days[1]})에 시작하거나 끝나는 일정: 코드가 고른 것. 질문에 맞는 것은 빠뜨리지 말고, 같은 일정은 한 번만 써]\n"
+        tail += (f"\n\n[질문한 기간({days[0]} ~ {days[1]})에 시작하거나 끝나는 일정: 코드가 고른 것. 질문에 맞는 것은 빠뜨리지 말고, 같은 일정은 한 번만 써]\n"
                    + "\n".join(f"[공지 {notices.index(n) + 1}] {row_text(r, now)}" for n, r in picked))
-    still = rows_open(question, notices, card_of, now)
     if still:
         fresh = any(r["kind"] == "신청" for n, r in still)
-        prompt += ("\n\n[아직 할 일이 남은 공지: 코드가 고른 것. 질문에 맞는 것은 빠뜨리지 마. '새로 신청 가능'은 '지금 신청할 수 있는 것' 칸에, "
+        tail += ("\n\n[아직 할 일이 남은 공지: 코드가 고른 것. 질문에 맞는 것은 빠뜨리지 마. '새로 신청 가능'은 '지금 신청할 수 있는 것' 칸에, "
                    "'제출만 남음'은 '신청은 끝나고 제출만 남은 것' 칸에 써. 없는 칸은 제목도 쓰지 마"
                    + ("" if fresh else ". 지금 새로 신청할 수 있는 것은 없으니까, 첫 줄에 그렇게 먼저 말해") + "]\n"
                    + "\n".join(f"[공지 {notices.index(n) + 1}] {'새로 신청 가능' if r['kind'] == '신청' else '제출만 남음'}: {row_text(r, now)}" for n, r in still))
-    prompt += f"\n\n{ask}"
+    tail += f"\n\n{ask}"
     tell("공지를 읽고 답을 쓰고 있어요...")
-    text, used = split_sources(ask_ai(prompt, rules), notices)
+    text, used = split_sources(ask_ai(join(texts, lines) + tail, rules), notices)
 
     # 7. 내보내기 전에 검사하기: 틀린 곳이 있으면 한 번만 다시 쓰게 하기
     def check(text, used):
@@ -243,7 +258,11 @@ def answer(question, before=None, tell=lambda text: None):
     if wrong:
         tell("날짜와 내용을 다시 확인하고 있어요...")
         print("검사에 걸림:", " / ".join(wrong))
-        fix = (f"{prompt}\n\n[네가 방금 쓴 답]\n{text}\n\n[검사에서 걸린 곳]\n- " + "\n- ".join(wrong)
+        # 고쳐 쓸 때는 필요한 공지만 보내기 (더 빠르고, 1분 한도도 덜 써)
+        every = texts + lines
+        keep = needed(text, {notices.index(n) for n in used}, every)
+        less = join([every[i] for i in keep if i < len(texts)], [every[i] for i in keep if i >= len(texts)]) + tail
+        fix = (f"{less}\n\n[네가 방금 쓴 답]\n{text}\n\n[검사에서 걸린 곳]\n- " + "\n- ".join(wrong)
                + "\n\n공지를 다시 보고 걸린 곳을 고쳐서 답 전체를 새로 써. 답에 쓴 공지가 출처에서 빠졌으면 출처에 넣어. 검사 이야기는 하지 마.")
         try:
             text2, used2 = split_sources(ask_ai(fix, rules, TRIES[:2]), notices)
