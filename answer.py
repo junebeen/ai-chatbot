@@ -7,6 +7,7 @@ import time
 from concurrent.futures import FIRST_COMPLETED, ThreadPoolExecutor, wait
 from google import genai
 from facts import TONE, asked_days, day_text, group, now_kst, problems, row_text, status
+from garble import lost_times, mend, strange
 from schedule import add_missing, broad, rows_between, rows_open
 from search import data, search
 from shorten import FRONT, many, many_open, needed, shorten
@@ -162,17 +163,17 @@ def ask_once(prompt, rules, model, level, seconds):
         timeout=seconds,
     ).output_text.strip())
 
-# 메모는 떼고 답만 남기기. 메모만 쓰고 끝났으면 실패로 보고 다음 줄에 다시 물어보기
+# 메모와 답을 나눠서 (메모, 답)으로 돌려주기. 메모는 내보내지 않고 검사할 때만 써. 메모만 쓰고 끝났으면 실패로 보고 다음 줄에 다시 물어보기
 def drop_memo(text):
     if "[답]" in text:
         memo, text = text.split("[답]", 1)
         text = re.sub(r"\n[*\s]*출력\s*:(?=[^\n]*$)", "\n출처:", text.strip())  # "출처"를 잘못 쓴 것
         if not re.search(r"출처\s*:", text) and "찾지 못했어요" not in text:  # 출처를 빠뜨렸으면 메모에 적은 공지로 채우기
             text += "\n출처: " + ", ".join(dict.fromkeys(re.findall(r"공지 (\d+)", memo)))
-        return text
+        return memo, text
     if "[메모]" in text:
         raise ValueError("답 없이 메모만 옴")
-    return text
+    return "", text
 
 # 5. 마지막 줄의 "출처: 1, 3"을 떼서 진짜 공지로 바꾸기
 def split_sources(text, notices):
@@ -271,21 +272,27 @@ def answer(question, before=None, tell=lambda text: None):
     tail += f"\n\n{ask}"
     tell("공지를 읽고 답을 쓰고 있어요...")
     prompt = join(texts, lines) + tail
-    text, used = split_sources(ask_ai(prompt, rules), notices)
+    def ask_and_split(prompt, tries=TRIES):
+        memo, text = ask_ai(prompt, rules, tries)
+        text, used = split_sources(text, notices)
+        return memo, mend(text, source_text(used) + question), used
+    def source_text(used):
+        return "\n".join("\n".join([n["title"], n["date"], n["body"], n.get("image_text", ""), n.get("file_text", ""), card_text(n, now)]) for n in used or notices[:FULL])
+    memo, text, used = ask_and_split(prompt)
     # 코드가 고른 일정이 있는데 첫 줄에서 없다고 하면, 더 생각하게 해서 한 번 더 묻기
     if picked and re.search("없습니다|없어요|찾지 못했", text.split("\n")[0]):
         print("일정이 있는데 없다고 해서 다시 묻기")
         try:
-            text, used = split_sources(ask_ai(prompt, rules, FIX_TRIES), notices)
+            memo, text, used = ask_and_split(prompt, FIX_TRIES)
         except Exception as e:
             print("다시 묻기 실패:", type(e).__name__)
 
     # 7. 내보내기 전에 검사하기: 틀린 곳이 있으면 한 번만 다시 쓰게 하기
     def check(text, used):
-        base = used or notices[:FULL]
-        ground = "\n".join("\n".join([n["title"], n["date"], n["body"], n.get("image_text", ""), n.get("file_text", ""), card_text(n, now)]) for n in base)
-        return problems(text, ground, [r for n in base for r in card_of(n)["rows"]], now, ask)
-    wrong = check(text, used)
+        ground = source_text(used)
+        return problems(text, ground, [r for n in used or notices[:FULL] for r in card_of(n)["rows"]], now, ask) + strange(text, ground + ask)
+    # 메모에는 있는데 답에서 빠진 시간은 내용이 틀린 것은 아니라서, 다시 쓰게만 하고 줄을 빼지는 않기
+    wrong = check(text, used) + lost_times(memo, text)
     if wrong:
         tell("날짜와 내용을 다시 확인하고 있어요...")
         print("검사에 걸림:", " / ".join(wrong))
@@ -296,8 +303,8 @@ def answer(question, before=None, tell=lambda text: None):
         fix = (f"{less}\n\n[네가 방금 쓴 답]\n{text}\n\n[검사에서 걸린 곳]\n- " + "\n- ".join(wrong)
                + "\n\n공지를 다시 보고 걸린 곳을 고쳐서 답 전체를 새로 써. 답에 쓴 공지가 출처에서 빠졌으면 출처에 넣어. 검사 이야기는 하지 마.")
         try:
-            text2, used2 = split_sources(ask_ai(fix, rules, FIX_TRIES), notices)
-            left = check(text2, used2)
+            memo2, text2, used2 = ask_and_split(fix, FIX_TRIES)
+            left = check(text2, used2) + lost_times(memo, text2)
             print("다시 쓴 뒤:", " / ".join(left) or "문제 없음")
             if len(left) < len(wrong):
                 text, used = text2, used2
