@@ -17,7 +17,7 @@ if a.fake:
     os.environ["GEMINI_API_KEY"] = "fake"
 import answer as bot, search as finder
 
-LEVEL = {"A": "medium", "B": "low", "C": "minimal", "D": "low", "E": "low", "F": "low", "G": "medium", "H": "low", "I": "low", "J": "low"}  # D = low + 답 앞에 메모 쓰기
+LEVEL = {"A": "medium", "B": "low", "C": "minimal", "D": "low", "E": "low", "F": "low", "G": "medium", "H": "low", "I": "low", "J": "low", "K": "low"}  # D = low + 답 앞에 메모 쓰기
 MODEL = {"H": "gemini-4-hydrogen", "I": "gemini-3.8-flash", "J": "gemini-3.6-flash"}  # 첫 답만 더 똑똑한 모델에게 묻기 (한 번만, 다른 모델로 넘어가지 않음)
 MEMO = bot.MEMO
 FIX = list(bot.TRIES)  # 다시 쓰기는 원래대로 medium
@@ -76,9 +76,11 @@ for i, q in enumerate(qs):
             sys.exit(f"호출 {used}번: 정한 수를 다 써서 멈춤")
         bot.SAVED.clear(); calls, log = [], io.StringIO(); step.clear()
         now_tries = [(m, LEVEL[v] if n < 2 else lv, s) for n, (m, lv, s) in enumerate(FIX)]
+        small = v == "K" and not (bot.broad(q["question"]) or bot.many(q["question"]))
+        bot.FULL, bot.MORE = (5, 10) if small else (8, 22)  # K = D와 같고, 답이 하나인 질문이면 공지를 덜 보여 주기
         if v in MODEL:
             now_tries = [(MODEL[v], LEVEL[v], 40)]
-        bot.MEMO = MEMO if v in "DEFGHIJ" else ""
+        bot.MEMO = MEMO if v in "DEFGHIJK" else ""
         heat = v  # E, F = D와 같고 temperature만 0, 0.5 (엉뚱한 낱말이 줄어드는지)
         row, t = {"id": q["id"], "type": q["type"], "v": v, "question": q["question"], "at": time.strftime("%H:%M:%S")}, time.time()
         try:
