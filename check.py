@@ -22,14 +22,18 @@ def table_money(text):
 
 # 답과 메모에 적힌 계산식("35,500원 x 3학점 x 2/3", "270,000원 x 0.5", "12,790원 x 33시간")을 직접 계산해서 맞는 금액만 모으기
 # 식에 나온 큰 수는 공지나 질문에 있는 금액이거나 앞에서 계산한 금액이어야 해
+TIMES = r"[x×X*]\s*\(?\s*\d{1,2}"
 NUMBER = r"[( ]*\d+(?:\.\d+)?[ )]*"
 SUM = re.compile(rf"{NUMBER}(?:[-+*/]{NUMBER})+")
 UNIT = r"(?<=\d)\s*(?:원|점|학점|학기|과목|개월|개|회|명|인|팀|번|일|주|시간|분)(?![가-힣])"
 
 def computed_money(text, known):
     text = re.sub(r"(\d[\d,]*(?:\.\d+)?)\s*만\s*(?:원|(?=\s*[-+x×X*/=)]))", lambda m: str(round(float(m[1].replace(",", "")) * 10000)), plain(text))
+    known = known | {round(k * int(p) / 100) for k in known for p in re.findall(r"(?<![\d.])(\d{1,2})\s*%", text)}  # "10% 추가 지원 10,000원"처럼 식 없이 쓴 비율
+    text = re.sub(r"(?<=[-+(])\s*\d{1,2}\s*%\s*[가-힣][가-힣 ]*(?=\d)", " ", text)
     text = re.sub(r"(\d+(?:\.\d+)?)\s*%", lambda m: f"{float(m[1]) / 100:g}", re.sub(r"(?<=\d),(?=\d{3})|[*]{2}", "", text))
-    text = re.sub(r"\s*[x×X]\s*(?=[\d(])", " * ", re.sub(UNIT, "", text)).replace(" / ", " ; ").replace("÷", "/").replace("−", "-")
+    text = re.sub(rf"({TIMES}) / (\d)", r"\1/\2", text).replace(" / ", " ; ")  # "x 2 / 3"은 나누기, 그 밖의 " / "는 메모의 구분선
+    text = re.sub(r"\s*[x×X]\s*(?=[\d(])", " * ", re.sub(UNIT, "", text)).replace("÷", "/").replace("−", "-")
     text = re.sub(r"(?<=\d)[ ]*\([가-힣 ]+\)|(?<=[-+*(])[ ]*[가-힣][가-힣 ]{0,14}(?=\d)", " ", text)  # "+ 입사비 60,000원"처럼 식에 낀 이름 빼기
     found = set()
     for _ in range(3):  # 앞에서 계산한 금액을 다시 쓴 식도 있으니까 몇 번 더 보기
@@ -67,6 +71,7 @@ TONE = "반말로 끝난 문장이 있음. 모두 존댓말로 써"
 # whole: 메모와 답 전체 (답을 한 줄씩 볼 때도 계산식은 전체에서 찾게)
 def problems(answer, ground, rows, now, question="", whole=""):
     mine, base, asked = facts_of(answer), facts_of(ground), facts_of(question)
+    mine["dates"] = facts_of(re.sub(rf"({TIMES})\s*/\s*\d{{1,2}}", r"\1", answer))["dates"]  # "x 2/3"은 2월 3일이 아님
     asked["times"] |= {(h + 12, m) for h, m in asked["times"] if h < 12}  # "오후 1시랑 3시"의 3시는 15:00
     base["dates"] |= computed_dates(asked["dates"], ground + question, now)
     base["dates"] |= {(now.month, now.day)} | {month_day(d) for r in rows for d in (r["start"], r["end"]) if d}
