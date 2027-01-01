@@ -26,6 +26,8 @@ EXAMPLES = [
     "졸업인증제 제출 마감일",
 ]
 
+# 휴대폰에서는 제목을 작게 하고, 낱말 가운데서 줄이 바뀌지 않게 하기
+st.markdown("<style>h1 {font-size: clamp(1.6rem, 7vw, 2.75rem) !important; word-break: keep-all;}</style>", unsafe_allow_html=True)
 st.title("✈️ KAU 공지 챗봇")
 st.caption("한국항공대 일반공지와 학사공지에서 찾아 답해요. AI라서 틀릴 수 있으니 중요한 내용은 원문에서 확인하세요.")
 

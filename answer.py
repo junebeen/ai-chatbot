@@ -7,7 +7,7 @@ import time
 from concurrent.futures import FIRST_COMPLETED, ThreadPoolExecutor, wait
 from google import genai
 from facts import TONE, asked_days, day_text, group, now_kst, problems, row_text, status
-from garble import lost_times, mend, strange
+from garble import lost_times, mend, strange, tidy
 from schedule import add_missing, broad, rows_between, rows_open
 from search import data, search
 from shorten import FRONT, many, many_open, needed, shorten
@@ -281,7 +281,7 @@ def answer(question, before=None, tell=lambda text: None):
     def ask_and_split(prompt, tries=TRIES):
         memo, text = ask_ai(prompt, rules, tries)
         text, used = split_sources(text, notices)
-        return memo, mend(text, source_text(used) + question), used
+        return memo, tidy(mend(text, source_text(used) + question)), used
     def source_text(used):
         return "\n".join("\n".join([n["title"], n["date"], n["body"], n.get("image_text", ""), n.get("file_text", ""), card_text(n, now)]) for n in used or notices[:FULL])
     memo, text, used = ask_and_split(prompt)
