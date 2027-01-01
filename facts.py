@@ -190,7 +190,7 @@ def problems(answer, ground, rows, now, question=""):
                 head = said[0] if len(said) == 1 else ""
             continue
         # "주의사항: 신청 종료 후 7/2까지 취소만 가능" 같은 줄은 규칙을 적은 것이라서 상태를 보지 않기
-        if re.match(r"[\s*•-]*(?:주의|유의|불이익|방법|문의)", line):
+        if re.match(r"[\s*•-]*(?:주의|유의|불이익|방법|문의)", line) or re.search("불가|취소됩|취소만|삭제|제적|할 수 없", line):
             continue
         if not said and head and item:
             said = [head]

@@ -10,6 +10,10 @@ MOST = 12  # 채워 넣는 일정은 12개까지
 COMMON = (r"끝나는|끝나|시작하는|시작되는|시작|초에?|중순|말에?|학사|일정|\d+|월|일|쯤|경|부터|까지|사이|안에|오늘|내일|모레|이번|다음|주에?|달|학교|마감|신청|제출|되는|하는|있는|"
           r"챙겨야|해야|할|거|것|게|뭐|뭐가|무엇|있어|있나|있을까|있지|알려|줘|주세요|요|다|전부|모두|나|이나|이랑|랑|에|은|는|이|가|을|를|[^가-힣a-zA-Z]")
 
+# "교내"라고 물으면 다른 기관의 공지는 빼기
+def wrong_owner(question, card):
+    return card["owner"] == "외부" and bool(re.search("교내|우리 ?학교", question))
+
 def broad(question):
     return not re.sub(COMMON, "", question)
 
@@ -36,7 +40,7 @@ def rows_open(question, notices, card_of, now):
         topics += ["대회", "공모전"]
     found = []
     for n in notices:
-        if any(w[:3] in n["title"] for w in topics):
+        if any(w[:3] in n["title"] for w in topics) and not wrong_owner(question, card_of(n)):
             left = [r for r in card_of(n)["rows"] if r["kind"] in TODO and r["actor"] in ("", "학생") and group(status(r, now)) != "마감"]
             found += [(n, r) for r in left[:1]]
     return found
@@ -74,6 +78,8 @@ def add_missing(text, picked, head, question, card_of, now):
         if re.search("마감|신청|제출", question) and r["kind"] not in TODO:
             continue
         if "학점교류" in n["title"] and "학점교류" not in question:
+            continue
+        if wrong_owner(question, card_of(n)):
             continue
         line = line_of(n, r, card_of(n), now)
         if not told("\n".join([text] + [m[0] for m in missing]), r):
