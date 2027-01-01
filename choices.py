@@ -59,3 +59,56 @@ def choices(question, notices, card_of, now, talking=False):
         options += [("일정", f"{topic} 일정이 언제야?"), ("방법", f"{topic} 방법이 어떻게 돼?")]
     options.append(("문의처", f"{topic} 문의는 어디로 해?"))
     return {"text": f"{topic}에 대해 더 알고 싶은 것을 골라 주세요.", "options": options[:MOST], "first": False}
+
+# ---------- 이어서 물어볼 질문: 답에 쓴 공지를 보고 아직 안 물은 것을 버튼으로 ----------
+ASKS = [("기간", "언제|며칠|까지|부터|기간|마감|일정|날짜", "신청 기간", "{} 언제부터 언제까지야?"),
+        ("방법", "방법|어떻게|어디|하려면|절차", "신청 방법", "{} 방법 알려줘"),
+        ("대상", "대상|자격|조건|누가|누구|되나|돼|가능", "대상과 조건", "{} 대상과 조건이 뭐야?"),
+        ("서류", "서류|준비물|뭐 내|제출", "필요한 서류", "{} 필요한 서류가 뭐야?"),
+        ("문의", "문의|전화|번호|연락", "문의처", "{} 문의는 어디로 해?")]
+
+# 공지 제목에서 이름만 남기기: "2027학년도 1학기 휴학 신청 안내" → "휴학 신청"
+def title_name(title):
+    name = re.sub(r"\([^)]*\)|\[[^\]]*\]|[★♣「」『』<>♥◆■※!]", " ", title)
+    name = re.sub(r"(?:20)?\d\d(?:학년도|년도|년|-)|[1-4]학기|제?[1-4]차|제(?=\s)|(?:관련|일정 및 절차)?\s*(?:안내문?|공고|알림|공지)(?=\s|$)|(?:모집|개최|실시|선발|운영|참여자|참가자|제출)?\s*(?:안내|공고)(?=\s|$)", " ", name)
+    return re.sub(r"\s*(?:기간|일정) 및 (?:방법|절차)$|\s+", lambda m: " " if m[0].isspace() else "", name).strip(" -~/,")
+
+def follow_ups(question, text, sources, notices, card_of):
+    if not sources or not re.search("[가-힣]", question) or re.match("공지에서 찾지 못했|정확한 내용을 확인하지", text):
+        return None
+    names = list(dict.fromkeys(title_name(s["title"]) for s in sources))
+    names = [name for name in names if 2 <= len(name) <= 24 and not re.search("명단|확정자|합격자", name)]
+    if len(names) >= 2:  # 여러 개를 알려 준 답이면 그중 하나를 골라 자세히 묻기
+        options = [(name, f"{name} 기간이랑 방법 자세히 알려줘") for name in names[:3]]
+        return {"text": "자세히 보고 싶은 것이 있나요?", "options": options, "first": False} if options else None
+    if not names:
+        return None
+    title = sources[0]["title"]
+    about = next((n for n in notices if n["title"] == title), None)
+    body = (about["body"] + about.get("image_text", "") + about.get("file_text", "")) if about else ""
+    # 공지에 답이 있을 만한 것만, 그리고 질문이나 답에서 이미 나온 것은 빼기
+    options = [(label, full.format(names[0])) for key, words, label, full in ASKS
+               if not re.search(words, question) and not re.search(rf"(?m)^\W*[가-힣 ]{{0,6}}{key}[가-힣 ]{{0,4}}\W*:", text)
+               and (key == "문의" or re.search(key, body))]
+    return {"text": "이어서 물어보기", "options": options[:3], "first": False} if options else None
+
+# ---------- 글자를 치는 동안 보여 줄 예상 질문: 공지 제목에 있는 주제만 ----------
+TOPICS = ["휴학", "복학", "재입학", "전과", "복수전공", "융합전공", "마이크로디그리", "학기재수", "초과학기", "조기졸업", "졸업인증제", "졸업", "수강신청", "수강지도상담", "계절학기", "학점교류",
+          "장학금", "등록금", "생활관", "기숙사", "교환학생", "어학연수", "글로벌 캠프", "동아리", "공모전", "멘토링", "사물함", "학생증", "예비군", "영어회화", "스피치 클리닉", "현장실습", "강의평가", "성적"]
+NOT_APPLY = {"성적": "성적 확인", "강의평가": "강의평가", "예비군": "예비군 훈련", "등록금": "등록금 분할납부", "졸업": "졸업"}  # 신청하는 일이 아닌 주제는 이 이름으로
+GENERAL = ["이번 주에 마감되는 신청이나 제출 알려줘", "다음 주에 마감되는 신청이나 제출 알려줘", "지금 신청할 수 있는 장학금 알려줘", "지금 신청할 수 있는 공모전 알려줘", "지금 신청할 수 있는 동아리 알려줘"]
+
+def suggestions(notices, card_of):
+    found = []
+    for topic in TOPICS:
+        key = {"기숙사": "생활관"}.get(topic, topic).replace(" ", "")
+        about = [n for n in notices if key in n["title"].replace(" ", "")]
+        if not about:
+            continue
+        if topic in NOT_APPLY:
+            found += [f"{NOT_APPLY[topic]} 일정이 언제야?", f"{NOT_APPLY[topic]} 방법 알려줘" if topic != "졸업" else "졸업 요건이 뭐야?"]
+            continue
+        kinds = {r["kind"] for n in about for r in card_of(n)["rows"] if r["actor"] in ("", "학생")}
+        name = topic if topic.endswith("신청") or "신청" not in kinds else topic + " 신청"
+        found += [f"{name} 언제부터 할 수 있어?", f"{name} 언제까지야?", f"{name} 어떻게 해?", f"{name} 누가 할 수 있어?"] if "신청" in kinds else [f"{topic} 일정이 언제야?", f"{topic} 방법 알려줘"]
+    return found + GENERAL

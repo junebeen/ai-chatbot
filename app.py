@@ -1,5 +1,6 @@
 import importlib
 import os
+import re
 import sys
 import streamlit as st
 
@@ -12,11 +13,11 @@ def load_answer(mark):
     for name in CODE:
         sys.modules.pop(name[:-3], None)
     importlib.invalidate_caches()
-    return importlib.import_module("answer"), importlib.import_module("choices").choices, importlib.import_module("view").readable
+    return importlib.import_module("answer"), importlib.import_module("choices"), importlib.import_module("view").readable, importlib.import_module("suggest").suggest
 
 CODE = sorted(name for name in os.listdir() if name.endswith(".py") and name != "app.py")
 FILES = ["data/data.json", "data/cards.json", "data/pieces.json", "data/vectors.json"] + CODE
-bot, choices, readable = load_answer(tuple(os.path.getmtime(name) for name in FILES))
+bot, choices, readable, suggest = load_answer(tuple(os.path.getmtime(name) for name in FILES))
 answer = bot.answer
 
 MAX_QUESTIONS = 30
@@ -33,7 +34,7 @@ if "chat" not in st.session_state:
 # 되물을지 정하기. 여기서 오류가 나도 답은 나가야 하니까 그냥 넘어가기
 def ask_again(question, before):
     try:
-        return choices(question, bot.data, bot.card_of, bot.now_kst(), talking=bool(before))
+        return choices.choices(question, bot.data, bot.card_of, bot.now_kst(), talking=bool(before))
     except Exception as e:
         print("되묻기 실패:", type(e).__name__)
 
@@ -42,16 +43,28 @@ def show(message):
         return
     with st.chat_message(message["role"]):
         # 대화에는 원래 답을 저장해 두고, 보여 줄 때만 읽기 쉽게 꾸미기
-        st.markdown(readable(message["text"], bot.now_kst().year) if message["role"] == "assistant" else message["text"])
-        for s in message.get("sources", []):
-            st.link_button("📄 " + s["title"], s["url"])
+        if message["role"] == "user":
+            st.markdown(message["text"])
+            return
+        text, more = readable(message["text"], bot.now_kst().year)
+        st.markdown(text)
+        if more:
+            with st.expander("⚠️ 주의사항 보기"):
+                st.markdown(more)
+        # 출처는 눈에 덜 띄게 작은 링크로 (제목의 [ ]가 링크 모양과 섞이지 않게 막기)
+        links = ["[" + re.sub(r"([\[\]*_~])", r"\\\1", s["title"].strip()) + "](" + s["url"] + ")" for s in message.get("sources", [])]
+        if links:
+            st.caption("📄 원문 공지  \n" + "  \n".join(links))
 
 for message in st.session_state.chat:
     show(message)
 
 # 3. 질문 받기
 question = st.chat_input("궁금한 걸 물어보세요", max_chars=300)
-# 모호한 질문이었으면 마지막 답 밑에서 되묻고, 누른 버튼을 다음 질문으로 쓰기
+# 글자를 치는 동안 예상 질문을 보여 주고, 누르면 그것을 질문으로 쓰기
+picked = suggest(choices.suggestions(bot.data, bot.card_of))
+question = question or picked
+# 마지막 답 밑에서 되묻거나 이어서 물어볼 질문을 보여 주고, 누른 버튼을 다음 질문으로 쓰기
 again = st.session_state.chat[-1].get("again") if st.session_state.chat else None
 if again and not question:
     with st.chat_message("assistant"):
@@ -81,7 +94,8 @@ if question:
         with st.status("공지를 찾고 있어요...") as box:
             try:
                 result = answer(question, before, tell=lambda text: box.update(label=text))
-                reply = {"role": "assistant", "text": result["answer"], "sources": result["sources"], "again": again}
+                reply = {"role": "assistant", "text": result["answer"], "sources": result["sources"],
+                         "again": again or choices.follow_ups(question, result["answer"], result["sources"], bot.data, bot.card_of)}
             except Exception as e:
                 print("답변 실패:", type(e).__name__)
                 reply = {"role": "assistant", "text": "지금은 답을 만들 수 없어요. 잠시 뒤 다시 물어봐 주세요."}
