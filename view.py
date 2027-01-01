@@ -30,6 +30,7 @@ def item(line):
     if inside and len(parts) == 1:
         parts = [inside[1]] + re.split(rf", ?(?={LABEL} ?:)", inside[2])
     if len(parts) > 1:
+        parts[1:] = sorted(parts[1:], key=lambda p: not re.match("마감|기간|일시", p))  # 마감일이 제일 먼저 보이게
         return [f"{space}- **{parts[0].rstrip(':')}**"] + [f"{space}    - {p}" for p in parts[1:]]
     name = re.fullmatch(r"([^:]{1,60}?) ?: +(.+)", body)
     if name and not re.search(r"\d$", name[1]):
@@ -43,8 +44,37 @@ def prose(line):
         found = [SPAN.sub(lambda m: f"**{m[0].strip()}**" + (" " if m[0].endswith(" ") else ""), s) for s in found]
     return "\n\n".join(found)
 
+# 4. "- 기간: ..."처럼 항목 이름이 있는 줄은 그림을 붙이고, 중요한 것(기간)부터 쓰기
+ICONS = [("기간|일정|일시|마감|시작|시간|날짜", "📅"), ("대상|자격|조건", "👤"), ("방법|절차|경로|메뉴", "📝"), ("서류|제출", "📎"), ("장소|제출처|위치", "📍"), ("금액|비용|지원|혜택|상금", "💰"), ("문의|연락", "📞"), ("주의|유의|불이익|참고", "⚠️")]
+
+def label_of(line):
+    found = re.fullmatch(r"- \*\*([^*]{1,20})\*\*: (.+)", line)
+    if not found:
+        return None
+    for rank, (words, icon) in enumerate(ICONS):
+        if re.match(rf"(?:신청|접수|제출|지원|모집|운영)? ?(?:{words})", found[1]):
+            return rank, icon, found[1], found[2]
+    return None
+
+# 항목 줄이 이어진 덩어리를 한 번에 꾸미기. 주의사항은 접어 둘 것(more)으로 따로 모으기
+def labels(block, more, alone):
+    found = [label_of(line) for line in block]
+    if len(block) < 2 or not all(found):
+        return block
+    lines = []
+    for rank, icon, name, value in sorted(found, key=lambda f: f[0]):
+        if icon == "⚠️" and alone:
+            more += [f"- {one}" for one in re.split(r"(?<=[다요]\.) +", value)]
+        else:
+            lines += [f"{icon} **{name}**  ", value, ""]
+    return lines
+
+# 내용 없이 시작하는 첫 줄 ("휴학 신청에 대한 안내는 다음과 같습니다.")
+EMPTY = re.compile(r"[^.\d]{0,40}(?:안내|내용|정보|사항|일정|방법)[은는이가]? ?(?:다음|아래)과 같(?:습니다|아요)[.:]?")
+
+# 돌려주는 것: (보여 줄 글, 접어 둘 글)
 def readable(text, year):
-    lines, was_item = [], False
+    lines, more, was_item = [], [], False
     for line in text.split("\n"):
         line = dates(line.rstrip(), year)
         is_item = bool(re.match(r"\s*[-*•]\s+\S", line))
@@ -56,9 +86,24 @@ def readable(text, year):
             if was_item:
                 lines.append("")
             head = re.fullmatch(r"(\d{1,2}\. .{1,60}|\[.{1,40}\])", line)  # "1. 졸업인증제 서류", "[제출만 남은 것]"은 작은 제목으로
-            lines.append(f"**{line.strip('[]')}**" if head else prose(line))
+            lines.append(f"##### {line.strip('[]')}" if head else prose(line))
         elif lines and lines[-1]:
             lines.append("")
         was_item = is_item
-    text = re.sub(r"(?<!\\)~", r"\~", "\n".join(lines))  # "~"가 취소선으로 바뀌지 않게
+    # 이어진 목록끼리 묶어서 꾸미기. 작은 제목이 여러 개면 주의사항이 어느 것의 것인지 헷갈리니까 접지 않기
+    alone = not any(line.startswith("#####") for line in lines)
+    out, block = [], []
+    for line in lines + [""]:
+        if line.startswith("- ") or (block and line.startswith("    ")):
+            block.append(line)
+        else:
+            out += labels(block, more, alone) + [line]
+            block = []
+    if more and out and EMPTY.fullmatch(out[0]) or (out and EMPTY.fullmatch(out[0]) and any(line.startswith("📅") for line in out)):
+        out = out[1:]
+    return mark("\n".join(out)), mark("\n".join(more))
+
+# 글자가 마크다운 기호로 잘못 읽히지 않게 하기
+def mark(text):
+    text = re.sub(r"(?<!\\)~", r"\~", re.sub(r"\n{3,}", "\n\n", text).strip())  # "~"가 취소선으로 바뀌지 않게
     return re.sub(r"\)\*\*(?=[가-힣])", ")\u2060**", text)  # "**10일(수)**부터"는 그대로 두면 별표가 보여서, 안 보이는 글자를 하나 넣기
