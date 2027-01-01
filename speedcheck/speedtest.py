@@ -17,7 +17,7 @@ if a.fake:
     os.environ["GEMINI_API_KEY"] = "fake"
 import answer as bot, search as finder
 
-LEVEL = {"A": "medium", "B": "low", "C": "minimal", "D": "low", "E": "low", "F": "low"}  # D = low + 답 앞에 메모 쓰기
+LEVEL = {"A": "medium", "B": "low", "C": "minimal", "D": "low", "E": "low", "F": "low", "G": "medium"}  # D = low + 답 앞에 메모 쓰기
 MEMO = bot.MEMO
 FIX = list(bot.TRIES)  # 다시 쓰기는 원래대로 medium
 calls, lock, step = [], threading.Lock(), {}
@@ -75,7 +75,7 @@ for i, q in enumerate(qs):
             sys.exit(f"호출 {used}번: 정한 수를 다 써서 멈춤")
         bot.SAVED.clear(); calls, log = [], io.StringIO(); step.clear()
         now_tries = [(m, LEVEL[v] if n < 2 else lv, s) for n, (m, lv, s) in enumerate(FIX)]
-        bot.MEMO = MEMO if v in "DEF" else ""
+        bot.MEMO = MEMO if v in "DEFG" else ""
         heat = v  # E, F = D와 같고 temperature만 0, 0.5 (엉뚱한 낱말이 줄어드는지)
         row, t = {"id": q["id"], "type": q["type"], "v": v, "question": q["question"], "at": time.strftime("%H:%M:%S")}, time.time()
         try:
