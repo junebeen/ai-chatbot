@@ -21,7 +21,18 @@ def mend(text, ground):
 
 # 목록의 칸 정리하기: "지금 신청할 수 있는 것: 없음" 같은 빈 칸은 빼고, 칸 제목에 붙은 "-"는 떼고 굵게 쓰기
 SLOT = r"(?:지금 신청할 수 있는 것|곧 시작하는 것|마감됐지만 참고할 것|신청은 끝나고 제출만 남은 것|제출만 남은 것)"
+# AI에게 보낸 글의 표시("→ 마감 전 (시작일은 안 적힘)", "[제출만 남음]")가 답에 그대로 나오면 떼거나 칸 제목으로 바꾸기
+STATE = r"[ \t]*→[ \t]*(?:(시작 전|마감(?! 전)|끝남)|지금 신청 중|지금 기간 안|마감 전|시작함)(?:[ \t]*\((?:시작일|마감일)은 안 적힘\))?(?:[ \t]*\[[^\]\n]{1,20}가 하는 일\])?(?=[ \t]*(?:[,.;/|)*]|$))"
+LABELS = {"새로 신청 가능": "지금 신청할 수 있는 것", "제출만 남음": "신청은 끝나고 제출만 남은 것"}
+def unlabel(text):
+    text = re.sub(STATE, lambda m: f" ({m[1]})" if m[1] else "", text, flags=re.M)
+    for label, title in LABELS.items():
+        text = re.sub(rf"(?m)^[ \t]*(?:[-•*]+[ \t]*)?[*]*\[?{label}\]?[*]*:?[*]*[ \t]*$", f"**{title}**", text)
+        text = re.sub(rf"\[{label}\]:?[ \t]*", f"({label}) ", text)
+    return text
+
 def tidy(text):
+    text = unlabel(text)
     text = re.sub(rf"(?m)^[ \t]*[-*•]*[ \t]*[*\[]*{SLOT}(?:\s*[/,]\s*{SLOT})*[*\]]*\s*:?\s*\(?없음\)?[.*]*[ \t]*(?:\n|$)", "", text)
     text = re.sub(rf"(?m)^[ \t]*(?:[-•]|\*(?!\*))[ \t]+[*]*({SLOT}(?:\([^)\n]*\))?)[*]*:?[ \t]*$", r"\n**\1**", text)
     return re.sub(r"\n{3,}", "\n\n", text).strip()
