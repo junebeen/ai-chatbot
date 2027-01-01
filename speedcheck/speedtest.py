@@ -17,7 +17,7 @@ if a.fake:
     os.environ["GEMINI_API_KEY"] = "fake"
 import answer as bot, search as finder
 
-LEVEL = {"A": "medium", "B": "low", "C": "minimal", "D": "low"}  # D = low + 답 앞에 메모 쓰기
+LEVEL = {"A": "medium", "B": "low", "C": "minimal", "D": "low", "E": "low"}  # D = low + 답 앞에 메모 쓰기
 MEMO = bot.MEMO
 FIX = list(bot.TRIES)  # 다시 쓰기는 원래대로 medium
 calls, lock, step = [], threading.Lock(), {}
@@ -32,7 +32,7 @@ def ask_once(prompt, rules, model, level, seconds):
             time.sleep(0.05); row["sec"] = 0.05
             return "휴학 신청은 2027. 2. 10.(수)부터예요.\n출처: 1"
         r = bot.client.interactions.create(model=model, system_instruction=rules, input=prompt,
-                                           generation_config={"thinking_level": level}, store=False, timeout=seconds)
+                                           generation_config={"thinking_level": level, **({"temperature": 0} if heat == "E" else {})}, store=False, timeout=seconds)
         u = r.usage
         row.update(sec=round(time.time() - t, 2), input=u.total_input_tokens, cached=u.total_cached_tokens,
                    thought=u.total_thought_tokens, output=u.total_output_tokens)
@@ -75,7 +75,8 @@ for i, q in enumerate(qs):
             sys.exit(f"호출 {used}번: 정한 수를 다 써서 멈춤")
         bot.SAVED.clear(); calls, log = [], io.StringIO(); step.clear()
         now_tries = [(m, LEVEL[v] if n < 2 else lv, s) for n, (m, lv, s) in enumerate(FIX)]
-        bot.MEMO = MEMO if v == "D" else ""
+        bot.MEMO = MEMO if v in "DE" else ""
+        heat = v  # E = D와 같고 temperature만 0 (엉뚱한 낱말이 줄어드는지)
         row, t = {"id": q["id"], "type": q["type"], "v": v, "question": q["question"], "at": time.strftime("%H:%M:%S")}, time.time()
         try:
             with contextlib.redirect_stdout(log):
