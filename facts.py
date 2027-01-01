@@ -11,6 +11,10 @@ def plain(text):
         text = text.replace(a, b)
     return text
 
+# "2억 4,500만원"과 "2억 3천만원"을 "24500만원"과 "23000만원"으로 쓰기
+def whole_won(text):
+    return re.sub(r"(\d+)\s*억\s*(\d[\d,]*)\s*(천)?\s*만\s*(?=원)", lambda m: f"{int(m[1]) * 10000 + int(m[2].replace(',', '')) * (1000 if m[3] else 1)}만", text)
+
 # 1. 글에 나온 것 모으기. 날짜는 (월, 일), 시간은 (시, 분), 금액은 원
 def facts_of(text):
     text = plain(text)
@@ -44,7 +48,7 @@ def facts_of(text):
         times.add((12, 0))
     money = set()
     size = {"": 1, "천": 1000, "만": 10000, "십만": 100000, "백만": 1000000, "천만": 10000000, "억": 100000000}
-    for number, unit, rest, thousand in re.findall(r"(\d[\d,]*(?:\.\d+)?)\s*(십만|백만|천만|억|만|천)?\s*(?:(\d[\d,]*)\s*(천)?\s*)?원", text):
+    for number, unit, rest, thousand in re.findall(r"(\d[\d,]*(?:\.\d+)?)\s*(십만|백만|천만|억|만|천)?\s*(?:(\d[\d,]*)\s*(천)?\s*)?원", whole_won(text)):
         value = float(number.replace(",", "") or 0) * size[unit]
         if rest and unit:
             value += int(rest.replace(",", "") or 0) * (1000 if thousand else 1)

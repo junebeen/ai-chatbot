@@ -1,7 +1,7 @@
 # 답이 공지와 맞는지 검사하는 코드 (AI 안 부름)
 import re
 from datetime import date, timedelta
-from facts import DAYS, facts_of, group, month_day, plain, status
+from facts import DAYS, facts_of, group, month_day, plain, status, whole_won
 
 # 답의 날짜, 시간, 금액, 전화번호, 메일이 근거 글에 있는지 + 요일과 상태가 계산과 같은지
 WORDS = [("시작 전", r"시작 ?전|시작되지 않|시작하지 않"),
@@ -28,8 +28,9 @@ SUM = re.compile(rf"{NUMBER}(?:[-+*/]{NUMBER})+")
 UNIT = r"(?<=\d)\s*(?:원|점|학점|학기|과목|개월|개|회|명|인|팀|번|일|주|시간|분)(?![가-힣])"
 
 def computed_money(text, known):
-    text = re.sub(r"(\d[\d,]*(?:\.\d+)?)\s*만\s*(?:원|(?=\s*[-+x×X*/=)]))", lambda m: str(round(float(m[1].replace(",", "")) * 10000)), plain(text))
-    known = known | {round(k * int(p) / 100) for k in known for p in re.findall(r"(?<![\d.])(\d{1,2})\s*%", text)}  # "10% 추가 지원 10,000원"처럼 식 없이 쓴 비율
+    text = re.sub(r"(\d[\d,]*(?:\.\d+)?)\s*만\s*(?:원|(?=\s*[-+x×X*/=)]))", lambda m: str(round(float(m[1].replace(",", "")) * 10000)), whole_won(plain(text)))
+    percent = {round(k * int(p) / 100) for k in known for p in re.findall(r"(?<![\d.])(\d{1,2})\s*%", text)}  # "10% 추가 지원 10,000원"처럼 식 없이 쓴 비율
+    known = known | percent
     text = re.sub(r"(?<=[-+(])\s*\d{1,2}\s*%\s*[가-힣][가-힣 ]*(?=\d)", " ", text)
     text = re.sub(r"(\d+(?:\.\d+)?)\s*%", lambda m: f"{float(m[1]) / 100:g}", re.sub(r"(?<=\d),(?=\d{3})|[*]{2}", "", text))
     text = re.sub(rf"({TIMES}) / (\d)", r"\1/\2", re.sub(r"(?<=[\d원]) / (?=\d{1,3}\s*(?:명|팀)?\s*=)", "/", text)).replace(" / ", " ; ")  # "x 2 / 3"과 "500,000원 / 5 ="은 나누기, 그 밖의 " / "는 메모의 구분선
@@ -48,7 +49,7 @@ def computed_money(text, known):
                 found.add(round(eval(sum_, {"__builtins__": {}})))  # SUM에 맞는 숫자와 + - * / ( )만 들어와
             except (SyntaxError, TypeError, ZeroDivisionError, OverflowError):
                 pass
-    return found
+    return found | percent
 
 # 질문의 날짜(오늘도)에 공지나 질문의 기간을 더하거나 뺀 날짜 모으기 ("3월 10일에 검사" + "4주 후" = 4월 7일)
 def computed_dates(asked, ground, now):
@@ -135,6 +136,8 @@ def problems(answer, ground, rows, now, question="", whole=""):
         if not said and head and item:
             said = [head]
         near = [r for r in rows if month_day(r["end"]) in days or month_day(r["start"]) in days]
+        if re.search(r"(?:중|전)이(?:던|었)", line) and said != ["마감"]:  # "6월 10일에 접수 중이던 것"은 지난날 이야기라서 오늘 상태와 견주지 않기
+            continue
         if len(said) == 1 and near and said[0] not in {group(status(r, now)) for r in near}:
             found.append(f"'{line.strip()[:60]}'의 상태가 틀림. 계산한 상태는 " + ", ".join(sorted({status(r, now) for r in near})))
     return found
