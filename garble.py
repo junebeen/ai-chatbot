@@ -59,7 +59,7 @@ def strange(text, near, known, question):
     text, asked = re.sub(r"https?://\S+|[\w.+-]+@[\w.-]+", " ", text), question.lower()
     found = [w for w in FOREIGN.findall(text) + LOOSE.findall(text) if w not in near and w not in question]
     found += [w for w in re.findall(r"[A-Za-z]{3,}", text) if w.lower() not in known and w.lower() not in asked]
-    found += [w for w in re.findall(r"(?<![\d가-힣])[가-힣]{2,}", text) if not any(x in known or x in asked for x in (w[:2], root(w))) and not same_start(w, asked) and not VERB.search(w)
+    found += [w for w in re.findall(r"(?<![\d가-힣])[가-힣]{2,}", text) if not any(x in known or x in asked for x in (w[:2], root(w), w[1:3] if w[0] == "총" else w[:2])) and not same_start(w, asked) and not VERB.search(w)
               and not (len(w) == 2 and w[1] == "야")]  # "따야", "써야"
     return [f"엉뚱한 말 '{w}'이(가) 섞임. 빼거나 바르게 써" for w in dict.fromkeys(found)]
 
