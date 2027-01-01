@@ -56,9 +56,11 @@ def same_name(name, text):
     return len(pairs(name) & pairs(text)) > len(pairs(name)) * 0.6
 
 # 3. 이 일정이 답에 이미 있는지: 같은 날짜가 있는 줄에 일정 이름이 많이 겹치면 있는 것으로 보기
-def told(text, r):
+# (신청, 제출, 납부는 일정 이름 대신 공지 제목으로 쓴 줄도 이미 말한 것으로 보기)
+def told(text, n, r):
     days = {month_day(r["end"]), month_day(r["start"])} - {None}
-    return any(days & facts_of(line)["dates"] and same_name(r["what"], line) for line in text.split("\n"))
+    names = [r["what"]] + ([n["title"]] if r["kind"] in TODO else [])
+    return any(days & facts_of(line)["dates"] and any(same_name(name, line) for name in names) for line in text.split("\n"))
 
 # 일정 한 줄: 이름만 봐서는 무엇인지 모르면 공지 제목도 쓰기
 def line_of(n, r, c, now):
@@ -83,8 +85,8 @@ def add_missing(text, picked, head, question, card_of, now):
         if wrong_owner(question, card_of(n)):
             continue
         line = line_of(n, r, card_of(n), now)
-        if not told("\n".join([text] + [m[0] for m in missing]), r):
-            missing.append((line, n))
+        if not told("\n".join([text] + [m[0] for m in missing]), n, r):
+            missing.append((line, n, r))
     if not missing:
         return text, []
     # 너무 많으면 우리 학교 것부터 남기고, 순서는 날짜대로 그대로
@@ -95,7 +97,8 @@ def add_missing(text, picked, head, question, card_of, now):
     if text.startswith("공지에서 찾지 못했어요"):
         return head + "\n" + "\n".join(lines), added
     # 채운 것이 있는데 "없어요"로 시작하면 앞뒤가 안 맞으니까, 채운 것을 앞에 쓰고 그 줄은 빼기
+    # (채운 것이 제출만 남은 것이면 "새로 신청할 수 있는 것은 없어요"가 맞으니까 그대로 두기)
     first, _, rest = text.partition("\n")
-    if re.search("찾지 못했|없어요|없습니다", first) and rest.strip():
+    if re.search("찾지 못했|없어요|없습니다", first) and rest.strip() and not ("신청" in first and all(m[2]["kind"] != "신청" for m in missing)):
         return head + "\n" + "\n".join(lines) + "\n\n" + rest.strip(), added
     return text + "\n\n" + head + "\n" + "\n".join(lines), added
