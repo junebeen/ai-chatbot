@@ -29,6 +29,7 @@ def computed_money(text, known):
     text = re.sub(r"(\d[\d,]*(?:\.\d+)?)\s*만\s*(?:원|(?=\s*[-+x×X*/=)]))", lambda m: str(round(float(m[1].replace(",", "")) * 10000)), plain(text))
     text = re.sub(r"(\d+(?:\.\d+)?)\s*%", lambda m: f"{float(m[1]) / 100:g}", re.sub(r"(?<=\d),(?=\d{3})|[*]{2}", "", text))
     text = re.sub(r"\s*[x×X]\s*(?=[\d(])", " * ", re.sub(UNIT, "", text)).replace("÷", "/").replace("−", "-")
+    text = re.sub(r"(?<=\d)\s*\((?=\s*[\d(])", " ; (", text)  # "71,000원(35,500원 x 2)"처럼 답이 식보다 먼저 나온 것 떼어 놓기
     found = set()
     for _ in range(3):  # 앞에서 계산한 금액을 다시 쓴 식도 있으니까 몇 번 더 보기
         for sum_ in SUM.findall(text):
