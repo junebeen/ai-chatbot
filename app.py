@@ -12,16 +12,17 @@ def load_answer(mark):
     for name in CODE:
         sys.modules.pop(name[:-3], None)
     importlib.invalidate_caches()
-    return importlib.import_module("answer").answer
+    return importlib.import_module("answer"), importlib.import_module("choices").choices, importlib.import_module("view").readable
 
 CODE = sorted(name for name in os.listdir() if name.endswith(".py") and name != "app.py")
 FILES = ["data/data.json", "data/cards.json", "data/pieces.json", "data/vectors.json"] + CODE
-answer = load_answer(tuple(os.path.getmtime(name) for name in FILES))
+bot, choices, readable = load_answer(tuple(os.path.getmtime(name) for name in FILES))
+answer = bot.answer
 
 MAX_QUESTIONS = 30
 
 # 휴대폰에서는 제목을 작게 하고, 낱말 가운데서 줄이 바뀌지 않게 하기
-st.markdown("<style>h1 {font-size: clamp(1.6rem, 7vw, 2.75rem) !important; word-break: keep-all;}</style>", unsafe_allow_html=True)
+st.markdown("<style>h1 {font-size: clamp(1.6rem, 7vw, 2.75rem) !important; word-break: keep-all;} [data-testid='stChatMessage'] :is(p, li) {word-break: keep-all; overflow-wrap: anywhere;}</style>", unsafe_allow_html=True)
 st.title("✈️ KAU 공지 챗봇")
 st.caption("한국항공대 일반공지와 학사공지에서 찾아 답해요.")
 
@@ -29,9 +30,19 @@ st.caption("한국항공대 일반공지와 학사공지에서 찾아 답해요.
 if "chat" not in st.session_state:
     st.session_state.chat = []
 
+# 되물을지 정하기. 여기서 오류가 나도 답은 나가야 하니까 그냥 넘어가기
+def ask_again(question, before):
+    try:
+        return choices(question, bot.data, bot.card_of, bot.now_kst(), talking=bool(before))
+    except Exception as e:
+        print("되묻기 실패:", type(e).__name__)
+
 def show(message):
+    if not message["text"]:  # 답 없이 되묻기만 한 것
+        return
     with st.chat_message(message["role"]):
-        st.markdown(message["text"])
+        # 대화에는 원래 답을 저장해 두고, 보여 줄 때만 읽기 쉽게 꾸미기
+        st.markdown(readable(message["text"], bot.now_kst().year) if message["role"] == "assistant" else message["text"])
         for s in message.get("sources", []):
             st.link_button("📄 " + s["title"], s["url"])
 
@@ -40,6 +51,15 @@ for message in st.session_state.chat:
 
 # 3. 질문 받기
 question = st.chat_input("궁금한 걸 물어보세요", max_chars=300)
+# 모호한 질문이었으면 마지막 답 밑에서 되묻고, 누른 버튼을 다음 질문으로 쓰기
+again = st.session_state.chat[-1].get("again") if st.session_state.chat else None
+if again and not question:
+    with st.chat_message("assistant"):
+        st.markdown(again["text"])
+        with st.container(horizontal=True):
+            for name, full in again["options"]:
+                if st.button(name, key=f"{len(st.session_state.chat)}-{name}"):
+                    question = full
 
 # 4. 답하기
 if question:
@@ -55,11 +75,13 @@ if question:
 
     if asked >= MAX_QUESTIONS:
         reply = {"role": "assistant", "text": "질문을 너무 많이 했어요. 잠시 뒤 새로고침하고 다시 물어봐 주세요."}
+    elif (again := ask_again(question, before)) and again["first"]:  # 무엇에 대한 질문인지 모르면 답하기 전에 되묻기
+        reply = {"role": "assistant", "text": "", "again": again}
     else:
         with st.status("공지를 찾고 있어요...") as box:
             try:
                 result = answer(question, before, tell=lambda text: box.update(label=text))
-                reply = {"role": "assistant", "text": result["answer"], "sources": result["sources"]}
+                reply = {"role": "assistant", "text": result["answer"], "sources": result["sources"], "again": again}
             except Exception as e:
                 print("답변 실패:", type(e).__name__)
                 reply = {"role": "assistant", "text": "지금은 답을 만들 수 없어요. 잠시 뒤 다시 물어봐 주세요."}
