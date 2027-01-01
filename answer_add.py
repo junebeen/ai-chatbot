@@ -92,7 +92,7 @@ def follow_ups(question, text, sources, notices, card_of):
     body = (about["body"] + about.get("image_text", "") + about.get("file_text", "")) if about else ""
     # 공지에 답이 있을 만한 것만, 그리고 질문이나 답에서 이미 나온 것은 빼기
     options = [(label, full.format(names[0])) for key, words, label, full in ASKS
-               if not re.search(words, question) and not re.search(rf"(?m)^\W*[가-힣 ]{{0,6}}{key}[가-힣 ]{{0,4}}\W*:", text)
+               if not re.search(words, question) and not re.search(rf"(?m)^\W*[가-힣 ]{{0,6}}{key}[가-힣 ]{{0,4}}\W*:|{key}[가-힣]{{0,2}}[은는] ", text)
                and (key == "문의" or re.search(key, body))]
     return {"text": "이어서 물어보기", "options": options[:3], "first": False} if options else None
 
@@ -131,16 +131,16 @@ export default function({ data, parentElement, setTriggerValue }) {
     const box = document.querySelector('[data-testid="stChatInput"]');
     const input = box && box.querySelector('textarea');
     if (!input) return;
-    const match = (typed) => {
+    const match = (typed, onlyStart) => {
       const all = plain(typed), words = typed.split(/\\s+/).map(plain).filter(Boolean);
       if (!all) return [];
-      const found = data.questions.filter((q) => plain(q) !== all && words.every((w) => plain(q).includes(w)));
+      const found = data.questions.filter((q) => plain(q) !== all && (onlyStart ? plain(q).startsWith(all) : words.every((w) => plain(q).includes(w))));
       found.sort((a, b) => plain(b).startsWith(all) - plain(a).startsWith(all));  // 친 글자로 시작하는 것부터
       return found.slice(0, 3);
     };
     const typed = input.value.trim();
-    let found = match(typed);
-    if (!found.length && typed.length > 1) found = match(typed.slice(0, -1));  // 한글은 "휴하"처럼 덜 친 글자가 있어서 마지막 글자를 빼고 한 번 더
+    let found = match(typed, typed.length < 2);  // 한 글자는 그 글자로 시작하는 것만 ("토"에 "멘토링"이 나오지 않게)
+    if (!found.length && typed.length > 1) found = match(typed.slice(0, -1), true);  // 한글은 "휴하"처럼 덜 친 글자가 있어서 마지막 글자를 빼고 한 번 더
     list.replaceChildren(...found.map((q) => {
       const row = document.createElement('div');
       row.textContent = q;

@@ -21,9 +21,11 @@ bot, add, readable = load_answer(tuple(os.path.getmtime(name) for name in FILES)
 answer = bot.answer
 
 MAX_QUESTIONS = 30
+VERSION = "1.0"  # 사이트를 새로 올릴 때 바꾸기. 질문 칸 아래에 작은 회색 글씨로 보여
 
 # 휴대폰에서는 제목을 작게 하고, 낱말 가운데서 줄이 바뀌지 않게 하기
 st.markdown("<style>h1 {font-size: clamp(1.6rem, 7vw, 2.75rem) !important; word-break: keep-all;} [data-testid='stChatMessage'] :is(p, li) {word-break: keep-all; overflow-wrap: anywhere;}</style>", unsafe_allow_html=True)
+st.markdown(f"<style>[data-testid='stBottomBlockContainer'] {{position: relative;}} [data-testid='stBottomBlockContainer']::after {{content: 'KAU 공지 챗봇 v{VERSION}'; position: absolute; left: 0; right: 0; bottom: 1.4rem; text-align: center; font-size: 0.6rem; color: #888;}}</style>", unsafe_allow_html=True)
 st.title("✈️ KAU 공지 챗봇")
 st.caption("한국항공대 일반공지와 학사공지에서 찾아 답해요.")
 
