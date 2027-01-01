@@ -10,7 +10,7 @@ import time
 from concurrent.futures import FIRST_COMPLETED, ThreadPoolExecutor, wait
 from google import genai
 from check import TONE, problems
-from facts import asked_days, day_text, group, now_kst, row_text, status
+from facts import asked_days, day_text, group, now_kst, row_text, said_days, status
 from garble import lost_times, mend, strange, tidy
 from schedule import add_missing, broad, rows_between, rows_open
 from search import data, search
@@ -37,7 +37,7 @@ RULES = """너는 한국항공대학교 공지를 찾아 주는 도우미야. [�
 # AI가 혼자 오래 생각하면(medium) 느려서, 생각은 끄고(low) 답 앞에 짧은 메모를 쓰게 하기. 메모는 떼고 답만 내보내
 MEMO = """
 - 답을 쓰기 전에 먼저 "[메모]"라고 쓰고 근거를 짧게 정리해. 그다음 줄에 "[답]"이라고 쓰고, 그 아래에 답과 출처를 써. 메모는 문장 말고 낱말로만 짧게 써.
-  1) 질문에서 물은 것을 하나씩 나누고, 물은 것마다 근거가 적힌 공지 번호와 거기 적힌 조건, 날짜, 시간, 금액을 그대로 옮겨 적어. 괄호나 ※에 적힌 예외("단, ~은 제외", "~은 모두 인정", "이후에도 가능")도 같이 옮겨 적고 답에 써. "오늘", "어제"는 날짜로 바꿔서 기간과 비교하고, 표에 * 같은 표시가 있으면 아래에 적힌 뜻도 찾아. 답에는 물은 것을 하나도 빠뜨리지 말고 시간까지 써.
+  1) 질문에서 물은 것을 하나씩 나누고, 물은 것마다 근거가 적힌 공지 번호와 거기 적힌 조건, 날짜, 시간, 금액을 그대로 옮겨 적어. 괄호나 ※에 적힌 예외("단, ~은 제외", "~은 모두 인정", "이후에도 가능")도 같이 옮겨 적고 답에 써. 조건은 바로 위아래 줄까지 읽고, 글이나 신청이 여러 개면 하나씩 날짜를 기간과 비교해서 "됨", "기간 지남"처럼 적어. 시각은 짐작하지 말고 다른 공지의 시간표에서라도 찾아. 표에 날짜가 여러 칸이면 칸마다 세고, 표에 * 같은 표시가 있으면 아래에 적힌 뜻도 찾아. 답에는 물은 것을 하나도 빠뜨리지 말고 시간까지 써.
   2) 점수, 학기, 학번처럼 조건을 비교해야 하면 "나머지는 안 됨"처럼 묶지 말고, 되는 후보를 표의 처음부터 끝까지 하나씩 맞춰 보고 "이름: 기준 700, 됨"처럼 적어. 금액을 물으면 계산식도 쓰는데, 표의 값이 "1시간당"이나 "1학점당"인지 표 제목부터 보고 곱해. 일한 시간과 시급처럼 곱할 수 있는 것이 다 있으면 곱한 금액까지 답에 써. 한도가 있으면 "한도 21 - 쓴 것 18 = 남은 것 3"처럼 남은 것까지 계산하고, 최대 금액은 계산한 값과 한도 중에 작은 것을 써. 겹치는 학점이 한도를 넘으면 넘은 만큼 빼고 총 몇 학점인지, 기준을 채우는지 적어.
   3) 여러 개를 찾는 질문이면 [그 밖에 날짜가 맞는 공지]와 코드가 고른 일정까지 끝까지 보고, 맞는 것의 번호와 이름을 빠짐없이 적어. 지금이라고 묻지 않았으면 마감된 것도 "마감"이라고 표시해서 넣어. "내야 하는 것"에는 돈뿐 아니라 서류 제출과 신청도 들어가."""
 
@@ -141,7 +141,7 @@ class Prompt:
     def __init__(self, question, before, now):
         self.question, self.before, self.now = question, before, now
         self.rules = RULES + MEMO + (TALK_RULES if before else "")
-        self.ask = f"오늘: {day_text(now.strftime('%Y-%m-%d'))} {now:%H:%M}\n[질문]\n{question}\n(질문이 반말이어도 한국어 답은 존댓말로 써)"
+        self.ask = f"오늘: {day_text(now.strftime('%Y-%m-%d'))} {now:%H:%M}\n{said_days(question, now)}[질문]\n{question}\n(질문이 반말이어도 한국어 답은 존댓말로 써)"
         if before:
             self.ask = f"[앞 대화]\n학생: {before['question']}\n챗봇: {before['answer'][:1500]}\n\n{self.ask}"
         self.pick()
