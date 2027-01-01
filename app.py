@@ -21,7 +21,7 @@ bot, add, readable = load_answer(tuple(os.path.getmtime(name) for name in FILES)
 answer = bot.answer
 
 MAX_QUESTIONS = 30
-VERSION = "1.0"  # 사이트를 새로 올릴 때 바꾸기. 질문 칸 아래에 작은 회색 글씨로 보여
+VERSION = "0.9"  # 질문 칸 아래에 작은 회색 글씨로 보여. 예선 제출 때 1.0, 그 뒤 작은 수정은 1.0.1, 새 기능은 1.1
 
 # 휴대폰에서는 제목을 작게 하고, 낱말 가운데서 줄이 바뀌지 않게 하기
 st.markdown("<style>h1 {font-size: clamp(1.6rem, 7vw, 2.75rem) !important; word-break: keep-all;} [data-testid='stChatMessage'] :is(p, li) {word-break: keep-all; overflow-wrap: anywhere;}</style>", unsafe_allow_html=True)
