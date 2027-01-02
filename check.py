@@ -12,9 +12,9 @@ NAMES = {"dates": "날짜", "times": "시간", "money": "금액", "phones": "전
 def show(key, x):
     return {"dates": lambda: f"{x[0]}월 {x[1]}일", "times": lambda: f"{x[0]}:{x[1]:02d}", "money": lambda: f"{x:,}원"}.get(key, lambda: x)()
 
-# 표에 "(단위: 원)"이나 "장학금 (원)"이라고만 쓰고 칸에는 숫자만 적은 금액 모으기
-def table_money(text):
-    found = set()
+# "원" 없이 숫자만 적은 금액 모으기: "최대 1,000,000 지급"처럼 쉼표가 있는 큰 수, 표에 "(단위: 원)"이나 "장학금 (원)"이라고 쓴 칸
+def bare_money(text):
+    found = {int(x.replace(",", "")) for x in re.findall(r"(?<![\d,.])\d{1,3}(?:,\d{3})+(?![\d,])(?!\s*(?:천|만|백만|억|명|인|개|건|점|부|권|장|대|회|시간|자|평|톤|km|m|㎡|%))", text)}
     for m in re.finditer(r"(?:단위\s*[:：]?|[가-힣]\s*\((?=\s*(?:천|만|백만)?\s*원\s*\)))\s*(천|만|백만)?\s*원", text):
         size = {"천": 1000, "만": 10000, "백만": 1000000}.get(m[1], 1)
         found |= {int(x.replace(",", "")) * size for x in re.findall(r"(?<![\d,])\d{1,3}(?:,\d{3})+(?![\d,])", text[m.end():m.end() + 800])}
@@ -94,7 +94,7 @@ def problems(answer, ground, rows, now, question="", whole=""):
     base["dates"] |= {(now.month, now.day)} | {month_day(d) for r in rows for d in (r["start"], r["end"]) if d}
     base["times"] |= {((h + 12) % 24, m) for h, m in base["times"] if h <= 12}  # "오후 3시"를 15:00로 쓴 것
     base["times"] |= {(h - 12, m) for h, m in base["times"] if h > 12}
-    base["money"] |= table_money(plain(ground))
+    base["money"] |= bare_money(plain(ground))
     base["money"] |= computed_money(whole or answer, base["money"] | asked["money"])
     found = [f"{name} {show(key, x)}이(가) 출처 공지에 없음"
              for key, name in NAMES.items() for x in sorted(mine[key] - base[key] - asked[key] - {0})]  # "0원"은 환불이 없다는 말
