@@ -119,7 +119,11 @@ def main():
     notices = {n["id"]: n for n in data}
     texts = {id: notice_text(n) for id, n in notices.items()}
     marks = {id: hashlib.sha256((RULES + text).encode()).hexdigest()[:16] for id, text in texts.items()}
-    cards = {id: c for id, c in cards.items() if id in marks and c["mark"] == marks[id]}
+    cards = {id: c for id, c in cards.items() if id in marks}
+    # 카드가 없거나, 카드를 만든 뒤에 글이 바뀐 공지인지. 바뀐 공지도 새 카드가 나올 때까지는 옛 카드를 그대로 쓰기
+    def stale(id):
+        return id not in cards or cards[id]["mark"] != marks[id]
+
     calls = [0]
 
     def save():
@@ -164,15 +168,15 @@ def main():
                     continue
                 new, old = {"mark": marks[id], **check(got[id], notices[id], texts[id])}, cards.get(id)
                 # 다시 읽은 카드는 틀린 줄이 줄고 맞는 줄이 안 줄었을 때만 바꾸기
-                if not old or (len(new["bad"]) < len(old["bad"]) and len(new["rows"]) >= len(old["rows"])):
+                if stale(id) or (len(new["bad"]) < len(old["bad"]) and len(new["rows"]) >= len(old["rows"])):
                     cards[id] = new
             save()
             print("카드", len(cards), "/", len(data), "| 부른 횟수", calls[0], flush=True)
 
-    read([id for id in texts if id not in cards])
-    read([id for id in texts if id not in cards])  # 답에서 빠진 공지 한 번 더
+    read([id for id in texts if stale(id)])
+    read([id for id in texts if stale(id)])  # 답에서 빠진 공지 한 번 더
     # 5. 틀린 줄이 있던 카드만 한 번 다시 읽히기
-    again = [id for id, c in cards.items() if c["bad"] and not c.get("again")]
+    again = [id for id, c in cards.items() if c["bad"] and not c.get("again") and not stale(id)]
     read(again, lambda id: "\n[지난번에 틀린 줄: " + "; ".join(b["what"] + " " + b["reason"] for b in cards[id]["bad"])[:600] + "]")
     for id in again:
         cards[id]["again"] = True

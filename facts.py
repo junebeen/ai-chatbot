@@ -93,11 +93,15 @@ def row_text(row, now):
     who = "" if row["actor"] in ("", "학생") else f" [{row['actor']}가 하는 일]"
     return f"{row['what']}: {when.strip()} → {status(row, now)}{who}"
 
-# 질문에 쓴 "어제", "내일"이 며칠인지: "질문의 어제 = 2026. 12. 31.(목), 오늘 = 2027. 1. 1.(금)". 없으면 빈 글
+# 질문에 쓴 "어제", "4월 말"이 며칠인지: "질문의 어제 = 2026. 12. 31.(목), 오늘 = 2027. 1. 1.(금)". 없으면 빈 글
 SAID = {"그저께": -2, "그제": -2, "어제": -1, "오늘": 0, "내일": 1, "모레": 2}
+PART = {"초": "1일~10일", "중순": "11일~20일", "말": "21일~마지막 날"}
 def said_days(question, now):
     found = [f"{word} = {day_text(str(now.date() + timedelta(days=n)))}" for word, n in SAID.items() if re.search(word + "(?! ?배움)", question)]
-    return "질문의 " + ", ".join(found) + "\n" if found else ""
+    text = "질문의 " + ", ".join(found) + "\n" if found else ""
+    for month, part in re.findall(r"(?<![\d.])(1[0-2]|[1-9])\s*월\s*(초|중순|말(?!고))", question):
+        text += f"질문의 {month}월 {part} = {month}월 {PART[part]} 사이의 어느 날. 그 사이에 기준이 바뀌면 하나만 고르지 말고 \"{month}월 며칠까지는 얼마, 며칠부터는 얼마\"처럼 모두 답하기\n"
+    return text
 
 # 3. 질문에 적힌 기간 찾기: "1월 10일부터 15일", "1/10~1/15", "이번 주", "내일" → (첫날, 끝날). 없으면 None
 def asked_days(question, now):
