@@ -1,4 +1,4 @@
-# AI가 답에 엉뚱한 낱말을 섞거나 시간을 빠뜨렸는지 보는 코드 (AI 안 부름)
+# AI가 답에 엉뚱한 낱말을 섞거나 시간이나 "또는"을 빠뜨렸는지 보는 코드 (AI 안 부름)
 import re
 
 WEEK = r"(?:\([월화수목금토일]\)|[월화수목금토일]요일)"
@@ -79,3 +79,16 @@ def lost_times(memo, text):
     timed, bare = days_of(memo)
     shown, empty = days_of(text)
     return [f"{m}월 {d}일 뒤에 공지에 적힌 시간이 빠짐. 시간까지 써" for m, d in sorted((timed - bare) & (empty - shown))]
+
+# 4. 공지의 "전공 과정 2개 이상 또는 교양 과정 1개"를 둘 다 필요한 것처럼 쓴 줄 찾기
+COUNT = r"([가-힣A-Za-z]{3,}) ?(\d+) ?(개|회|학점|점|시간)"
+EITHER = re.compile(COUNT + r"[^\n.|\d]{0,15}(?:또는|혹은)[^\n.|\d]{0,20}?" + COUNT)
+
+def lost_or(source, text):
+    found = []
+    for name1, n1, unit1, name2, n2, unit2 in set(EITHER.findall(source)):
+        for line in text.split("\n"):
+            both = all(name[-4:] in line and re.search(rf"(?<!\d){n} ?{unit}", line) for name, n, unit in ((name1, n1, unit1), (name2, n2, unit2)))
+            if both and not re.search(r"또는|혹은|하나만|중 ?하나|이나|거나|\bor\b", line):
+                found.append(f"{name1} {n1}{unit1}, {name2} {n2}{unit2}는 공지에 \"또는\"으로 이어져 있음. 둘 중 하나만 채우면 된다고 써")
+    return found
