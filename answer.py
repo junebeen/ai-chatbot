@@ -11,7 +11,7 @@ from concurrent.futures import FIRST_COMPLETED, ThreadPoolExecutor, wait
 from google import genai
 from check import TONE, problems
 from facts import asked_days, day_text, group, now_kst, row_text, said_days, status
-from garble import days_of, lost_or, lost_times, mend, strange, tidy
+from garble import days_of, lost_or, lost_times, mend, not_yet, strange, tidy
 from schedule import add_missing, broad, rows_between, rows_open
 from search import data, search
 from shorten import FRONT, many, many_open, needed, shorten
@@ -341,10 +341,10 @@ def check_and_fix(p, memo, text, used, tell):
     def check(text, used, whole):
         base = used or p.notices[:p.full]
         return problems(text, source_text(base, p.now), [r for n in base for r in card_of(n)["rows"]], p.now, p.ask, whole)
-    # 엉뚱한 말이 섞이거나, 메모에 있는 시간이나 "또는"이 빠진 것은 다시 쓰게만 하고, 줄을 빼지는 않기
+    # 엉뚱한 말이 섞이거나, 메모에 있는 시간이나 "또는"이 빠지거나, 지난 공지라는 말이 없는 것은 다시 쓰게만 하고, 줄을 빼지는 않기
     def slips(text, used):
         source = source_text(used or p.notices[:p.full], p.now)
-        return strange(text, source, ALL_TEXT, p.question) + lost_times(memo, text) + lost_or(source, text)
+        return strange(text, source, ALL_TEXT, p.question) + lost_times(memo, text) + lost_or(source, text) + not_yet(p.question, text, [n["title"] for n in used])
     whole = memo + "\n" + text
     wrong = check(text, used, whole) + slips(text, used)
     if not wrong:

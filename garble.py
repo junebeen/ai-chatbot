@@ -94,3 +94,15 @@ def lost_or(source, text):
             if both and not re.search(r"또는|혹은|하나만|중 ?하나|이나|거나|\bor\b", line):
                 found.append(f"{name1} {n1}{unit1}, {name2} {n2}{unit2}는 공지에 \"또는\"으로 이어져 있음. 둘 중 하나만 채우면 된다고 써")
     return found
+
+# 5. "2027년 여름"처럼 콕 집어 물었는데 다른 해의 공지로 답하면서, 아직 공지가 없다는 말을 안 한 것 찾기. titles: 출처 공지의 제목들
+TERM = re.compile(r"(20\d\d)(?:년|학년도)?\s*-?\s*(?:[12]학기|여름|하계|봄|가을)")
+
+def not_yet(question, text, titles):
+    asked = TERM.search(question)
+    if not asked or not titles or re.search(r"아직|올라오지 않|공지[가는]? 없", text):
+        return []
+    years = [re.findall(r"20\d\d", t) for t in titles]
+    if any(not y or max(y) >= asked[1] for y in years):  # 제목에 해가 없거나 물은 해의 공지면 괜찮아
+        return []
+    return [f"출처는 지난 공지인데 그 말이 없음. {asked[0]} 공지는 아직 없다고 먼저 말하고, 지난 공지의 내용은 몇 년도 것인지 밝혀서 써"]
