@@ -16,6 +16,8 @@ def mend(text, ground):
         print("뺀 낱말:", word)
         return m[1] + " "
     text = re.sub(rf"({WEEK})\s+([가-힣]{{1,6}})\s+(?={CLOCK})", drop, text)
+    # "신청 공은 아직 올라오지 않았습니다": 깨진 "공지는" 고치기
+    text = re.sub(r"(?<![가-힣])공정?은(?= 아직 (?:올라|나오|없))", "공지는", text)
     # "오후 3까지": 빠진 "시" 넣기
     return re.sub(r"((?:오전|오후) ?(?:1[0-2]|[1-9]))(?= ?(?:까지|부터))", r"\1시", text)
 
