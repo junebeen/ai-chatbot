@@ -1,0 +1,346 @@
+[
+ {
+  "id": "s3",
+  "type": "one",
+  "v": "D",
+  "question": "2025학년도 전기 졸업 기준으로 21학번 신입생은 SPACE 인증 몇 개 받아야 해? 꼭 받아야 하는 분야도 있어?",
+  "at": "19:26:22",
+  "first": "API",
+  "api": {
+   "sec": 5.5,
+   "answer": "2018학번 이후 신입생은 SPACE 인증 5개 분야 중 2개 이상을 받아야 하며, '글로벌소통역량인증'은 반드시 받아야 합니다.",
+   "sources": [
+    "https://kau.ac.kr/kaulife/acdnoti.php?code=s1201&page=2&mode=read&seq=10264",
+    "https://kau.ac.kr/kaulife/acdnoti.php?code=s1201&page=9&mode=read&seq=10184",
+    "https://kau.ac.kr/kaulife/acdnoti.php?code=s1201&page=8&mode=read&seq=10279",
+    "https://kau.ac.kr/kaulife/acdnoti.php?code=s1201&page=4&mode=read&seq=11032",
+    "https://kau.ac.kr/kaulife/acdnoti.php?code=s1201&page=1&mode=read&seq=11075"
+   ],
+   "gen_time": 5149,
+   "vercel": "icn1::icn1::7bwfr-1798885583522-b48846603696"
+  },
+  "answer": "2018학번 이후 신입생인 21학번 학생은 SPACE 인증 5개 분야 중 2개 이상을 받아야 하며, '글로벌소통역량인증'은 꼭 받아야 합니다.",
+  "sources": [
+   "SPACE 졸업인증제 관련 변동 사항 안내 (2026.02.) https://kau.ac.kr/kaulife/acdnoti.php?code=s1201&page=2&mode=read&seq=10264",
+   "2025학년도 전기(제69회) 졸업 확정자 공지 https://kau.ac.kr/kaulife/acdnoti.php?code=s1201&page=9&mode=read&seq=10184",
+   "2026학년도 1학기 졸업인증 제출 관련 안내(마감) https://kau.ac.kr/kaulife/acdnoti.php?code=s1201&page=8&mode=read&seq=10279",
+   "2026학년도 2학기 졸업인증 제출 관련 안내(~1/10) https://kau.ac.kr/kaulife/acdnoti.php?code=s1201&page=1&mode=read&seq=11075",
+   "2026 편입생 오리엔테이션 실시 안내 https://kau.ac.kr/kaulife/acdnoti.php?code=s1201&page=9&mode=read&seq=10198"
+  ],
+  "sec": 3.15,
+  "step": {
+   "question_vector": 0.56,
+   "search": 0.602,
+   "problems": 0.031
+  },
+  "calls": [
+   {
+    "model": "gemini-3.5-flash-lite",
+    "level": "low",
+    "chars": 30070,
+    "fix": false,
+    "sec": 2.5,
+    "input": 21372,
+    "cached": 18401,
+    "thought": 0,
+    "output": 155,
+    "raw": "[메모]\nSPACE 인증 개수: 공지 2, 5 (2018학번 이후 신·편입학생은 SPACE인증 5개 분야 중 2개 이상 인증)\n필수 분야: 공지 1, 2, 3, 5, 8 ('글로벌소통역량인증'은 필수 인증)\n\n[답]\n2018학번 이후 신입생인 21학번 학생은 SPACE 인증 5개 분야 중 2개 이상을 받아야 하며, '글로벌소통역량인증'은 꼭 받아야 합니다.\n\n출처: 1, 2, 3, 5, 8"
+   }
+  ],
+  "log": []
+ },
+ {
+  "id": "s7",
+  "type": "one",
+  "v": "D",
+  "question": "2026년 1학기 폐강 예상 목록은 언제 기준이었고 실제 폐강은 언제 인원으로 결정했어?",
+  "at": "19:26:40",
+  "first": "PC",
+  "answer": "2026년 1학기 폐강 예상 목록은 2026년 3월 6일 금요일 오전 10시 기준이었고, 실제 폐강은 수강신청 변경기간 종료 직후인 2026년 3월 9일 월요일 17시의 수강신청 인원으로 결정되었습니다.",
+  "sources": [
+   "[2026학년도 1학기] 폐강 예상 교과목 안내 https://kau.ac.kr/kaulife/acdnoti.php?code=s1201&page=8&mode=read&seq=10309"
+  ],
+  "sec": 2.31,
+  "step": {
+   "question_vector": 0.499,
+   "search": 0.538,
+   "problems": 0.005
+  },
+  "calls": [
+   {
+    "model": "gemini-3.5-flash-lite",
+    "level": "low",
+    "chars": 34537,
+    "fix": false,
+    "sec": 1.76,
+    "input": 25998,
+    "cached": 0,
+    "thought": 0,
+    "output": 221,
+    "raw": "[메모]\n- 폐강 예상 목록 기준 시점: 2026년 1학기 폐강 예상 교과목 안내 공고(공지 1)에 따라 2026. 03. 06.(금) 오전 10시 기준임.\n- 실제 폐강 결정 시점: 수강신청 변경기간 종료 직후인 2026. 03. 09.(월) 17시의 수강신청 인원을 기준으로 최종 확정됨(공지 1).\n- 출처: 공지 1\n\n[답]\n2026년 1학기 폐강 예상 목록은 2026년 3월 6일 금요일 오전 10시 기준이었고, 실제 폐강은 수강신청 변경기간 종료 직후인 2026년 3월 9일 월요일 17시의 수강신청 인원으로 결정되었습니다.\n\n출처: 1"
+   }
+  ],
+  "log": [],
+  "api": {
+   "sec": 2.16,
+   "answer": "2026년 1학기 폐강 예상 목록은 2026년 3월 6일 금요일 오전 10시 기준이었고, 실제 폐강은 수강신청 변경기간 종료 직후인 2026년 3월 9일 월요일 오후 5시의 수강신청 인원으로 결정했습니다.",
+   "sources": [
+    "https://kau.ac.kr/kaulife/acdnoti.php?code=s1201&page=8&mode=read&seq=10309"
+   ],
+   "gen_time": 1868,
+   "vercel": "icn1::icn1::nmg5s-1798885603428-e11ee4e35be4"
+  }
+ },
+ {
+  "id": "s21",
+  "type": "one",
+  "v": "D",
+  "question": "2027년 1월 영어 클리닉 신청했는데 발음이랑 스피킹 둘 다 온라인 상담 가능해?",
+  "at": "19:26:53",
+  "first": "API",
+  "api": {
+   "sec": 2.08,
+   "answer": "발음 클리닉은 오프라인 진행이 필수여서 온라인 상담만으로는 불가능하며, 스피킹 클리닉은 상황에 따라 온라인 상담이 가능합니다.",
+   "sources": [
+    "https://kau.ac.kr/kaulife/notice.php?code=s1101&page=1&mode=read&seq=11624"
+   ],
+   "gen_time": 1805,
+   "vercel": "icn1::icn1::bs5ws-1798885614558-f985dd93dd66"
+  },
+  "answer": "발음 클리닉은 오프라인 진행이 필수이며, 스피킹 클리닉만 상황별 온라인 상담이 가능합니다.",
+  "sources": [
+   "[미래교육혁신원 교수학습센터] 2027년 1월 영어 스피치(스피킹/발음) 클리닉 참여자 모집 https://kau.ac.kr/kaulife/notice.php?code=s1101&page=1&mode=read&seq=11624"
+  ],
+  "sec": 1.69,
+  "step": {
+   "question_vector": 0.435,
+   "search": 0.473,
+   "problems": 0.001
+  },
+  "calls": [
+   {
+    "model": "gemini-3.5-flash-lite",
+    "level": "low",
+    "chars": 14619,
+    "fix": false,
+    "sec": 1.21,
+    "input": 9965,
+    "cached": 7919,
+    "thought": 0,
+    "output": 75,
+    "raw": "[메모]\n발음, 스피킹, 온라인 상담, 공지 1, 스피킹만 온라인 가능(발음은 오프라인 필수)\n\n[답]\n발음 클리닉은 오프라인 진행이 필수이며, 스피킹 클리닉만 상황별 온라인 상담이 가능합니다.\n출처: 1"
+   }
+  ],
+  "log": []
+ },
+ {
+  "id": "s33",
+  "type": "one",
+  "v": "D",
+  "question": "2026년 우수 수업 수기 공모전에 여름 계절학기에 들은 AI 활용 수업으로도 응모할 수 있었어?",
+  "at": "19:27:06",
+  "first": "PC",
+  "answer": "아니요, 응모할 수 없었습니다. 계절학기 수업은 제외되었습니다.",
+  "sources": [
+   "2026학년도 우수 수업 수기 공모전 개최 안내(학부 재학생 및 휴학생 대상) https://kau.ac.kr/kaulife/notice.php?code=s1101&page=3&mode=read&seq=11384"
+  ],
+  "sec": 2.11,
+  "step": {
+   "question_vector": 0.483,
+   "search": 0.524,
+   "problems": 0.002
+  },
+  "calls": [
+   {
+    "model": "gemini-3.5-flash-lite",
+    "level": "low",
+    "chars": 25024,
+    "fix": false,
+    "sec": 1.57,
+    "input": 17492,
+    "cached": 0,
+    "thought": 0,
+    "output": 139,
+    "raw": "[메모]\n질문: 2026년 우수 수업 수기 공모전 여름 계절학기 AI 활용 수업 응모 가능 여부\n근거: 공지 1\n내용: 2026학년도 1학기 또는 2학기에 수강한 수업 관련 내용만 공모 주제로 인정되며, 계절학기 수업은 제외되었습니다.\n답: 응모할 수 없었습니다. 계절학기 수업은 제외되었기 때문입니다.\n\n[답]\n아니요, 응모할 수 없었습니다. 계절학기 수업은 제외되었습니다.\n\n출처: 1"
+   }
+  ],
+  "log": [],
+  "api": {
+   "sec": 2.13,
+   "answer": "아니요, 공모 주제에 2026학년도 1학기 또는 2학기에 수강한 수업으로 한정되어 있으며 계절학기 수업은 제외한다고 적혀 있어서 응모할 수 없었습니다.",
+   "sources": [
+    "https://kau.ac.kr/kaulife/notice.php?code=s1101&page=3&mode=read&seq=11384"
+   ],
+   "gen_time": 1728,
+   "vercel": "icn1::icn1::pzhj7-1798885629562-f150747205ac"
+  }
+ },
+ {
+  "id": "s46",
+  "type": "one",
+  "v": "D",
+  "question": "2026년 1학기 숭실대 학점교류 때 장바구니에 담은 과목은 자동 신청됐어? 본수강신청은 언제였어?",
+  "at": "19:27:19",
+  "first": "API",
+  "api": {
+   "sec": 1.8,
+   "answer": "2026년 1학기 숭실대 학점교류 때 장바구니(예비수강신청)에 담은 과목은 자동으로 수강신청 되지 않으며, 반드시 수강신청 기간에 직접 신청해야 했습니다. 본수강신청 기간은 2026년 2월 26일(목) 10:00 ~ 15:00이었습니다.",
+   "sources": [
+    "https://kau.ac.kr/kaulife/acdnoti.php?code=s1201&page=9&mode=read&seq=10172"
+   ],
+   "gen_time": 1710,
+   "vercel": "icn1::icn1::6pjhj-1798885640571-473fcc232e7a"
+  },
+  "answer": "2026년 1학기 숭실대 학점교류 때 장바구니에 담은 과목은 자동으로 수강신청 되지 않으므로 반드시 수강신청 기간에 직접 수강신청해야 했습니다. 본수강신청 기간은 2026. 2. 26.(목) 10:00 ~ 15:00였습니다.",
+  "sources": [
+   "2026학년도 1학기 학점교류 수강안내(숭실대) https://kau.ac.kr/kaulife/acdnoti.php?code=s1201&page=9&mode=read&seq=10172"
+  ],
+  "sec": 1.97,
+  "step": {
+   "question_vector": 0.567,
+   "search": 0.608,
+   "problems": 0.002
+  },
+  "calls": [
+   {
+    "model": "gemini-3.5-flash-lite",
+    "level": "low",
+    "chars": 24310,
+    "fix": false,
+    "sec": 1.35,
+    "input": 18124,
+    "cached": 16075,
+    "thought": 0,
+    "output": 203,
+    "raw": "[메모]\n장바구니 자동 신청 여부: 공지 1 첨부파일 - 예비수강신청(장바구니) - 자동으로 수강신청 되지 않으므로 반드시 수강신청 기간에 직접 수강신청 해야 함\n본수강신청 일시: 공지 1 첨부파일 - 2026. 2. 26.(목) 10:00 ~ 15:00\n\n[답]\n2026년 1학기 숭실대 학점교류 때 장바구니에 담은 과목은 자동으로 수강신청 되지 않으므로 반드시 수강신청 기간에 직접 수강신청해야 했습니다. 본수강신청 기간은 2026. 2. 26.(목) 10:00 ~ 15:00였습니다.\n\n출처: 1"
+   }
+  ],
+  "log": []
+ },
+ {
+  "id": "s60",
+  "type": "one",
+  "v": "D",
+  "question": "2026년 10월 Quantum-HPC 세미나에서 엔비디아 발표는 몇 시부터 몇 시까지였어? 현장 발표였어, 줌 발표였어?",
+  "at": "19:27:32",
+  "first": "PC",
+  "answer": "2026년 10월 Quantum-HPC 세미나에서 엔비디아 발표는 16:00부터 16:30까지였고, 줌(Zoom) 발표였습니다.",
+  "sources": [
+   "[차세대통신 혁신융합대학사업단] 2026년 Quantum-HPC 첨단 기술 세미나 참가 신청 안내 https://kau.ac.kr/kaulife/notice.php?code=s1101&page=5&mode=read&seq=11283"
+  ],
+  "sec": 1.65,
+  "step": {
+   "question_vector": 0.457,
+   "search": 0.498,
+   "problems": 0.001
+  },
+  "calls": [
+   {
+    "model": "gemini-3.5-flash-lite",
+    "level": "low",
+    "chars": 15158,
+    "fix": false,
+    "sec": 1.14,
+    "input": 9817,
+    "cached": 0,
+    "thought": 0,
+    "output": 95,
+    "raw": "[메모]\n엔비디아 발표: 공지 1, 16:00 ~ 16:30, 줌 발표(Zoom)\n\n[답]\n2026년 10월 Quantum-HPC 세미나에서 엔비디아 발표는 16:00부터 16:30까지였고, 줌(Zoom) 발표였습니다.\n\n출처: 1"
+   }
+  ],
+  "log": [],
+  "api": {
+   "sec": 2.54,
+   "answer": "2026년 10월 Quantum-HPC 세미나에서 엔비디아 발표는 16:00부터 16:30까지였고, 줌(Zoom) 발표였습니다.",
+   "sources": [
+    "https://kau.ac.kr/kaulife/notice.php?code=s1101&page=5&mode=read&seq=11283"
+   ],
+   "gen_time": 2345,
+   "vercel": "icn1::icn1::s8xft-1798885655110-6ef7668fc921"
+  }
+ },
+ {
+  "id": "s64",
+  "type": "one",
+  "v": "D",
+  "question": "2026년 8월 재학생 대상 첨단드론 교육 신청할 때 운전면허증이 없으면 대신 무슨 서류를 내야 했어?",
+  "at": "19:27:45",
+  "first": "API",
+  "api": {
+   "sec": 1.97,
+   "answer": "운전면허증이 없으면 운전면허 응시용 신체검사서를 대신 내야 했습니다.",
+   "sources": [
+    "https://kau.ac.kr/kaulife/notice.php?code=s1101&page=11&mode=read&seq=10979"
+   ],
+   "gen_time": 1754,
+   "vercel": "icn1::icn1::s8xft-1798885666679-bc214330b921"
+  },
+  "answer": "운전면허증이 없으면 운전면허 응시용 신체검사서를 내야 했습니다.",
+  "sources": [
+   "[항공드론 혁신융합대학사업단] 재학생 대상 첨단드론 전문인력 양성과정 모집(~8/7까지) https://kau.ac.kr/kaulife/notice.php?code=s1101&page=11&mode=read&seq=10979"
+  ],
+  "sec": 1.58,
+  "step": {
+   "question_vector": 0.426,
+   "search": 0.467,
+   "problems": 0.002
+  },
+  "calls": [
+   {
+    "model": "gemini-3.5-flash-lite",
+    "level": "low",
+    "chars": 26053,
+    "fix": false,
+    "sec": 1.1,
+    "input": 17466,
+    "cached": 15417,
+    "thought": 0,
+    "output": 70,
+    "raw": "[메모]\n운전면허증 대신, 공지 1: 운전면허 응시용 신체검사서(나이 무관)\n\n[답]\n운전면허증이 없으면 운전면허 응시용 신체검사서를 내야 했습니다.\n출처: 1"
+   }
+  ],
+  "log": []
+ },
+ {
+  "id": "s96",
+  "type": "one",
+  "v": "D",
+  "question": "2026년 창원 드론 사진 공모전에서 비행 승인이 필요 없는 지역에서 찍었어도 항공 촬영신청서는 내야 했어?",
+  "at": "19:27:58",
+  "first": "PC",
+  "answer": "네, 비행 승인이 필요 없는 지역에서 찍었더라도 항공 촬영신청서는 비행 승인 여부와 상관없이 반드시 내야 했습니다.",
+  "sources": [
+   "「2026 창원 드론산업 활성화 숏폼·사진 공모전」개최 안내 https://kau.ac.kr/kaulife/notice.php?code=s1101&page=19&mode=read&seq=10528"
+  ],
+  "sec": 1.91,
+  "step": {
+   "question_vector": 0.47,
+   "search": 0.51,
+   "problems": 0.005
+  },
+  "calls": [
+   {
+    "model": "gemini-3.5-flash-lite",
+    "level": "low",
+    "chars": 24813,
+    "fix": false,
+    "sec": 1.39,
+    "input": 16695,
+    "cached": 0,
+    "thought": 0,
+    "output": 90,
+    "raw": "[메모]\n창원 드론 사진 공모전, 비행 승인 필요 없는 지역, 항공 촬영신청서 제출 여부: 공지 1, 비행 승인 여부와 상관없이 반드시 제출\n\n[답]\n네, 비행 승인이 필요 없는 지역에서 찍었더라도 항공 촬영신청서는 비행 승인 여부와 상관없이 반드시 내야 했습니다.\n\n출처: 1"
+   }
+  ],
+  "log": [],
+  "api": {
+   "sec": 2.02,
+   "answer": "네, 비행 승인이 필요 없는 지역에서 찍었어도 항공 촬영신청서는 반드시 내야 했습니다.",
+   "sources": [
+    "https://kau.ac.kr/kaulife/notice.php?code=s1101&page=19&mode=read&seq=10528"
+   ],
+   "gen_time": 1814,
+   "vercel": "icn1::icn1::59pl5-1798885681129-94fc9a341e7e"
+  }
+ }
+]
