@@ -1,0 +1,130 @@
+[
+ {
+  "id": "w1",
+  "type": "one",
+  "v": "D",
+  "question": "2026년 NCCOSS 서포터즈 4기 장학금은 한 학기에 최대 얼마야? 다 똑같이 받아?",
+  "at": "17:22:26",
+  "answer": "2026년 NCCOSS 서포터즈 4기 장학금은 학기당 최대 1,000,000원이며, 활동에 따라 차등 지급되므로 모두 똑같이 받지 않습니다.",
+  "sources": [
+   "[차세대통신 혁신융합대학사업단]「NCCOSS 서포터즈 4기」모집 안내 (~3/15) https://kau.ac.kr/kaulife/notice.php?code=s1101&page=25&mode=read&seq=10285"
+  ],
+  "sec": 5.87,
+  "step": {
+   "question_vector": 0.617,
+   "search": 0.662,
+   "problems": 0.007
+  },
+  "calls": [
+   {
+    "model": "gemini-3.5-flash-lite",
+    "level": "low",
+    "chars": 24375,
+    "fix": false,
+    "sec": 5.18,
+    "input": 16527,
+    "cached": 0,
+    "thought": 0,
+    "output": 134,
+    "raw": "[메모]\n질문: 2026년 NCCOSS 서포터즈 4기 장학금 한 학기 최대 금액, 차등 지급 여부\n근거: 공지 1\n내용: 학기당 최대 1,000,000 지급, 활동에 따른 차등 지급\n\n[답]\n2026년 NCCOSS 서포터즈 4기 장학금은 학기당 최대 1,000,000원이며, 활동에 따라 차등 지급되므로 모두 똑같이 받지 않습니다.\n\n출처: 1"
+   }
+  ],
+  "log": []
+ },
+ {
+  "id": "w2",
+  "type": "one",
+  "v": "D",
+  "question": "2026년 2월 개정된 SPACE 졸업인증에서 A영역 채우려면 마이크로디그리 전공이랑 교양 각각 몇 개가 필요해?",
+  "at": "17:22:35",
+  "answer": "SPACE 졸업인증 A영역을 채우려면 전공 마이크로디그리는 2개 이상, 교양 마이크로디그리는 1개가 필요해요.",
+  "sources": [
+   "SPACE 졸업인증제 관련 변동 사항 안내 (2026.02.) https://kau.ac.kr/kaulife/acdnoti.php?code=s1201&page=2&mode=read&seq=10264"
+  ],
+  "sec": 4.35,
+  "step": {
+   "question_vector": 0.424,
+   "search": 0.465,
+   "problems": 0.005
+  },
+  "calls": [
+   {
+    "model": "gemini-3.5-flash-lite",
+    "level": "low",
+    "chars": 24493,
+    "fix": false,
+    "sec": 3.87,
+    "input": 16499,
+    "cached": 0,
+    "thought": 0,
+    "output": 97,
+    "raw": "[메모]\nA영역 마이크로디그리 - 전공마이크로디그리 2개 이상 이수 또는 교양마이크로디그리 1개 이수, 공지 1\n\n[답]\nSPACE 졸업인증 A영역을 채우려면 전공 마이크로디그리는 2개 이상, 교양 마이크로디그리는 1개가 필요해요.\n\n출처: 1"
+   }
+  ],
+  "log": []
+ },
+ {
+  "id": "w3",
+  "type": "one",
+  "v": "D",
+  "question": "2026년 2월 개정된 SPACE 졸업인증에서 A영역 채우려면 마이크로디그리 전공이랑 교양 각각 몇 개가 필요해?",
+  "at": "17:22:44",
+  "answer": "2026년 2월 개정된 SPACE 졸업인증에서 A영역을 채우려면 전공 마이크로디그리는 2개 이상, 교양 마이크로디그리는 1개가 필요합니다.",
+  "sources": [
+   "SPACE 졸업인증제 관련 변동 사항 안내 (2026.02.) https://kau.ac.kr/kaulife/acdnoti.php?code=s1201&page=2&mode=read&seq=10264"
+  ],
+  "sec": 5.19,
+  "step": {
+   "question_vector": 0.5,
+   "search": 0.541,
+   "problems": 0.006
+  },
+  "calls": [
+   {
+    "model": "gemini-3.5-flash-lite",
+    "level": "low",
+    "chars": 24493,
+    "fix": false,
+    "sec": 4.63,
+    "input": 16499,
+    "cached": 14450,
+    "thought": 0,
+    "output": 120,
+    "raw": "[메모]\n- SPACE 졸업인증제 A영역 마이크로 디그리 이수 기준: 전공 마이크로디그리 2개 이상 이수 또는 교양 마이크로디그리 1개 이수 (출처: 1)\n\n[답]\n2026년 2월 개정된 SPACE 졸업인증에서 A영역을 채우려면 전공 마이크로디그리는 2개 이상, 교양 마이크로디그리는 1개가 필요합니다.\n\n출처: 1"
+   }
+  ],
+  "log": []
+ },
+ {
+  "id": "w4",
+  "type": "one",
+  "v": "D",
+  "question": "2026년 2월 개정된 SPACE 졸업인증에서 A영역 채우려면 마이크로디그리 전공이랑 교양 각각 몇 개가 필요해?",
+  "at": "17:22:53",
+  "answer": "2026년 2월 개정된 SPACE 졸업인증에서 A영역을 채우려면 전공 마이크로디그리는 2개 이상, 교양 마이크로디그리는 1개가 필요합니다.",
+  "sources": [
+   "SPACE 졸업인증제 관련 변동 사항 안내 (2026.02.) https://kau.ac.kr/kaulife/acdnoti.php?code=s1201&page=2&mode=read&seq=10264"
+  ],
+  "sec": 4.97,
+  "step": {
+   "question_vector": 0.492,
+   "search": 0.532,
+   "problems": 0.006
+  },
+  "calls": [
+   {
+    "model": "gemini-3.5-flash-lite",
+    "level": "low",
+    "chars": 24493,
+    "fix": false,
+    "sec": 4.42,
+    "input": 16499,
+    "cached": 0,
+    "thought": 0,
+    "output": 92,
+    "raw": "[메모]\nA영역 마이크로디그리 전공 2개, 교양 1개 필요, 공지 1\n\n[답]\n2026년 2월 개정된 SPACE 졸업인증에서 A영역을 채우려면 전공 마이크로디그리는 2개 이상, 교양 마이크로디그리는 1개가 필요합니다.\n출처: 1"
+   }
+  ],
+  "log": []
+ }
+]
