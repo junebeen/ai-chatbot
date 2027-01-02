@@ -32,8 +32,11 @@ def item(line):
     if len(parts) > 1:
         parts[1:] = sorted(parts[1:], key=lambda p: not re.match("마감|기간|일시", p))  # 마감일이 제일 먼저 보이게
         return [f"{space}- **{parts[0].rstrip(':')}**"] + [f"{space}    - {p}" for p in parts[1:]]
+    tail = re.fullmatch(r"(.{2,80}?) \(((?:[^():]|\([^()]*\))*: (?:[^()]|\([^()]*\))*)\)", body)  # "이름 (예선 제출: 1월 10일(일)까지)"
+    if tail and ":" not in tail[1]:
+        return [f"{space}- **{tail[1]}**", f"{space}    - {tail[2]}"]
     name = re.fullmatch(r"([^:]{1,60}?) ?: +(.+)", body)
-    if name and not re.search(r"\d$", name[1]):
+    if name and name[1].count("(") == name[1].count(")") and not re.search(r"\d$", name[1]):
         return [f"{space}- **{name[1]}**: {name[2]}"]
     return [f"{space}- {body}"]
 
@@ -70,10 +73,15 @@ def labels(block, more, fold):
             lines += [f"{icon} **{name}**  ", value, ""]
     return lines
 
+# "· 이름"으로 시작하는 줄도 목록으로 읽기. "**제출만 남은 것** · 가 · 나"처럼 제목 뒤에 이어 쓴 것은 한 줄에 하나씩 나누기
+def dots(text):
+    text = re.sub(r"(?m)^(\*\*[^*\n]+\*\*:?) +[·ㆍ•] +(.+)$", lambda m: m[1] + "".join(f"\n- {one}" for one in re.split(r" +[·ㆍ•] +", m[2])), text)
+    return re.sub(r"(?m)^(\s*)[·ㆍ] *(?=\S)", r"\1- ", text)
+
 # 5. 줄마다 꾸미기: 목록, 작은 제목, 보통 문장. 목록 앞뒤에는 빈 줄 하나 넣기
 def decorate(text, year):
     lines, was_item = [], False
-    for line in text.split("\n"):
+    for line in dots(text).split("\n"):
         line = dates(line.rstrip(), year)
         is_item = bool(re.match(r"\s*[-*•]\s+\S", line))
         if was_item != is_item and lines and lines[-1]:
